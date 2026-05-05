@@ -1,0 +1,136 @@
+using ApiFacturas.Services;
+using Facturas.Core.Data;
+using Microsoft.EntityFrameworkCore;
+using Serilog;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
+namespace ApiFacturas;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        Log.Logger = new LoggerConfiguration()
+            .WriteTo.Console()
+            .WriteTo.File("Logs/sistema-.txt", rollingInterval: RollingInterval.Day)
+            .CreateLogger();
+
+        try
+        {
+            Log.Information("═══════════════════════════════════════════");
+            Log.Information("   Sistema JARB — Iniciando...");
+            Log.Information("═══════════════════════════════════════════");
+
+            var builder = WebApplication.CreateBuilder(args);
+
+            builder.Host.UseSerilog();
+
+            // ── CONTROLLERS ──
+            builder.Services.AddControllers().AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+            });
+
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
+            // ── AUTHENTICATION ──
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.Events.OnRedirectToLogin = context =>
+                    {
+                        context.Response.StatusCode = 401; // Return 401 instead of redirecting
+                        return Task.CompletedTask;
+                    };
+                });
+
+            // ── DATABASE CONTEXTS ──
+            builder.Services.AddDbContext<PostgresDbContext>(options =>
+                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddDbContext<SqlServerDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection")));
+
+            // ── WORKER SERVICES ──
+            builder.Services.AddHttpClient();
+            builder.Services.AddScoped<FacturaPostgresService>();
+            builder.Services.AddScoped<PdfProcessorService>();
+
+            // Registrar el Worker de correos como Singleton y HostedService
+            builder.Services.AddSingleton<GmailTriggerService>();
+            builder.Services.AddHostedService(p => p.GetRequiredService<GmailTriggerService>());
+
+            var app = builder.Build();
+
+            // ── SWAGGER ──
+            app.UseSwagger();
+            app.UseSwaggerUI();
+
+            // ── CORS ──
+            app.UseCors(policy => policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+
+            // ── STATIC FILES (AppFront) ──
+            app.UseDefaultFiles(); // Sirve index.html por defecto
+            app.UseStaticFiles();  // Sirve desde wwwroot/
+
+            var adjuntosPath = builder.Configuration["FileSettings:AttachmentsPath"] ?? @"C:\SistemaFacturas\Adjuntos";
+            if (!Directory.Exists(adjuntosPath)) Directory.CreateDirectory(adjuntosPath);
+
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(adjuntosPath),
+                RequestPath = "/archivos_pdf",
+                ServeUnknownFileTypes = true
+            });
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+            app.MapControllers();
+
+            var url = "http://localhost:5117";
+
+            Log.Information("API + Worker escuchando en {Url}", url);
+            Log.Information("Dashboard disponible en {Url}", url);
+
+            // Abrir el navegador automáticamente
+            try
+            {
+                if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                    Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            }
+            catch { /* No es crítico */ }
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<PostgresDbContext>();
+                try {
+                    db.Database.ExecuteSqlRaw("ALTER TABLE facturas_glosa ADD COLUMN IF NOT EXISTS estado_auditoria character varying(50) DEFAULT 'Pendiente';");
+                    db.Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS sistema_metricas (clave varchar(100) primary key, valor bigint, ultima_actualizacion timestamp);");
+                    
+                    var inputTokens = db.SistemaMetricas.FirstOrDefault(m => m.Clave == "TotalInputTokens")?.Valor ?? 0;
+                    var outputTokens = db.SistemaMetricas.FirstOrDefault(m => m.Clave == "TotalOutputTokens")?.Valor ?? 0;
+                    SystemHealthMonitor.SetInitialTokens(inputTokens, outputTokens);
+                } catch { }
+            }
+
+            // Inicializar el saldo de OpenAI desde configuracion
+            var saldoInicial = app.Configuration.GetValue<decimal>("OpenAISettings:SaldoInicialUSD", 0);
+            SystemHealthMonitor.SetSaldoInicial(saldoInicial);
+            Log.Information("Saldo inicial OpenAI configurado: ${Saldo} USD", saldoInicial);
+
+            app.Run(url);
+        }
+        catch (Exception ex)
+        {
+            Log.Fatal(ex, "El sistema falló de manera inesperada");
+        }
+        finally
+        {
+            Log.CloseAndFlush();
+        }
+    }
+}

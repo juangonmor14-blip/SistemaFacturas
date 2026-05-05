@@ -1,0 +1,2796 @@
+
+===== SCHEMAS IN DB: jarb =====
+
+TABLE: C_Objeciones_listado_facturas
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+
+TABLE: C_Objeciones_listado_facturas_2
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+
+TABLE: C_Objeciones_listado_facturas_detalle
+  - Descripcion (nvarchar(45)) NULL: YES
+  - desgrupo (nvarchar(200)) NULL: YES
+  - desc2 (nvarchar(-1)) NULL: YES
+  - vfacdet (numeric) NULL: NO
+  - Vglodet (numeric) NULL: NO
+  - vacedet (numeric) NULL: YES
+  - vapagdet (numeric) NULL: YES
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - Mesesant (int) NULL: YES
+  - periodofac (varchar(22)) NULL: YES
+
+TABLE: C_Objeciones_listado_facturas_detalle_2
+  - No_Admision (numeric) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+  - Descripcion (nvarchar(45)) NULL: YES
+  - desgrupo (nvarchar(200)) NULL: YES
+  - desc2 (nvarchar(-1)) NULL: YES
+  - vfacdet (numeric) NULL: NO
+  - Vglodet (numeric) NULL: NO
+  - vacedet (numeric) NULL: YES
+  - vapagdet (numeric) NULL: YES
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - Mesesant (int) NULL: YES
+  - periodofac (varchar(22)) NULL: YES
+  - origentarifa (nvarchar(3)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+
+TABLE: FACTURAS_DIAN
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+
+TABLE: revision_admisiones_sin_factura
+  - id (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Expr8 (varchar(22)) NULL: NO
+  - Examen_Fisico (ntext(1073741823)) NULL: YES
+  - Analisis_Exa_Fis (ntext(1073741823)) NULL: YES
+  - Plan_Exa_Fis (ntext(1073741823)) NULL: YES
+  - Especialidad (nvarchar(100)) NULL: YES
+  - Fecha_Evolucion (datetime) NULL: NO
+  - Expr1 (numeric) NULL: NO
+
+TABLE: Revision_Admisiones_Sin_Factura_Suc1
+  - FACTURAS (varchar(-1)) NULL: YES
+  - Ingreso (int) NULL: YES
+  - Evoluciones (int) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - fechacita (datetime) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Expr1 (int) NULL: YES
+
+TABLE: Revision_Admisiones_Sin_Factura_Suc2
+  - FACTURAS (varchar(-1)) NULL: YES
+  - Ingreso (int) NULL: YES
+  - Evoluciones (int) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - fechacita (datetime) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Expr1 (int) NULL: YES
+
+TABLE: Revision_Admisiones_Sin_Factura_Suc3
+  - FACTURAS (varchar(-1)) NULL: YES
+  - Ingreso (int) NULL: YES
+  - Evoluciones (int) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - fechacita (datetime) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Expr1 (int) NULL: YES
+
+TABLE: REVISION_FACTURACION_FALTANTES
+  - id (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Expr8 (varchar(22)) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - Fec_Ingreso (datetime) NULL: YES
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+
+TABLE: T_Factura_Detalle_EF
+  - id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: YES
+  - IdTarifas_General_EF (numeric) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - ValorCuota (numeric) NULL: YES
+  - ValorDescuento (numeric) NULL: YES
+  - ValorNeto (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Cantidad (numeric) NULL: YES
+  - TipoOrigen (varchar(2)) NULL: YES
+  - ConsecutivoOrigen (numeric) NULL: YES
+
+TABLE: T_Factura_Dian_EF
+  - id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+
+TABLE: T_Factura_EF
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosado (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Fuac (datetime) NULL: YES
+  - PeriodoCierre (nvarchar(6)) NULL: YES
+  - NoRadicado (nvarchar(20)) NULL: YES
+  - CUV (varchar(120)) NULL: YES
+  - ValorCruceAnticiposHistoricoContabilidad (numeric) NULL: YES
+
+TABLE: T_FacturasProveedor_EF
+  - Id (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: NO
+  - Proveedor (nvarchar(50)) NULL: NO
+  - FechaFac (date) NULL: NO
+  - Concepto (nvarchar(150)) NULL: YES
+  - ValorFac (numeric) NULL: NO
+  - Estado (char(1)) NULL: NO
+  - Cod_Funcionario (nvarchar(10)) NULL: NO
+  - Fuac (datetime) NULL: NO
+
+TABLE: T_Log_Estado_Factura_EF
+  - Id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: NO
+  - IdEstadoInicial (numeric) NULL: NO
+  - CodUsuarioInicial (nvarchar(128)) NULL: NO
+  - FechaInicial (datetime) NULL: NO
+  - IdEstadoFinal (numeric) NULL: NO
+  - CodUsuarioFinal (nvarchar(128)) NULL: YES
+  - FechaFinal (datetime) NULL: YES
+  - FechaCreacion (datetime) NULL: NO
+  - Observacion (nvarchar(50)) NULL: YES
+
+TABLE: temp_facturas
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: YES
+  - factu (int) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: YES
+
+TABLE: TEMP_GLOSA1__DANIEL
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - Prefijo (nvarchar(10)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: NO
+  - CARPETAFACTURA (nvarchar(100)) NULL: YES
+  - CARPETAFURIPS (nvarchar(100)) NULL: YES
+  - CARPETAHISTORIA (nvarchar(100)) NULL: YES
+  - CARPETAORDENMEDICAMENTOS (nvarchar(100)) NULL: YES
+  - CARPETAORDENINSUMOS (nvarchar(100)) NULL: YES
+  - CARPETAINFORMEQX (nvarchar(100)) NULL: YES
+  - CARPETAFACTURAMATERIAL (nvarchar(100)) NULL: YES
+  - CARPETAREPORTEAPLICACION (nvarchar(100)) NULL: YES
+  - CARPETADOCUMENTOS (nvarchar(100)) NULL: YES
+  - CARPETASIRAS (nvarchar(100)) NULL: YES
+  - CARPETAOTROS (nvarchar(100)) NULL: YES
+  - CARPETASOPORTESPARACLINICOS (nvarchar(100)) NULL: YES
+  - NIT (nvarchar(20)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdFactura (numeric) NULL: NO
+  - IdObjecion (int) NULL: NO
+  - FACTRURAREAL (varchar(20)) NULL: NO
+  - FORMFURIPS (numeric) NULL: YES
+  - RADICADO (varchar(20)) NULL: YES
+
+TABLE: TEMP_GLOSA1_PRUEBA
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - Prefijo (nvarchar(10)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: NO
+  - CARPETAFACTURA (nvarchar(100)) NULL: YES
+  - CARPETAFURIPS (nvarchar(100)) NULL: YES
+  - CARPETAHISTORIA (nvarchar(100)) NULL: YES
+  - CARPETAORDENMEDICAMENTOS (nvarchar(100)) NULL: YES
+  - CARPETAORDENINSUMOS (nvarchar(100)) NULL: YES
+  - CARPETAINFORMEQX (nvarchar(100)) NULL: YES
+  - CARPETAFACTURAMATERIAL (nvarchar(100)) NULL: YES
+  - CARPETAREPORTEAPLICACION (nvarchar(100)) NULL: YES
+  - CARPETADOCUMENTOS (nvarchar(100)) NULL: YES
+  - CARPETASIRAS (nvarchar(100)) NULL: YES
+  - CARPETAOTROS (nvarchar(100)) NULL: YES
+  - CARPETASOPORTESPARACLINICOS (nvarchar(100)) NULL: YES
+  - NIT (nvarchar(20)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdFactura (numeric) NULL: NO
+  - IdObjecion (int) NULL: NO
+  - FACTRURAREAL (varchar(20)) NULL: NO
+  - FORMFURIPS (numeric) NULL: YES
+  - RADICADO (varchar(20)) NULL: YES
+
+TABLE: TEMP_T_Factura_EF_AJUSTE_DE_ESTADO
+  - IDFACTURA (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - CodUsuarioInicial (nvarchar(128)) NULL: NO
+  - IdEstadoFinal (numeric) NULL: NO
+  - CodUsuarioFinal (nvarchar(128)) NULL: YES
+  - FechaInicial (datetime) NULL: NO
+  - FechaFinal (datetime) NULL: YES
+  - FechaCreacion (datetime) NULL: NO
+
+TABLE: TEMP_T_Factura_EF_AJUSTE_DE_ESTADO_noes16
+  - id (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+
+TABLE: V_AUDITORIA_A_FACTURACION
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: YES
+
+TABLE: V_CCOSTOS_FACTURACION
+  - NCCOSTO (nvarchar(50)) NULL: NO
+  - CODIGO (nvarchar(255)) NULL: YES
+  - CCOSTO (nvarchar(10)) NULL: YES
+
+TABLE: V_FACTURACION_A_AUDITORIA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTA_GENERAL
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Tipo (nchar(10)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTB
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - EGRESO (int) NULL: YES
+  - IdSucursal (int) NULL: NO
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTREGAR
+  - MEDPED (varchar(-1)) NULL: NO
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+
+TABLE: V_FACTURACION_CEXTERNAXX
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+
+TABLE: V_FACTURACION_DEVUELVE_AUDITORIA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: YES
+
+TABLE: V_FACTURACION_HOSPITALARIAXX
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: YES
+
+TABLE: V_FACTURAS_DIAN
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - Prefijo (nvarchar(10)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: YES
+  - CARPETAFACTURA (nvarchar(100)) NULL: YES
+  - CARPETAFURIPS (nvarchar(100)) NULL: YES
+  - CARPETAHISTORIA (nvarchar(100)) NULL: YES
+  - CARPETAORDENMEDICAMENTOS (nvarchar(100)) NULL: YES
+  - CARPETAORDENINSUMOS (nvarchar(100)) NULL: YES
+  - CARPETAINFORMEQX (nvarchar(100)) NULL: YES
+  - CARPETAFACTURAMATERIAL (nvarchar(100)) NULL: YES
+  - CARPETAREPORTEAPLICACION (nvarchar(100)) NULL: YES
+  - CARPETADOCUMENTOS (nvarchar(100)) NULL: YES
+  - CARPETASIRAS (nvarchar(100)) NULL: YES
+  - CARPETAOTROS (nvarchar(100)) NULL: YES
+  - CARPETASOPORTESPARACLINICOS (nvarchar(100)) NULL: YES
+  - NIT (nvarchar(20)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+
+TABLE: V_FACTURAS_ESTADO_RADICACION
+  - sede (varchar(9)) NULL: NO
+  - FECHA FACTURA (datetime) NULL: YES
+  - CODIGO (int) NULL: NO
+  - CONTRATO (nvarchar(50)) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - NoDocumento (numeric) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - NOMBREP (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - TOTAL (float) NULL: YES
+  - CUOTAMODERADORA (float) NULL: YES
+  - DESCUENTOS (float) NULL: YES
+  - NETO (float) NULL: YES
+  - FechaRadicacion (datetime) NULL: YES
+  - fechadev (datetime) NULL: YES
+
+TABLE: V_FACTURAS_PENDIENTES_POR_ENTREGAR
+  - IdFactura (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - IdT_factura (numeric) NULL: NO
+  - IdEstadoInicial (numeric) NULL: NO
+  - CodUsuarioInicial (nvarchar(128)) NULL: NO
+  - FechaInicial (datetime) NULL: NO
+  - IdEstadoFinal (numeric) NULL: NO
+  - FechaCreacion (datetime) NULL: NO
+  - Observacion (nvarchar(50)) NULL: YES
+  - CodUsuarioFinal (nvarchar(128)) NULL: YES
+  - FechaFinal (datetime) NULL: YES
+  - EstIni (nchar(20)) NULL: YES
+  - EstFin (nchar(20)) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - NomEnvia (nvarchar(150)) NULL: YES
+  - IdLog (numeric) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Entidad (nvarchar(50)) NULL: YES
+
+TABLE: V_FACTURAS_X_ADMISION
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - Estado (nvarchar(2)) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - fac (int) NULL: YES
+  - facANULADAS (int) NULL: YES
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Usu_Admision (nvarchar(15)) NULL: YES
+  - Via_Ingreso (nvarchar(2)) NULL: YES
+  - Causa_Externa (nvarchar(3)) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+  - Fecha_Nac (datetime) NULL: YES
+  - Linea_Pago_1 (int) NULL: NO
+  - Destino (nvarchar(35)) NULL: YES
+
+TABLE: V_FacturasXAdmision
+  - No_Admision (numeric) NULL: NO
+  - VFAC (numeric) NULL: YES
+  - FACTURAS (int) NULL: YES
+
+TABLE: V_FACTURATEMPORAL
+  - id (numeric) NULL: NO
+  - Archivo (varchar(5)) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - CODIGO REAL (nvarchar(20)) NULL: YES
+  - Descrip (nvarchar(150)) NULL: YES
+  - Cantidad (int) NULL: YES
+  - v_total (int) NULL: YES
+  - HONORARIOS (int) NULL: NO
+  - ANESTESIA (int) NULL: NO
+  - DERSALA (int) NULL: NO
+  - MATERIALES (int) NULL: NO
+  - AYUDANTIA (int) NULL: NO
+
+TABLE: V_GLOSA_DEVOLUCIONES
+  - IdObjecion_ (numeric) NULL: NO
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - IdObjecion (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - Valor_Objecion (numeric) NULL: NO
+  - FechaObjecion (datetime) NULL: NO
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - Valor_Apagar (numeric) NULL: YES
+
+TABLE: V_GLOSA_GENERAL
+  - IdSucursal (int) NULL: YES
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - IdObjecion (numeric) NULL: NO
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - DescripcionDetalle (nvarchar(250)) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - DescripcionRespuesa (nvarchar(-1)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+
+TABLE: V_GLOSA_GENERAL_2
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - IdObjecion (numeric) NULL: NO
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - DescripcionDetalle (nvarchar(250)) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - DescripcionRespuesa (nvarchar(-1)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - a_fac (int) NULL: YES
+  - m_fac (int) NULL: YES
+  - idObjecionesGrupos (numeric) NULL: NO
+  - GrupoGlosa (nvarchar(45)) NULL: NO
+  - vcon (numeric) NULL: YES
+  - vapagar (numeric) NULL: YES
+  - vaceptado (numeric) NULL: YES
+  - conciliaciones (int) NULL: YES
+
+TABLE: V_GLOSAS_TIEMPOS
+  - IdEstado (numeric) NULL: NO
+  - Id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - FECHA FACTURA (datetime) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - egrvsobj (int) NULL: YES
+  - facvsobj (int) NULL: YES
+  - FechaFinal (datetime) NULL: YES
+  - FechaRspuesta (datetime) NULL: YES
+
+TABLE: V_INFORME_CARTERA_ESTADO_GLOSA
+  - FACTURAS (int) NULL: YES
+  - AÑO_ (int) NULL: YES
+  - MES_ (int) NULL: YES
+  - VALPORAUDITAR (numeric) NULL: YES
+  - VALAUDITADO (numeric) NULL: YES
+  - VALOTROS (numeric) NULL: YES
+
+TABLE: V_INFORME_CARTERA_FACTURAS
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Fuac (datetime) NULL: YES
+
+TABLE: V_INFORME_CARTERA_GLOSAS
+  - IdFactura (numeric) NULL: NO
+  - Valor_Aceptado (numeric) NULL: YES
+  - Valor_Apagar (numeric) NULL: YES
+  - DETACEP (numeric) NULL: YES
+  - DETPAG (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - IdObjecion (numeric) NULL: NO
+
+TABLE: V_INFORME_CARTERA_GLOSAS_22
+  - IdFactura (numeric) NULL: NO
+  - Valor_Aceptado (numeric) NULL: YES
+  - Valor_Apagar (numeric) NULL: YES
+  - DETACEP_22 (numeric) NULL: YES
+  - DETPAG_22 (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - IdObjecion (numeric) NULL: NO
+
+TABLE: V_INFORME_CARTERA_GLOSAS_TOT
+  - IdFactura (numeric) NULL: NO
+  - GLOSACAEPTADA (numeric) NULL: YES
+  - GLOSAAPAGAR (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - UsuAudita (nvarchar(128)) NULL: YES
+  - FechaAudita (datetime) NULL: YES
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+
+TABLE: V_INFORME_FACTURACION
+  - CODIGOFAC (int) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - codigo (int) NULL: NO
+  - FECHA INGRESO (datetime) NULL: YES
+  - FECHA eGRESO (datetime) NULL: YES
+  - PeriodoCierre (nvarchar(6)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: YES
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: YES
+  - FECHA FACTURA (datetime) NULL: YES
+  - TOTAL (float) NULL: YES
+  - NETO (float) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - NDOCUEMENTO (int) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Descripcion (nvarchar(-1)) NULL: YES
+  - Tipo (nchar(10)) NULL: YES
+  - Facturado (varchar(11)) NULL: NO
+  - NoDocumento (numeric) NULL: YES
+  - FechaRadicacion (datetime) NULL: YES
+  - FechaRegistroRadicacion (datetime) NULL: YES
+  - Nota (nvarchar(-1)) NULL: YES
+  - IdEstadoRelacion (numeric) NULL: YES
+  - EstadoRelacion (nchar(20)) NULL: YES
+
+TABLE: V_INFORME_FACTURACION_DEVOLUCIONES
+  - Sabana (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - val_ (numeric) NULL: YES
+  - cant (int) NULL: YES
+  - MesObj (int) NULL: YES
+  - AñoObj (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - V_Aceptado (numeric) NULL: YES
+  - V_Soportado (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - IdMotivoDV (numeric) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+
+TABLE: V_INFORME_GLOSAS
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - Grupo (nvarchar(45)) NULL: NO
+  - codreso (nchar(2)) NULL: YES
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+
+TABLE: V_INFORME_GLOSAS_22
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - Grupo (nvarchar(45)) NULL: NO
+  - codreso (nchar(2)) NULL: YES
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - Id (numeric) NULL: NO
+  - FechaFinal (datetime) NULL: YES
+  - FechaCreacion (datetime) NULL: YES
+  - Usuario (nvarchar(50)) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - PERIODOANO (int) NULL: YES
+  - PERIODOMES (int) NULL: YES
+
+TABLE: V_INFORME_GLOSAS_CONCILIADO_POR_FACTURA
+  - IdFactura (numeric) NULL: NO
+  - vcon (numeric) NULL: YES
+  - vapagar (numeric) NULL: YES
+  - vaceptado (numeric) NULL: YES
+  - conciliaciones (int) NULL: YES
+
+TABLE: v_informe_glosas_pBI
+  - Sabana (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - cant (int) NULL: YES
+  - MesObj (int) NULL: YES
+  - AñoObj (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - V_Aceptado (numeric) NULL: YES
+  - V_Soportado (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - MesRAD (int) NULL: YES
+  - AñoRAD (int) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - tIEMPO_ (int) NULL: YES
+
+TABLE: V_LISTADO_REIVION_FACTURAS_TERAPIA
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Id (int) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - ing (int) NULL: YES
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Usu_Admision (nvarchar(15)) NULL: YES
+  - Via_Ingreso (nvarchar(2)) NULL: YES
+  - Causa_Externa (nvarchar(3)) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+  - Fecha_Nac (datetime) NULL: YES
+  - Tipo_Edad (nvarchar(1)) NULL: YES
+  - Edad (int) NULL: YES
+  - Sexo (nvarchar(1)) NULL: NO
+  - Estado_Civil (nvarchar(15)) NULL: YES
+  - Linea_Pago_1 (int) NULL: NO
+  - No_Admision (numeric) NULL: YES
+  - Cod_Medico (nvarchar(10)) NULL: YES
+  - FechaControl (datetime) NULL: YES
+  - Observaciones (nvarchar(200)) NULL: YES
+  - IdEspecialidad (int) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - IdCita (numeric) NULL: YES
+  - Cod_UsuBloquea (nvarchar(10)) NULL: YES
+  - Fecha_Bloqueo (datetime) NULL: YES
+  - hora_nac (nvarchar(5)) NULL: YES
+  - Linea_Pago_2 (int) NULL: YES
+  - Linea_Pago_3 (int) NULL: YES
+  - Linea_Pago_4 (int) NULL: YES
+  - Estado (nvarchar(2)) NULL: YES
+  - DetalleEvento (nvarchar(-1)) NULL: YES
+  - Cod_Usu_Actual (nchar(10)) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - IdTipoingreso (numeric) NULL: NO
+  - Escaladownton (int) NULL: YES
+  - Escalanorton (int) NULL: YES
+  - Cod_Usu_Valida (nchar(10)) NULL: YES
+  - FechaValidacion (datetime) NULL: YES
+  - IdAdmisiones_Soporte (numeric) NULL: YES
+  - IdPacientes_Accidentes_EF (numeric) NULL: YES
+
+TABLE: V_pbestadoglosas
+  - idapb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Fuac (datetime) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - FechaRadica (datetime) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Nombre_contrato (nvarchar(50)) NULL: YES
+
+TABLE: V_PENDIENTESFACTURAR
+  - ID (int) NULL: YES
+  - Motivo_consulta (ntext(1073741823)) NULL: YES
+  - Enfermedad_Actual (nvarchar(4000)) NULL: YES
+  - Examen_Fisico (nvarchar(-1)) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Estado (nvarchar(2)) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - Fec_Ingreso (datetime) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+
+TABLE: V_RELACIONES_ENVIO_FACTURAS
+  - id (numeric) NULL: NO
+  - Sucursal (nchar(150)) NULL: YES
+  - NOMBRE (nvarchar(203)) NULL: YES
+  - UNIDAD FUNCIONAL (nvarchar(5)) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdRelacionEnvio (numeric) NULL: YES
+  - FECHA FACTURA (datetime) NULL: YES
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NoRadicado (nvarchar(20)) NULL: YES
+  - CUV (varchar(120)) NULL: YES
+
+TABLE: V_REVISION_FACTURA_OBJECION
+  - Id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: NO
+  - IdObjecion (numeric) NULL: NO
+  - Revision (varchar(-1)) NULL: YES
+
+TABLE: v_revision_glosa_creada
+  - GRUPO_ (varchar(18)) NULL: NO
+  - SALDO (numeric) NULL: YES
+  - AA (int) NULL: YES
+  - MM (int) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Nombre (nvarchar(150)) NULL: YES
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - VT (numeric) NULL: YES
+  - VR (numeric) NULL: YES
+  - VICA (numeric) NULL: YES
+
+===== SCHEMAS IN DB: jarb30012026 =====
+
+TABLE: C_Objeciones_listado_facturas
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+
+TABLE: C_Objeciones_listado_facturas_2
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+
+TABLE: C_Objeciones_listado_facturas_detalle
+  - Descripcion (nvarchar(45)) NULL: YES
+  - desgrupo (nvarchar(200)) NULL: YES
+  - desc2 (nvarchar(-1)) NULL: YES
+  - vfacdet (numeric) NULL: NO
+  - Vglodet (numeric) NULL: NO
+  - vacedet (numeric) NULL: YES
+  - vapagdet (numeric) NULL: YES
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - Mesesant (int) NULL: YES
+  - periodofac (varchar(22)) NULL: YES
+
+TABLE: C_Objeciones_listado_facturas_detalle_2
+  - No_Admision (numeric) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+  - Descripcion (nvarchar(45)) NULL: YES
+  - desgrupo (nvarchar(200)) NULL: YES
+  - desc2 (nvarchar(-1)) NULL: YES
+  - vfacdet (numeric) NULL: NO
+  - Vglodet (numeric) NULL: NO
+  - vacedet (numeric) NULL: YES
+  - vapagdet (numeric) NULL: YES
+  - periodo (varchar(22)) NULL: YES
+  - mes_ (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdApb (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Maxtipo (nvarchar(2)) NULL: YES
+  - NomUsuActua (nvarchar(150)) NULL: YES
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - Mesesant (int) NULL: YES
+  - periodofac (varchar(22)) NULL: YES
+  - origentarifa (nvarchar(3)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+
+TABLE: FACTURAS_DIAN
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+
+TABLE: revision_admisiones_sin_factura
+  - id (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Expr8 (varchar(22)) NULL: NO
+  - Examen_Fisico (ntext(1073741823)) NULL: YES
+  - Analisis_Exa_Fis (ntext(1073741823)) NULL: YES
+  - Plan_Exa_Fis (ntext(1073741823)) NULL: YES
+  - Especialidad (nvarchar(100)) NULL: YES
+  - Fecha_Evolucion (datetime) NULL: NO
+  - Expr1 (numeric) NULL: NO
+
+TABLE: Revision_Admisiones_Sin_Factura_Suc1
+  - FACTURAS (varchar(-1)) NULL: YES
+  - Ingreso (int) NULL: YES
+  - Evoluciones (int) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - fechacita (datetime) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Expr1 (int) NULL: YES
+
+TABLE: Revision_Admisiones_Sin_Factura_Suc2
+  - FACTURAS (varchar(-1)) NULL: YES
+  - Ingreso (int) NULL: YES
+  - Evoluciones (int) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - fechacita (datetime) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Expr1 (int) NULL: YES
+
+TABLE: Revision_Admisiones_Sin_Factura_Suc3
+  - FACTURAS (varchar(-1)) NULL: YES
+  - Ingreso (int) NULL: YES
+  - Evoluciones (int) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - fechacita (datetime) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Expr1 (int) NULL: YES
+
+TABLE: REVISION_FACTURACION_FALTANTES
+  - id (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Expr8 (varchar(22)) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - Fec_Ingreso (datetime) NULL: YES
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+
+TABLE: T_Factura_Detalle_EF
+  - id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: YES
+  - IdTarifas_General_EF (numeric) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - ValorCuota (numeric) NULL: YES
+  - ValorDescuento (numeric) NULL: YES
+  - ValorNeto (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Cantidad (numeric) NULL: YES
+  - TipoOrigen (varchar(2)) NULL: YES
+  - ConsecutivoOrigen (numeric) NULL: YES
+
+TABLE: T_Factura_Dian_EF
+  - id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+
+TABLE: T_Factura_EF
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosado (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Fuac (datetime) NULL: YES
+  - PeriodoCierre (nvarchar(6)) NULL: YES
+  - NoRadicado (nvarchar(20)) NULL: YES
+  - CUV (varchar(120)) NULL: YES
+  - ValorCruceAnticiposHistoricoContabilidad (numeric) NULL: YES
+
+TABLE: T_FacturasProveedor_EF
+  - Id (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: NO
+  - Proveedor (nvarchar(50)) NULL: NO
+  - FechaFac (date) NULL: NO
+  - Concepto (nvarchar(150)) NULL: YES
+  - ValorFac (numeric) NULL: NO
+  - Estado (char(1)) NULL: NO
+  - Cod_Funcionario (nvarchar(10)) NULL: NO
+  - Fuac (datetime) NULL: NO
+
+TABLE: T_Log_Estado_Factura_EF
+  - Id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: NO
+  - IdEstadoInicial (numeric) NULL: NO
+  - CodUsuarioInicial (nvarchar(128)) NULL: NO
+  - FechaInicial (datetime) NULL: NO
+  - IdEstadoFinal (numeric) NULL: NO
+  - CodUsuarioFinal (nvarchar(128)) NULL: YES
+  - FechaFinal (datetime) NULL: YES
+  - FechaCreacion (datetime) NULL: NO
+  - Observacion (nvarchar(50)) NULL: YES
+
+TABLE: temp_facturas
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: YES
+  - factu (int) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: YES
+
+TABLE: TEMP_GLOSA1__DANIEL
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - Prefijo (nvarchar(10)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: NO
+  - CARPETAFACTURA (nvarchar(100)) NULL: YES
+  - CARPETAFURIPS (nvarchar(100)) NULL: YES
+  - CARPETAHISTORIA (nvarchar(100)) NULL: YES
+  - CARPETAORDENMEDICAMENTOS (nvarchar(100)) NULL: YES
+  - CARPETAORDENINSUMOS (nvarchar(100)) NULL: YES
+  - CARPETAINFORMEQX (nvarchar(100)) NULL: YES
+  - CARPETAFACTURAMATERIAL (nvarchar(100)) NULL: YES
+  - CARPETAREPORTEAPLICACION (nvarchar(100)) NULL: YES
+  - CARPETADOCUMENTOS (nvarchar(100)) NULL: YES
+  - CARPETASIRAS (nvarchar(100)) NULL: YES
+  - CARPETAOTROS (nvarchar(100)) NULL: YES
+  - CARPETASOPORTESPARACLINICOS (nvarchar(100)) NULL: YES
+  - NIT (nvarchar(20)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdFactura (numeric) NULL: NO
+  - IdObjecion (int) NULL: NO
+  - FACTRURAREAL (varchar(20)) NULL: NO
+  - FORMFURIPS (numeric) NULL: YES
+  - RADICADO (varchar(20)) NULL: YES
+
+TABLE: TEMP_GLOSA1_PRUEBA
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - Prefijo (nvarchar(10)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: NO
+  - CARPETAFACTURA (nvarchar(100)) NULL: YES
+  - CARPETAFURIPS (nvarchar(100)) NULL: YES
+  - CARPETAHISTORIA (nvarchar(100)) NULL: YES
+  - CARPETAORDENMEDICAMENTOS (nvarchar(100)) NULL: YES
+  - CARPETAORDENINSUMOS (nvarchar(100)) NULL: YES
+  - CARPETAINFORMEQX (nvarchar(100)) NULL: YES
+  - CARPETAFACTURAMATERIAL (nvarchar(100)) NULL: YES
+  - CARPETAREPORTEAPLICACION (nvarchar(100)) NULL: YES
+  - CARPETADOCUMENTOS (nvarchar(100)) NULL: YES
+  - CARPETASIRAS (nvarchar(100)) NULL: YES
+  - CARPETAOTROS (nvarchar(100)) NULL: YES
+  - CARPETASOPORTESPARACLINICOS (nvarchar(100)) NULL: YES
+  - NIT (nvarchar(20)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdFactura (numeric) NULL: NO
+  - IdObjecion (int) NULL: NO
+  - FACTRURAREAL (varchar(20)) NULL: NO
+  - FORMFURIPS (numeric) NULL: YES
+  - RADICADO (varchar(20)) NULL: YES
+
+TABLE: TEMP_T_Factura_EF_AJUSTE_DE_ESTADO
+  - IDFACTURA (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - CodUsuarioInicial (nvarchar(128)) NULL: NO
+  - IdEstadoFinal (numeric) NULL: NO
+  - CodUsuarioFinal (nvarchar(128)) NULL: YES
+  - FechaInicial (datetime) NULL: NO
+  - FechaFinal (datetime) NULL: YES
+  - FechaCreacion (datetime) NULL: NO
+
+TABLE: TEMP_T_Factura_EF_AJUSTE_DE_ESTADO_noes16
+  - id (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+
+TABLE: V_AUDITORIA_A_FACTURACION
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: YES
+
+TABLE: V_CCOSTOS_FACTURACION
+  - NCCOSTO (nvarchar(50)) NULL: NO
+  - CODIGO (nvarchar(255)) NULL: YES
+  - CCOSTO (nvarchar(10)) NULL: YES
+
+TABLE: V_FACTURACION_A_AUDITORIA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTA_GENERAL
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: YES
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - Tipo (nchar(10)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTB
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - EGRESO (int) NULL: YES
+  - IdSucursal (int) NULL: NO
+
+TABLE: V_FACTURACION_ADMISIONES_PARA_ENTREGAR
+  - MEDPED (varchar(-1)) NULL: NO
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - IdSucursal (int) NULL: NO
+
+TABLE: V_FACTURACION_CEXTERNAXX
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+
+TABLE: V_FACTURACION_DEVUELVE_AUDITORIA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: YES
+
+TABLE: V_FACTURACION_HOSPITALARIAXX
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: YES
+
+TABLE: V_FACTURAS_DIAN
+  - IdSucursal (int) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - Prefijo (nvarchar(10)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: NO
+  - TextoFAC (nvarchar(-1)) NULL: YES
+  - TextoQR (nvarchar(-1)) NULL: YES
+  - TextoErrXml (nvarchar(-1)) NULL: YES
+  - Cufe (nvarchar(-1)) NULL: YES
+  - Consecutivo (numeric) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - Respuesta (nvarchar(-1)) NULL: YES
+  - MesCierre (int) NULL: YES
+  - FechaEnvio (datetime) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: YES
+  - CARPETAFACTURA (nvarchar(100)) NULL: YES
+  - CARPETAFURIPS (nvarchar(100)) NULL: YES
+  - CARPETAHISTORIA (nvarchar(100)) NULL: YES
+  - CARPETAORDENMEDICAMENTOS (nvarchar(100)) NULL: YES
+  - CARPETAORDENINSUMOS (nvarchar(100)) NULL: YES
+  - CARPETAINFORMEQX (nvarchar(100)) NULL: YES
+  - CARPETAFACTURAMATERIAL (nvarchar(100)) NULL: YES
+  - CARPETAREPORTEAPLICACION (nvarchar(100)) NULL: YES
+  - CARPETADOCUMENTOS (nvarchar(100)) NULL: YES
+  - CARPETASIRAS (nvarchar(100)) NULL: YES
+  - CARPETAOTROS (nvarchar(100)) NULL: YES
+  - CARPETASOPORTESPARACLINICOS (nvarchar(100)) NULL: YES
+  - NIT (nvarchar(20)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+
+TABLE: V_FACTURAS_ESTADO_RADICACION
+  - sede (varchar(9)) NULL: NO
+  - FECHA FACTURA (datetime) NULL: YES
+  - CODIGO (int) NULL: NO
+  - CONTRATO (nvarchar(50)) NULL: YES
+  - NDOCUEMENTO (int) NULL: YES
+  - NoDocumento (numeric) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - NOMBREP (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - TOTAL (float) NULL: YES
+  - CUOTAMODERADORA (float) NULL: YES
+  - DESCUENTOS (float) NULL: YES
+  - NETO (float) NULL: YES
+  - FechaRadicacion (datetime) NULL: YES
+  - fechadev (datetime) NULL: YES
+
+TABLE: V_FACTURAS_PENDIENTES_POR_ENTREGAR
+  - IdFactura (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - IdT_factura (numeric) NULL: NO
+  - IdEstadoInicial (numeric) NULL: NO
+  - CodUsuarioInicial (nvarchar(128)) NULL: NO
+  - FechaInicial (datetime) NULL: NO
+  - IdEstadoFinal (numeric) NULL: NO
+  - FechaCreacion (datetime) NULL: NO
+  - Observacion (nvarchar(50)) NULL: YES
+  - CodUsuarioFinal (nvarchar(128)) NULL: YES
+  - FechaFinal (datetime) NULL: YES
+  - EstIni (nchar(20)) NULL: YES
+  - EstFin (nchar(20)) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - NomEnvia (nvarchar(150)) NULL: YES
+  - IdLog (numeric) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Entidad (nvarchar(50)) NULL: YES
+
+TABLE: V_FACTURAS_X_ADMISION
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - Estado (nvarchar(2)) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - fac (int) NULL: YES
+  - facANULADAS (int) NULL: YES
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Usu_Admision (nvarchar(15)) NULL: YES
+  - Via_Ingreso (nvarchar(2)) NULL: YES
+  - Causa_Externa (nvarchar(3)) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+  - Fecha_Nac (datetime) NULL: YES
+  - Linea_Pago_1 (int) NULL: NO
+  - Destino (nvarchar(35)) NULL: YES
+
+TABLE: V_FacturasXAdmision
+  - No_Admision (numeric) NULL: NO
+  - VFAC (numeric) NULL: YES
+  - FACTURAS (int) NULL: YES
+
+TABLE: V_FACTURATEMPORAL
+  - id (numeric) NULL: NO
+  - Archivo (varchar(5)) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - CODIGO REAL (nvarchar(20)) NULL: YES
+  - Descrip (nvarchar(150)) NULL: YES
+  - Cantidad (int) NULL: YES
+  - v_total (int) NULL: YES
+  - HONORARIOS (int) NULL: NO
+  - ANESTESIA (int) NULL: NO
+  - DERSALA (int) NULL: NO
+  - MATERIALES (int) NULL: NO
+  - AYUDANTIA (int) NULL: NO
+
+TABLE: V_GLOSA_DEVOLUCIONES
+  - IdObjecion_ (numeric) NULL: NO
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - IdObjecion (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - Valor_Objecion (numeric) NULL: NO
+  - FechaObjecion (datetime) NULL: NO
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - Valor_Apagar (numeric) NULL: YES
+
+TABLE: V_GLOSA_GENERAL
+  - IdSucursal (int) NULL: YES
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - IdObjecion (numeric) NULL: NO
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - DescripcionDetalle (nvarchar(250)) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - DescripcionRespuesa (nvarchar(-1)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+
+TABLE: V_GLOSA_GENERAL_2
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - IdObjecion (numeric) NULL: NO
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - DescripcionDetalle (nvarchar(250)) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - DescripcionRespuesa (nvarchar(-1)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - Fecha_Egreso (datetime) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - a_fac (int) NULL: YES
+  - m_fac (int) NULL: YES
+  - idObjecionesGrupos (numeric) NULL: NO
+  - GrupoGlosa (nvarchar(45)) NULL: NO
+  - vcon (numeric) NULL: YES
+  - vapagar (numeric) NULL: YES
+  - vaceptado (numeric) NULL: YES
+  - conciliaciones (int) NULL: YES
+
+TABLE: V_GLOSAS_TIEMPOS
+  - IdEstado (numeric) NULL: NO
+  - Id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: NO
+  - Valor_Objecion (numeric) NULL: NO
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - FECHA FACTURA (datetime) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - egrvsobj (int) NULL: YES
+  - facvsobj (int) NULL: YES
+  - FechaFinal (datetime) NULL: YES
+  - FechaRspuesta (datetime) NULL: YES
+
+TABLE: V_INFORME_CARTERA_ESTADO_GLOSA
+  - FACTURAS (int) NULL: YES
+  - AÑO_ (int) NULL: YES
+  - MES_ (int) NULL: YES
+  - VALPORAUDITAR (numeric) NULL: YES
+  - VALAUDITADO (numeric) NULL: YES
+  - VALOTROS (numeric) NULL: YES
+
+TABLE: V_INFORME_CARTERA_FACTURAS
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - FechaFac (datetime) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Fuac (datetime) NULL: YES
+
+TABLE: V_INFORME_CARTERA_GLOSAS
+  - IdFactura (numeric) NULL: NO
+  - Valor_Aceptado (numeric) NULL: YES
+  - Valor_Apagar (numeric) NULL: YES
+  - DETACEP (numeric) NULL: YES
+  - DETPAG (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - IdObjecion (numeric) NULL: NO
+
+TABLE: V_INFORME_CARTERA_GLOSAS_22
+  - IdFactura (numeric) NULL: NO
+  - Valor_Aceptado (numeric) NULL: YES
+  - Valor_Apagar (numeric) NULL: YES
+  - DETACEP_22 (numeric) NULL: YES
+  - DETPAG_22 (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - IdObjecion (numeric) NULL: NO
+
+TABLE: V_INFORME_CARTERA_GLOSAS_TOT
+  - IdFactura (numeric) NULL: NO
+  - GLOSACAEPTADA (numeric) NULL: YES
+  - GLOSAAPAGAR (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - UsuAudita (nvarchar(128)) NULL: YES
+  - FechaAudita (datetime) NULL: YES
+  - UsuCrea (nvarchar(128)) NULL: NO
+  - FechaCrea (datetime) NULL: YES
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+
+TABLE: V_INFORME_FACTURACION
+  - CODIGOFAC (int) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - codigo (int) NULL: NO
+  - FECHA INGRESO (datetime) NULL: YES
+  - FECHA eGRESO (datetime) NULL: YES
+  - PeriodoCierre (nvarchar(6)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: YES
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: YES
+  - FECHA FACTURA (datetime) NULL: YES
+  - TOTAL (float) NULL: YES
+  - NETO (float) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - NDOCUEMENTO (int) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - Descripcion (nvarchar(-1)) NULL: YES
+  - Tipo (nchar(10)) NULL: YES
+  - Facturado (varchar(11)) NULL: NO
+  - NoDocumento (numeric) NULL: YES
+  - FechaRadicacion (datetime) NULL: YES
+  - FechaRegistroRadicacion (datetime) NULL: YES
+  - Nota (nvarchar(-1)) NULL: YES
+  - IdEstadoRelacion (numeric) NULL: YES
+  - EstadoRelacion (nchar(20)) NULL: YES
+
+TABLE: V_INFORME_FACTURACION_DEVOLUCIONES
+  - Sabana (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - val_ (numeric) NULL: YES
+  - cant (int) NULL: YES
+  - MesObj (int) NULL: YES
+  - AñoObj (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - V_Aceptado (numeric) NULL: YES
+  - V_Soportado (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - IdMotivoDV (numeric) NULL: YES
+  - codigoResolucion (nchar(10)) NULL: YES
+  - nombre_ (nvarchar(200)) NULL: YES
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+
+TABLE: V_INFORME_GLOSAS
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - Grupo (nvarchar(45)) NULL: NO
+  - codreso (nchar(2)) NULL: YES
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+
+TABLE: V_INFORME_GLOSAS_22
+  - NOMBRE_CONTRATO (nvarchar(50)) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - origentarifa (nvarchar(3)) NULL: YES
+  - codigotarifa (nvarchar(20)) NULL: YES
+  - descripciontarifa (nvarchar(250)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - codigoResolucion (nchar(10)) NULL: NO
+  - nombre_ (nvarchar(200)) NULL: NO
+  - Grupo (nvarchar(45)) NULL: NO
+  - codreso (nchar(2)) NULL: YES
+  - Valor_aceptado (numeric) NULL: YES
+  - Valor_apagar (numeric) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - Id (numeric) NULL: NO
+  - FechaFinal (datetime) NULL: YES
+  - FechaCreacion (datetime) NULL: YES
+  - Usuario (nvarchar(50)) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - PERIODOANO (int) NULL: YES
+  - PERIODOMES (int) NULL: YES
+
+TABLE: V_INFORME_GLOSAS_CONCILIADO_POR_FACTURA
+  - IdFactura (numeric) NULL: NO
+  - vcon (numeric) NULL: YES
+  - vapagar (numeric) NULL: YES
+  - vaceptado (numeric) NULL: YES
+  - conciliaciones (int) NULL: YES
+
+TABLE: v_informe_glosas_pBI
+  - Sabana (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - Nombre (nvarchar(150)) NULL: YES
+  - cant (int) NULL: YES
+  - MesObj (int) NULL: YES
+  - AñoObj (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - Valor_Facturado (numeric) NULL: NO
+  - Valor_Glosado (numeric) NULL: NO
+  - V_Aceptado (numeric) NULL: YES
+  - V_Soportado (numeric) NULL: YES
+  - TipoObjecion (nvarchar(2)) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - MesRAD (int) NULL: YES
+  - AñoRAD (int) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - tIEMPO_ (int) NULL: YES
+
+TABLE: V_LISTADO_REIVION_FACTURAS_TERAPIA
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Id (int) NULL: NO
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - ing (int) NULL: YES
+  - Fec_Ingreso (datetime) NULL: NO
+  - Hora_Ingreso (datetime) NULL: YES
+  - Usu_Admision (nvarchar(15)) NULL: YES
+  - Via_Ingreso (nvarchar(2)) NULL: YES
+  - Causa_Externa (nvarchar(3)) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+  - Fecha_Nac (datetime) NULL: YES
+  - Tipo_Edad (nvarchar(1)) NULL: YES
+  - Edad (int) NULL: YES
+  - Sexo (nvarchar(1)) NULL: NO
+  - Estado_Civil (nvarchar(15)) NULL: YES
+  - Linea_Pago_1 (int) NULL: NO
+  - No_Admision (numeric) NULL: YES
+  - Cod_Medico (nvarchar(10)) NULL: YES
+  - FechaControl (datetime) NULL: YES
+  - Observaciones (nvarchar(200)) NULL: YES
+  - IdEspecialidad (int) NULL: YES
+  - Fuac (datetime) NULL: YES
+  - IdCita (numeric) NULL: YES
+  - Cod_UsuBloquea (nvarchar(10)) NULL: YES
+  - Fecha_Bloqueo (datetime) NULL: YES
+  - hora_nac (nvarchar(5)) NULL: YES
+  - Linea_Pago_2 (int) NULL: YES
+  - Linea_Pago_3 (int) NULL: YES
+  - Linea_Pago_4 (int) NULL: YES
+  - Estado (nvarchar(2)) NULL: YES
+  - DetalleEvento (nvarchar(-1)) NULL: YES
+  - Cod_Usu_Actual (nchar(10)) NULL: YES
+  - IdSucursal (int) NULL: NO
+  - IdTipoingreso (numeric) NULL: NO
+  - Escaladownton (int) NULL: YES
+  - Escalanorton (int) NULL: YES
+  - Cod_Usu_Valida (nchar(10)) NULL: YES
+  - FechaValidacion (datetime) NULL: YES
+  - IdAdmisiones_Soporte (numeric) NULL: YES
+  - IdPacientes_Accidentes_EF (numeric) NULL: YES
+
+TABLE: V_PENDIENTESFACTURAR
+  - ID (int) NULL: YES
+  - Motivo_consulta (ntext(1073741823)) NULL: YES
+  - Enfermedad_Actual (nvarchar(4000)) NULL: YES
+  - Examen_Fisico (nvarchar(-1)) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - Estado (nvarchar(2)) NULL: YES
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Unidad_Funcional (nvarchar(5)) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - Fec_Ingreso (datetime) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - Apellido1 (nvarchar(50)) NULL: NO
+  - Apellido2 (nvarchar(50)) NULL: YES
+  - Nombre1 (nvarchar(50)) NULL: NO
+  - Nombre2 (nvarchar(50)) NULL: YES
+
+TABLE: V_RELACIONES_ENVIO_FACTURAS
+  - id (numeric) NULL: NO
+  - Sucursal (nchar(150)) NULL: YES
+  - NOMBRE (nvarchar(203)) NULL: YES
+  - UNIDAD FUNCIONAL (nvarchar(5)) NULL: NO
+  - Factura (nvarchar(15)) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdRelacionEnvio (numeric) NULL: YES
+  - FECHA FACTURA (datetime) NULL: YES
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NoRadicado (nvarchar(20)) NULL: YES
+  - CUV (varchar(120)) NULL: YES
+
+TABLE: V_REVISION_FACTURA_OBJECION
+  - Id (numeric) NULL: NO
+  - IdFactura (numeric) NULL: NO
+  - IdObjecion (numeric) NULL: NO
+  - Revision (varchar(-1)) NULL: YES
+
+TABLE: v_revision_glosa_creada
+  - GRUPO_ (varchar(18)) NULL: NO
+  - SALDO (numeric) NULL: YES
+  - AA (int) NULL: YES
+  - MM (int) NULL: YES
+  - Id (numeric) NULL: NO
+  - IdEstado (numeric) NULL: NO
+  - Nombre (nvarchar(150)) NULL: YES
+  - Valor_Objecion (numeric) NULL: NO
+  - Documento (nvarchar(20)) NULL: YES
+  - FechaObjecion (datetime) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - VT (numeric) NULL: YES
+  - VR (numeric) NULL: YES
+  - VICA (numeric) NULL: YES
+
+===== SCHEMAS IN DB: jarbFacturacion =====
+
+TABLE: CONTABILIDAD X FACTURA
+  - id (int) NULL: NO
+  - CONTRATO (nvarchar(50)) NULL: YES
+  - CODIGO (nvarchar(255)) NULL: YES
+  - CCOSTOCEXTERNA (nvarchar(50)) NULL: YES
+  - SumaDeVALOR FACCONSULTA (float) NULL: YES
+  - SumaDeCOOPAGO (float) NULL: YES
+  - SumaDeCUOTA MODERADORA (float) NULL: YES
+  - SumaDeTOTAL CONSULTA (float) NULL: YES
+  - No CUENTA (nvarchar(50)) NULL: YES
+  - FACTURA (int) NULL: YES
+  - CANTIDAD (int) NULL: YES
+  - NOMBRE (nvarchar(200)) NULL: YES
+
+TABLE: DOCUMENTOS GLOSAS TMP
+  - NDOCUMENTO (int) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - VALOR (int) NULL: YES
+  - DOCUMENTO (nvarchar(50)) NULL: YES
+  - TIPO DE PAGO (nvarchar(20)) NULL: YES
+  - DESCRIPCIONDOCEPS (ntext(1073741823)) NULL: YES
+  - VALORSOPORTE (int) NULL: YES
+  - DOCUMENTORESPUESTA (nvarchar(50)) NULL: YES
+  - DESCRIPCIONRESPUESTA (ntext(1073741823)) NULL: YES
+  - FECHADOCUMENTOSOPORTE (datetime2) NULL: YES
+
+TABLE: FACTURADORES
+  - CODIGO (int) NULL: NO
+  - FACTURADOR (nvarchar(50)) NULL: YES
+  - CLAVE (nvarchar(255)) NULL: YES
+  - CONFIRMAR (nvarchar(20)) NULL: YES
+  - ESTADO (int) NULL: YES
+  - COD_USUARIO_HC (nvarchar(10)) NULL: NO
+  - Firma (image(2147483647)) NULL: YES
+
+TABLE: FACTURAS_ANULADAS
+  - Factura (nvarchar(15)) NULL: YES
+
+TABLE: INFORME_FACTURACION
+  - NDOCUEMENTO (int) NULL: YES
+  - RADICACION (varchar(9)) NULL: NO
+  - ESTADO (varchar(9)) NULL: NO
+  - NUMERO FACTURA (int) NULL: YES
+  - IdSucursal (int) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: NO
+  - CODIGO (int) NULL: NO
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: NO
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - TOTAL (float) NULL: YES
+  - FECHA_FAC (datetime) NULL: YES
+  - AÑO_FAC (int) NULL: YES
+  - MES_FAC (int) NULL: YES
+  - FECHA INGRESO (datetime) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - DIAS_DESDE_EGRESO (int) NULL: YES
+  - FAC_ANULADA (nvarchar(15)) NULL: YES
+  - IdEstado (numeric) NULL: YES
+
+TABLE: INFORME_FACTURACION_MATERIAL_PENDIENTE
+  - CODIGO (int) NULL: NO
+  - CODIGO SERVICIO OTROS (nvarchar(20)) NULL: NO
+  - NOMBRE DEL SERVICIO (nvarchar(255)) NULL: YES
+  - CANTIDAD (int) NULL: YES
+  - VALOR UNITARIO OTROS (int) NULL: YES
+  - VALOR FACOTROS (int) NULL: YES
+  - TOTAL OTROS (int) NULL: YES
+  - val (int) NULL: YES
+  - VALORAPROX (int) NULL: YES
+
+TABLE: INFORME_FACTURACION_ONLINE
+  - Id (numeric) NULL: NO
+  - CODIGO CONSULTA (nvarchar(20)) NULL: YES
+  - VALOR (numeric) NULL: YES
+  - VALOR T (numeric) NULL: YES
+  - VALOR FACCONSULTA (numeric) NULL: YES
+  - SumaDeCUOTA MODERADORA (numeric) NULL: YES
+  - SumaDeTOTAL CONSULTA (numeric) NULL: YES
+  - PROCEDIMIENTOS (nvarchar(255)) NULL: YES
+  - NUMERO FACTURA (numeric) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: YES
+  - NOMBRE (nvarchar(80)) NULL: YES
+  - CANTIDAD (numeric) NULL: YES
+  - CCOSTOCEXTERNA (nvarchar(50)) NULL: YES
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: YES
+  - FECHA CONSULTA (datetime) NULL: YES
+  - ESTRATO (nchar(10)) NULL: YES
+  - CODIGOCONCEPTO (nvarchar(2)) NULL: YES
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - FECHA INGRESO (datetime) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - FACTU (nvarchar(255)) NULL: YES
+  - COOPAGOS (numeric) NULL: YES
+  - CUOTAMODERADORAFAC (numeric) NULL: YES
+  - OTRODESCUENTO (numeric) NULL: YES
+  - CUAL (nvarchar(100)) NULL: YES
+  - ORDEN (int) NULL: YES
+  - PROFESIONAL (nvarchar(150)) NULL: YES
+  - REGCIRU (int) NULL: YES
+  - ATC (nvarchar(255)) NULL: YES
+  - RESOLUCION (nvarchar(-1)) NULL: YES
+  - FACTURA (numeric) NULL: YES
+  - ESTADO (nchar(30)) NULL: YES
+  - EDAD (nvarchar(50)) NULL: YES
+  - No_admision (numeric) NULL: YES
+  - DATO_PACIENTE (nvarchar(500)) NULL: YES
+  - ACOSTADO (nchar(1)) NULL: YES
+
+TABLE: INFORME_FACTURACION_ONLINE_FEC
+  - FECHAREP (datetime) NULL: YES
+
+TABLE: TEMPVR_FACTURA_TEMP
+  - Id (numeric) NULL: NO
+  - CODIGO CONSULTA (nvarchar(20)) NULL: YES
+  - VALOR (float) NULL: YES
+  - VALOR T (float) NULL: YES
+  - VALOR FACCONSULTA (int) NULL: YES
+  - SumaDeCUOTA MODERADORA (float) NULL: YES
+  - SumaDeTOTAL CONSULTA (float) NULL: YES
+  - PROCEDIMIENTOS (nvarchar(255)) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: YES
+  - NOMBRE (nvarchar(80)) NULL: YES
+  - CANTIDAD (int) NULL: YES
+  - CCOSTOCEXTERNA (nvarchar(50)) NULL: YES
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: YES
+  - FECHA CONSULTA (datetime) NULL: YES
+  - ESTRATO (float) NULL: YES
+  - EDAD (nvarchar(3)) NULL: YES
+  - CODIGOCONCEPTO (nvarchar(2)) NULL: YES
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - FECHA INGRESO (datetime) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - FACTU (nvarchar(255)) NULL: YES
+  - COOPAGOS (float) NULL: YES
+  - CUOTAMODERADORAFAC (float) NULL: YES
+  - OTRODESCUENTO (float) NULL: YES
+  - CUAL (nvarchar(100)) NULL: YES
+  - ORDEN (int) NULL: YES
+  - PROFESIONAL (nvarchar(150)) NULL: YES
+  - REGCIRU (int) NULL: YES
+  - ATC (nvarchar(255)) NULL: YES
+  - RESOLUCION (nvarchar(-1)) NULL: YES
+  - codHONORARIOS (nvarchar(20)) NULL: YES
+  - CodANESTESIA (nvarchar(20)) NULL: YES
+  - codDERECHOS (nvarchar(20)) NULL: YES
+  - codMATERIALES (nvarchar(20)) NULL: YES
+  - codAYUDANTIA (nvarchar(20)) NULL: YES
+  - CODGRUPO (nvarchar(3)) NULL: YES
+  - HONORARIOS PORC (int) NULL: YES
+  - ANESTESIA PORC (int) NULL: YES
+  - DER SALA PORC (int) NULL: YES
+  - MATERIALES PORC (int) NULL: YES
+  - AYUDANTIA PORC (int) NULL: YES
+  - INCRUENTO (int) NULL: YES
+  - FECHA QX (datetime) NULL: YES
+
+TABLE: TOTROS_FacturaProveedor
+  - Id (numeric) NULL: NO
+  - Codigo_T_OTROS (numeric) NULL: NO
+  - Id_FacturasProveedor_EF (numeric) NULL: NO
+  - CODIGOFAC (int) NULL: NO
+
+TABLE: V_DATOS_GENERALES_FACTURA
+  - periodo (varchar(21)) NULL: YES
+  - anegre (int) NULL: YES
+  - mesgre (int) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - CODIGO (int) NULL: NO
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: NO
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: NO
+  - NOMBRE (nvarchar(80)) NULL: NO
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - FECHA INGRESO (datetime) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - FECHA FACTURA (datetime) NULL: YES
+  - TOTAL (float) NULL: YES
+  - DATGLOSA (varchar(9)) NULL: NO
+  - vsinglosa (float) NULL: YES
+  - vglo (numeric) NULL: YES
+  - acep (numeric) NULL: YES
+  - pag (numeric) NULL: YES
+  - Estado_ (nchar(20)) NULL: YES
+  - FechaRadica (datetime) NULL: YES
+  - DATDEVOLUCIONM (varchar(14)) NULL: NO
+  - Valor_Objecion (numeric) NULL: YES
+  - FechaObjecion (datetime) NULL: YES
+  - Valor_Facturado (numeric) NULL: YES
+  - Valor_Glosado (numeric) NULL: YES
+  - DescripcionMotivoDV (nvarchar(-1)) NULL: YES
+  - RespuestaDV (nvarchar(-1)) NULL: YES
+  - Valor_Aceptado (numeric) NULL: YES
+  - Valor_Apagar (numeric) NULL: YES
+
+TABLE: V_DETALLEFACTURA
+  - NUMERO FACTURA (int) NULL: NO
+  - rec (int) NULL: NO
+  - orden (int) NULL: YES
+  - FECHA (datetime) NULL: YES
+  - CODIGO REAL (nvarchar(50)) NULL: YES
+  - VALOR UNITARIO OTROS (int) NULL: YES
+  - VALOR T (int) NULL: YES
+  - SumaDeVALOR FACOTROS (int) NULL: YES
+  - SumaDeCUOTA (int) NULL: YES
+  - SumaDeDESCUENTO OTROS (int) NULL: YES
+  - SumaDeTOTAL OTROS (int) NULL: YES
+  - NOMBRE DEL SERVICIO (nvarchar(255)) NULL: YES
+  - NoAdmision (int) NULL: NO
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: NO
+  - NOMBRE (nvarchar(80)) NULL: NO
+  - SumaDeCANTIDAD (int) NULL: YES
+
+TABLE: V_FACTURACION_CEXTERNA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+
+TABLE: V_FACTURACION_HOSPITALARIA
+  - FACTURAS (varchar(-1)) NULL: YES
+  - ADMISIONES (varchar(-1)) NULL: YES
+  - id (numeric) NULL: NO
+  - IdRelacionEnvio (numeric) NULL: YES
+  - IdApb (numeric) NULL: NO
+  - No_Admision (numeric) NULL: NO
+  - AdmisionFacturacion (numeric) NULL: YES
+  - Factura (nvarchar(15)) NULL: YES
+  - ValorFactura (numeric) NULL: YES
+  - Coopago (numeric) NULL: YES
+  - Descuento (numeric) NULL: YES
+  - ValorPagado (numeric) NULL: YES
+  - ValorImpuestos (numeric) NULL: YES
+  - ValorGlosaAceptada (numeric) NULL: YES
+  - ValorGlosaAPagar (numeric) NULL: YES
+  - ValorConciliacionAceptada (numeric) NULL: YES
+  - ValorConciliacionAPagar (numeric) NULL: YES
+  - ValorConciliacionConceptoTercero (numeric) NULL: YES
+  - IdEstado (numeric) NULL: NO
+  - No_Identificacion (nvarchar(20)) NULL: NO
+  - NOMBRE CONTRATO (nvarchar(50)) NULL: YES
+  - Nompaciente (nvarchar(203)) NULL: NO
+  - CODIGO (int) NULL: YES
+
+TABLE: V_FACTURADO_MEDICAMENTOS_analisis_facturado_vs_almacen
+  - NUMERO FACTURA (int) NULL: NO
+  - CODIGO (int) NULL: NO
+  - a (int) NULL: YES
+  - m (int) NULL: YES
+  - CODIGO HOSPITAL (nvarchar(50)) NULL: YES
+  - NOMBRE MEDICAMENTO (nvarchar(255)) NULL: YES
+  - VALOR UNITARIO (int) NULL: YES
+  - FECHA (datetime) NULL: YES
+  - NUMERO UNIDADES (int) NULL: NO
+  - VALOR MEDICAMENTO UNT (int) NULL: NO
+  - VALOR FACMEDICAMENTOS (int) NULL: NO
+  - CODIGOCONCEPTO (nvarchar(50)) NULL: YES
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - MI (numeric) NULL: YES
+  - MA (numeric) NULL: YES
+
+TABLE: V_FACTURADO_OTROS
+  - CODIGO (int) NULL: NO
+  - a (int) NULL: YES
+  - m (int) NULL: YES
+  - CODIGO REAL (nvarchar(50)) NULL: YES
+  - PROCEDIMIENTOS (nvarchar(255)) NULL: NO
+  - VALOR (int) NULL: NO
+  - FECHA (datetime) NULL: YES
+  - CANTIDAD (int) NULL: YES
+  - VALOR UNITARIO OTROS (int) NULL: YES
+  - VALOR FACOTROS (int) NULL: YES
+  - CODIGOCONCEPTO (nvarchar(2)) NULL: NO
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+
+TABLE: V_FACTURADO_OTROS_analisis_facturado_vs_almacen
+  - NUMERO FACTURA (int) NULL: NO
+  - CODIGO (int) NULL: NO
+  - a (int) NULL: YES
+  - m (int) NULL: YES
+  - CODIGO REAL (nvarchar(50)) NULL: YES
+  - PROCEDIMIENTOS (nvarchar(255)) NULL: NO
+  - VALOR (int) NULL: NO
+  - FECHA (datetime) NULL: YES
+  - CANTIDAD (int) NULL: YES
+  - VALOR UNITARIO OTROS (int) NULL: YES
+  - VALOR FACOTROS (int) NULL: YES
+  - CODIGOCONCEPTO (nvarchar(2)) NULL: NO
+  - NOMBRECONCEPTO (nvarchar(50)) NULL: YES
+  - MI (numeric) NULL: YES
+  - MA (numeric) NULL: YES
+
+TABLE: V_FACTURAS_A_REVISAR
+  - CODIGO (int) NULL: NO
+  - NDOCUEMENTO (int) NULL: YES
+  - NUMCOBRO (nvarchar(2)) NULL: YES
+  - CODIGO IPS (nvarchar(50)) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - NUMERO FACTURA (int) NULL: YES
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: NO
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: NO
+  - NOMBRE (nvarchar(80)) NULL: NO
+  - NOMBREP (nvarchar(50)) NULL: YES
+  - No POLIZA (nvarchar(50)) NULL: YES
+  - CODIGOFAC (int) NULL: YES
+  - ODONTOLOGO (nvarchar(50)) NULL: YES
+  - SUBGRUPO (nvarchar(50)) NULL: YES
+  - CAMA (nvarchar(5)) NULL: YES
+  - ESTADO PACIENTE (int) NULL: YES
+  - ESTRATO (nvarchar(1)) NULL: YES
+  - FECHA INGRESO (datetime) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - FECHA FACTURA (datetime) NULL: YES
+  - HORA (datetime) NULL: YES
+  - TOTAL (float) NULL: YES
+  - CUOTAMODERADORA (float) NULL: YES
+  - DESCUENTOS (float) NULL: YES
+  - NETO (float) NULL: YES
+  - MATERNA (nvarchar(1)) NULL: YES
+  - HORA_ENTREGA (datetime) NULL: YES
+  - FECHA_ENTREGA (datetime) NULL: YES
+  - NOMBRE_TRIPULACION (nvarchar(150)) NULL: YES
+  - TIPO_REMISION (nvarchar(1)) NULL: YES
+  - EMPRESA_AMBULANCIA (nvarchar(100)) NULL: YES
+  - ADMISION_VESALIUS (int) NULL: NO
+  - IdSucursal (int) NULL: YES
+
+TABLE: V_FACTURAS_PARA_ENVIAR_A_DIAN
+  - AdmisionFacturacion (numeric) NULL: NO
+  - NUMERO FACTURA (int) NULL: YES
+  - procesada (nvarchar(1)) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - TOTAL (float) NULL: YES
+  - CUOTAMODERADORA (float) NULL: YES
+  - DESCUENTOS (float) NULL: YES
+  - NETO (float) NULL: YES
+  - FECHA EGRESO (datetime) NULL: YES
+  - ESTADO PACIENTE (int) NULL: YES
+
+TABLE: V_LISTA_MED_INS_FACTURA
+  - GRUPO (varchar(3)) NULL: NO
+  - codmed_ins (nvarchar(20)) NULL: NO
+  - Descipcion (nvarchar(255)) NULL: YES
+  - cum_invima_tarifa (nvarchar(50)) NULL: YES
+  - cum_invima_detalleFac (varchar(15)) NULL: YES
+  - Nombre_Invima (nvarchar(260)) NULL: YES
+  - DesInvima (nvarchar(130)) NULL: YES
+
+TABLE: V_LISTADO_FACTURAS
+  - CODIGO (int) NULL: NO
+  - No_Admision (numeric) NULL: YES
+  - NUMERO FACTURA (int) NULL: YES
+  - NUMERO IDENTIFIACION (nvarchar(20)) NULL: NO
+  - NOMBRE (nvarchar(80)) NULL: NO
+  - FECHA EGRESO (datetime) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - Estado_ (nchar(20)) NULL: YES
+  - TOTAL (float) NULL: YES
+  - FECHA FACTURA (datetime) NULL: YES
+  - AN_GRE (int) NULL: YES
+  - ME_GRE (int) NULL: YES
+  - UNIDAD FUNCIONAL (nvarchar(50)) NULL: NO
+  - CUOTAMODERADORA (float) NULL: YES
+  - DESCUENTOS (float) NULL: YES
+  - NETO (float) NULL: YES
+
+TABLE: V_procedimientos_facturados
+  - NUMERO FACTURA (int) NULL: YES
+  - CONTRATO (nvarchar(50)) NULL: NO
+  - FECHA FACTURA (datetime) NULL: YES
+  - CODIGO (nvarchar(50)) NULL: NO
+  - CODIGO REAL (nvarchar(20)) NULL: YES
+  - PROCEDIMIENTOS (nvarchar(250)) NULL: YES
+  - VALOR (float) NULL: YES
+  - VALOR FACPROCEDIMIENTO (int) NULL: YES

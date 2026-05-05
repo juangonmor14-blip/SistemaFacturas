@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema JARB — Monitor de Glosas IA</title>
+    <meta name="description"
+        content="Dashboard en tiempo real del procesamiento automático de correos, facturas y glosas SOAT con inteligencia artificial.">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060B18;
+            --bg-card: #0D1526;
+            --bg-card2: #111B30;
+            --border: rgba(255, 255, 255, 0.07);
+            --primary: #4F46E5;
+            --accent: #00D4FF;
+            --accent2: #7C3AED;
+            --text: #F1F5F9;
+            --muted: #64748B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --orange: #F97316;
+            --sidebar-w: 260px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            gap: 2.5rem;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-icon svg {
+            width: 22px;
+            height: 22px;
+            color: #fff;
+        }
+
+        .brand-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--muted);
+            margin-top: -2px;
+        }
+
+        .nav-section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            color: var(--muted);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            text-decoration: none;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover {
+            background: rgba(79, 70, 229, 0.08);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: rgba(79, 70, 229, 0.12);
+            color: var(--accent);
+            border-color: rgba(0, 212, 255, 0.15);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 100px;
+            padding: 0.6rem 1rem;
+            font-size: 0.8rem;
+            color: var(--success);
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ── MAIN ── */
+        .main {
+            flex: 1;
+            margin-left: var(--sidebar-w);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── TOP BAR ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2.5rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(6, 11, 24, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .topbar-title p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #4338CA;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-ghost {
+            background: var(--bg-card2);
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ── CONTENT ── */
+        .content {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* ── METRICS GRID ── */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(0, 212, 255, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .metric-card .glow {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            opacity: 0.06;
+            filter: blur(20px);
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .metric-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metric-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .metric-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .metric-sub {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.5rem;
+        }
+
+        /* ── SECTION CARD ── */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+        }
+
+        /* ── TABLE ── */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        td {
+            padding: 1.1rem 1.5rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: background 0.15s;
+        }
+
+        tbody tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ── BADGES ── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .badge-gl {
+            background: rgba(249, 115, 22, 0.12);
+            color: var(--orange);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+
+        .badge-dv {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .badge-fel {
+            background: rgba(79, 70, 229, 0.12);
+            color: #818CF8;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .badge-ok {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .badge-off {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* ── MODAL OVERLAY ── */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            animation: scaleIn 0.25s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.75rem;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-card2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-close svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .motivo-item {
+            background: var(--bg-card2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .motivo-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            background: rgba(79, 70, 229, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #818CF8;
+        }
+
+        .motivo-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .motivo-info dt {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .motivo-info dd {
+            font-size: 0.9rem;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        /* ── CORREOS TABLE ── */
+        .correo-row-enabled {
+            border-left: 3px solid var(--success);
+        }
+
+        .correo-row-disabled {
+            border-left: 3px solid transparent;
+        }
+
+        /* ── EMPTY / LOADER / ERROR ── */
+        .state-msg {
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .state-msg svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.3;
+        }
+
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid rgba(0, 212, 255, 0.15);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── TABS ── */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1.5rem 2rem 0;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--text);
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 0;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* ── MISC ── */
+        .mono {
+            font-family: monospace;
+        }
+
+        .text-muted {
+            color: var(--muted);
+        }
+
+        .text-success {
+            color: var(--success);
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        .fw-700 {
+            font-weight: 700;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Stagger animation delays */
+        .metric-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .metric-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .metric-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .metric-card:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .metric-card:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        /* Refresh animation */
+        .rotating {
+            animation: spin 1s linear infinite !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="logo-jarbsalud.png" alt="Logo JARB Salud"
+                style="width: 42px; height: 42px; object-fit: contain; background: #ffffff; border-radius: 10px; padding: 2px;">
+            <div class="brand-text">
+                JARB Salud
+                <span>Monitor IA de Glosas</span>
+            </div>
+        </div>
+
+        <div>
+            <p class="nav-section-label" style="margin-bottom:0.75rem">Menú</p>
+            <nav class="nav-links">
+                <a class="nav-item active" id="nav-dashboard" onclick="showTab('dashboard')">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a class="nav-item" id="nav-facturas" onclick="showTab('facturas')">
+                    <i data-lucide="file-text"></i> Facturas
+                </a>
+                <a class="nav-item" id="nav-correos" onclick="showTab('correos')">
+                    <i data-lucide="mail"></i> Remitentes
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-pill">
+                <span class="pulse"></span>
+                Worker activo · cada 60s
+            </div>
+        </div>
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <main class="main">
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1 id="page-title">Dashboard</h1>
+                <p id="page-sub">Resumen general del procesamiento IA</p>
+            </div>
+            <div class="topbar-actions">
+                <div id="last-update"
+                    style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--muted);margin-right:0.5rem">
+                </div>
+                <button class="btn btn-ghost" onclick="refreshAll()" id="btnRefresh">
+                    <i data-lucide="refresh-cw" id="refresh-icon"></i> Actualizar
+                </button>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- ── TAB: DASHBOARD ── -->
+            <div class="tab-pane active" id="tab-dashboard">
+
+                <!-- METRICS -->
+                <div class="metrics-grid" id="metrics-container">
+                    <div class="state-msg">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+
+                <!-- FACTURAS TABLE -->
+                <div class="section-card" style="animation-delay:0.3s">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i data-lucide="activity"></i>
+                            Facturas Procesadas Recientemente
+                        </div>
+                        <span id="badge-total" class="badge badge-fel" style="font-size:0.75rem">—</span>
+                    </div>
+                    <div id="facturas-table-container">
+                        <div class="state-msg">
+                            <div class="spinner"></div>
+                            <p>Cargando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TAB: FACTURAS ── -->
+            <div class="tab-pane" id="tab-facturas">
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i data-lucide="file-search"></i>
+                            Todas las Facturas con Glosas
+                        </div>
+                    </div>
+                    <div id="all-facturas-container">
+                        <div class="state-msg">
+                            <div class="spinner"></div>
+                            <p>Cargando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TAB: CORREOS ── -->
+            <div class="tab-pane" id="tab-correos">
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i data-lucide="shield-check"></i>
+                            Remitentes Habilitados
+                        </div>
+                    </div>
+                    <div id="correos-container">
+                        <div class="state-msg">
+                            <div class="spinner"></div>
+                            <p>Cargando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /content -->
+    </main>
+
+    <!-- ══ MODAL: Detalle Motivos ══ -->
+    <div class="overlay" id="overlay" onclick="closeModal(event)">
+        <div class="modal" id="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="modal-title">Detalle de Glosas</div>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-top:4px" id="modal-sub"></div>
+                </div>
+                <button class="modal-close" onclick="document.getElementById('overlay').classList.remove('open')">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'http://localhost:5117/api';
+
+        // ─── UTILS ───────────────────────────────────────────────────────────────
+
+        const fmt = (v) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(v || 0);
+        const fmtDate = (d) => d ? new Date(d).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+
+        async function apiFetch(path) {
+            const r = await fetch(API + path);
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+        }
+
+        // ─── TABS ─────────────────────────────────────────────────────────────────
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('nav-' + tab).classList.add('active');
+
+            const titles = {
+                dashboard: ['Dashboard', 'Resumen general del procesamiento IA'],
+                facturas: ['Facturas', 'Histórico completo de facturas procesadas'],
+                correos: ['Remitentes', 'Aseguradoras habilitadas para procesamiento automático']
+            };
+            document.getElementById('page-title').textContent = titles[tab][0];
+            document.getElementById('page-sub').textContent = titles[tab][1];
+
+            if (tab === 'facturas') loadAllFacturas();
+            if (tab === 'correos') loadCorreos();
+        }
+
+        // ─── DASHBOARD ────────────────────────────────────────────────────────────
+
+        async function loadDashboard() {
+            try {
+                const [stats, fac] = await Promise.all([
+                    apiFetch('/dashboard/stats'),
+                    apiFetch('/glosas?pageSize=10')
+                ]);
+                renderMetrics(stats);
+                renderFacturasTable(fac.data, 'facturas-table-container', true);
+                document.getElementById('badge-total').textContent = `${stats.totalFacturas} facturas`;
+                markUpdated();
+            } catch (e) {
+                document.getElementById('metrics-container').innerHTML = renderError('No se pudo conectar con la API en localhost:5117');
+                document.getElementById('facturas-table-container').innerHTML = '';
+            }
+        }
+
+        function renderMetrics(s) {
+            const cards = [
+                { label: 'Correos Procesados', value: s.totalCorreos, icon: 'mail-check', color: '#4F46E5', glow: '#4F46E5' },
+                { label: 'Facturas con Glosa', value: s.totalFacturas, icon: 'file-text', color: '#00D4FF', glow: '#00D4FF' },
+                { label: 'Ítems Glosados', value: s.totalGlosas, icon: 'list-checks', color: '#7C3AED', glow: '#7C3AED' },
+                { label: 'Total Glosado', value: fmt(s.montoGlosado), icon: 'trending-down', color: '#F97316', glow: '#F97316', mono: true },
+                { label: 'Total Facturado', value: fmt(s.montoFacturado), icon: 'dollar-sign', color: '#10B981', glow: '#10B981', mono: true },
+            ];
+            document.getElementById('metrics-container').innerHTML = cards.map(c => `
+            <div class="metric-card">
+                <div class="glow" style="background:${c.glow}"></div>
+                <div class="metric-label">
+                    ${c.label}
+                    <div class="metric-icon" style="background:${c.color}18; color:${c.color}">
+                        <i data-lucide="${c.icon}"></i>
+                    </div>
+                </div>
+                <div class="metric-value ${c.mono ? 'mono' : ''}" style="color:${c.color}; font-size:${c.mono ? '1.5rem' : '2.2rem'}">${c.value}</div>
+            </div>
+        `).join('');
+            lucide.createIcons();
+        }
+
+        // ─── FACTURAS TABLE ───────────────────────────────────────────────────────
+
+        function renderFacturasTable(data, containerId, compact = false) {
+            const el = document.getElementById(containerId);
+            if (!data || data.length === 0) {
+                el.innerHTML = `<div class="state-msg"><i data-lucide="inbox"></i><p>Sin facturas procesadas aún. Envía un correo con PDF para comenzar.</p></div>`;
+                lucide.createIcons(); return;
+            }
+            el.innerHTML = `
+            <div class="table-wrapper">
+            <table>
+                <thead><tr>
+                    <th>Factura</th>
+                    <th>Empresa</th>
+                    <th>Valor Facturado</th>
+                    <th>Total Glosado</th>
+                    <th>Hojas</th>
+                    <th>Correo</th>
+                    <th>Fecha</th>
+                    <th></th>
+                </tr></thead>
+                <tbody>
+                ${data.map(f => `
+                    <tr>
+                        <td><span class="badge badge-fel"><i data-lucide="file-text"></i>${f.codigoFactura}</span></td>
+                        <td style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:0.82rem">${f.empresaObjecion || '—'}</td>
+                        <td class="mono text-muted">${fmt(f.totalValorFactura)}</td>
+                        <td class="mono fw-700" style="color:var(--orange)">${fmt(f.valorTotalGlosado)}</td>
+                        <td class="text-muted" style="font-size:0.82rem">${f.hojaInicio ?? '?'} → ${f.hojaFin ?? '?'}</td>
+                        <td style="font-size:0.78rem; color:var(--muted); max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${f.correoOrigen || '—'}</td>
+                        <td style="font-size:0.8rem; color:var(--muted)">${fmtDate(f.fechaCreacion)}</td>
+                        <td>
+                            <button class="btn btn-ghost" style="padding:0.4rem 0.75rem; font-size:0.78rem"
+                                onclick="openMotivos('${f.codigoFactura}', '${f.empresaObjecion?.replace(/'/g, '') || ''}', '${fmt(f.valorTotalGlosado)}')">
+                                <i data-lucide="zoom-in"></i> Ver glosas
+                            </button>
+                        </td>
+                    </tr>
+                `).join('')}
+                </tbody>
+            </table>
+            </div>`;
+            lucide.createIcons();
+        }
+
+        // ─── ALL FACTURAS TAB ────────────────────────────────────────────────────
+
+        async function loadAllFacturas() {
+            try {
+                const res = await apiFetch('/glosas?pageSize=100');
+                renderFacturasTable(res.data, 'all-facturas-container', false);
+            } catch (e) {
+                document.getElementById('all-facturas-container').innerHTML = renderError(e.message);
+            }
+        }
+
+        // ─── CORREOS TAB ──────────────────────────────────────────────────────────
+
+        async function loadCorreos() {
+            try {
+                const data = await apiFetch('/glosas/correos');
+                const el = document.getElementById('correos-container');
+                if (!data.length) {
+                    el.innerHTML = `<div class="state-msg"><i data-lucide="mail-x"></i><p>No hay remitentes registrados.</p></div>`;
+                    lucide.createIcons(); return;
+                }
+                el.innerHTML = `
+                <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>Estado</th><th>Correo</th><th>Aseguradora</th><th>Tipo</th><th>Fecha Registro</th>
+                    </tr></thead>
+                    <tbody>
+                    ${data.map(c => `
+                        <tr class="${c.estado === 'Habilitado' ? 'correo-row-enabled' : 'correo-row-disabled'}">
+                            <td><span class="badge ${c.estado === 'Habilitado' ? 'badge-ok' : 'badge-off'}">
+                                <i data-lucide="${c.estado === 'Habilitado' ? 'check-circle' : 'x-circle'}"></i>
+                                ${c.estado}
+                            </span></td>
+                            <td class="mono" style="font-size:0.85rem">${c.correo}</td>
+                            <td>${c.aseguradora || '—'}</td>
+                            <td style="color:var(--muted); font-size:0.82rem">${c.tipoCorreo || '—'}</td>
+                            <td style="color:var(--muted); font-size:0.82rem">${fmtDate(c.fechaRegistro)}</td>
+                        </tr>
+                    `).join('')}
+                    </tbody>
+                </table>
+                </div>`;
+                lucide.createIcons();
+            } catch (e) {
+                document.getElementById('correos-container').innerHTML = renderError(e.message);
+            }
+        }
+
+        // ─── MODAL MOTIVOS ────────────────────────────────────────────────────────
+
+        async function openMotivos(codigo, empresa, total) {
+            document.getElementById('modal-title').textContent = `Glosas · ${codigo}`;
+            document.getElementById('modal-sub').textContent = `${empresa}  ·  Total glosado: ${total}`;
+            document.getElementById('modal-body').innerHTML = `<div class="state-msg"><div class="spinner"></div><p>Cargando ítems...</p></div>`;
+            document.getElementById('overlay').classList.add('open');
+            lucide.createIcons();
+            try {
+                const motivos = await apiFetch(`/glosas/${codigo}/motivos`);
+                if (!motivos.length) {
+                    document.getElementById('modal-body').innerHTML = `<div class="state-msg" style="padding:2rem"><i data-lucide="inbox"></i><p>Sin motivos registrados.</p></div>`;
+                } else {
+                    document.getElementById('modal-body').innerHTML = motivos.map((m, i) => `
+                    <div class="motivo-item">
+                        <div class="motivo-num">${i + 1}</div>
+                        <div class="motivo-info">
+                            <dl style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem">
+                                <div><dt>Tipo Objeción</dt><dd><span class="badge ${m.tipoObjecion === 'GL' ? 'badge-gl' : 'badge-dv'}">${m.tipoObjecion}</span></dd></div>
+                                <div><dt>Valor Objetado</dt><dd class="mono fw-700" style="color:var(--orange)">${fmt(m.valorObjetado)}</dd></div>
+                                <div><dt>Código Ítem Factura</dt><dd class="mono">${m.codigoItemFac || '—'}</dd></div>
+                                <div><dt>Código Detalle</dt><dd class="mono">${m.codigoDetalleObje || '—'}</dd></div>
+                                <div style="grid-column:1/-1"><dt>Motivo</dt><dd>${m.motivo || '—'}</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+                `).join('');
+                }
+                lucide.createIcons();
+            } catch (e) {
+                document.getElementById('modal-body').innerHTML = renderError(e.message);
+            }
+        }
+
+        function closeModal(e) {
+            if (e.target === document.getElementById('overlay'))
+                document.getElementById('overlay').classList.remove('open');
+        }
+
+        // ─── HELPERS ──────────────────────────────────────────────────────────────
+
+        function renderError(msg) {
+            return `<div class="state-msg" style="color:var(--danger)">
+            <i data-lucide="server-crash" style="opacity:0.5"></i>
+            <p style="color:var(--danger)">Error de conexión</p>
+            <p style="font-size:0.8rem; color:var(--muted)">${msg}</p>
+            <p style="font-size:0.78rem; color:var(--muted)">Verifica que la API esté corriendo en localhost:5117</p>
+        </div>`;
+        }
+
+        function markUpdated() {
+            const el = document.getElementById('last-update');
+            el.innerHTML = `<i data-lucide="check" style="width:14px;height:14px;color:var(--success)"></i> Actualizado ${new Date().toLocaleTimeString('es-CO')}`;
+            lucide.createIcons();
+        }
+
+        async function refreshAll() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('rotating');
+            await loadDashboard();
+            icon.classList.remove('rotating');
+        }
+
+        // ─── INIT ─────────────────────────────────────────────────────────────────
+
+        lucide.createIcons();
+        loadDashboard();
+        setInterval(loadDashboard, 15000); // Auto-refresh cada 15s
+    </script>
+</body>
+
+</html>

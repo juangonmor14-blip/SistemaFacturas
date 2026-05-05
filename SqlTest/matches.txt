@@ -1,0 +1,62 @@
+DB=jarb                      TABLE=TEMP_GLOSA1__DANIEL
+DB=jarb                      TABLE=T_Factura_Detalle_EF
+DB=jarb                      TABLE=TEMP_GLOSA1_PRUEBA
+DB=jarb                      TABLE=TEMP_T_Factura_EF_AJUSTE_DE_ESTADO
+DB=jarb                      TABLE=T_Factura_Dian_EF
+DB=jarb                      TABLE=TEMP_T_Factura_EF_AJUSTE_DE_ESTADO_noes16
+DB=jarb                      TABLE=T_FacturasProveedor_EF
+DB=jarb                      TABLE=T_Factura_EF
+DB=jarb                      TABLE=temp_facturas
+DB=jarb                      TABLE=T_Log_Estado_Factura_EF
+DB=jarbFacturacion           TABLE=TOTROS_FacturaProveedor
+DB=jarbFacturacion           TABLE=FACTURADORES
+DB=jarbFacturacion           TABLE=CONTABILIDAD X FACTURA
+DB=jarbFacturacion           TABLE=INFORME_FACTURACION_ONLINE
+DB=jarbFacturacion           TABLE=INFORME_FACTURACION_ONLINE_FEC
+DB=jarbFacturacion           TABLE=TEMPVR_FACTURA_TEMP
+DB=jarbFacturacion           TABLE=DOCUMENTOS GLOSAS TMP
+DB=jarbFacturacionterapia    TABLE=DOCUMENTOS GLOSAS TMP
+DB=jarbFacturacionterapia    TABLE=FACTURASADMI
+DB=jarbFacturacionterapia    TABLE=FACTURADORES
+DB=jarbFacturacionterapia    TABLE=ENCABEZADO_BK20210208_ANTES_AJUSTE_FEC_FACTURA_ELECTRONICA
+DB=jarbFacturacionterapia    TABLE=INFORME_FACTURACION_ONLINE_FEC
+DB=jarbFacturacionterapia    TABLE=CONTABILIDAD X FACTURA
+DB=jarbFacturacionterapia    TABLE=TOTROS_FacturaProveedor
+DB=jarbFacturacionNorte134   TABLE=TOTROS_FacturaProveedor
+DB=jarbFacturacionNorte134   TABLE=FACTURADORES
+DB=jarbFacturacionNorte134   TABLE=CONTABILIDAD X FACTURA
+DB=jarbFacturacionNorte134   TABLE=DOCUMENTOS GLOSAS TMP
+DB=JarbInformes              TABLE=INFORME_FACTURACION_ONLINE
+DB=JarbInformes              TABLE=INFORME_FACTURAS_TERAPIA
+DB=JarbInformes              TABLE=INFORME_FACTURAS
+DB=JarbInformes              TABLE=INFORME_FACTURACION_ONLINE_terapia
+DB=JarbInformes              TABLE=INFORME_FACTURACION_ONLINE_terapia_FEC
+DB=JarbInformes              TABLE=INFORME_FACTURACION_ONLINE_FEC
+DB=jarbFacturacionHistorica  TABLE=ENCABEZADO_BK20210208_ANTES_AJUSTE_FEC_FACTURA_ELECTRONICA
+DB=jarbFacturacionHistorica  TABLE=FACTURAS_ESTADO
+DB=JarbHistorica             TABLE=T_Factura_EFCopia201801151750
+DB=JarbHistorica             TABLE=T_Log_Estado_Factura_EF
+DB=bk01FAC                   TABLE=TOTROS_FacturaProveedor
+DB=bk01FAC                   TABLE=FACTURADORES
+DB=bk01FAC                   TABLE=CONTABILIDAD X FACTURA
+DB=bk01FAC                   TABLE=INFORME_FACTURACION_ONLINE
+DB=bk01FAC                   TABLE=INFORME_FACTURACION_ONLINE_FEC
+DB=bk01FAC                   TABLE=TEMPVR_FACTURA_TEMP
+DB=bk01FAC                   TABLE=DOCUMENTOS GLOSAS TMP
+DB=BACKUP08092023            TABLE=DOCUMENTOS GLOSAS TMP
+DB=BACKUP08092023            TABLE=FACTURASADMI
+DB=BACKUP08092023            TABLE=FACTURADORES
+DB=BACKUP08092023            TABLE=ENCABEZADO_BK20210208_ANTES_AJUSTE_FEC_FACTURA_ELECTRONICA
+DB=BACKUP08092023            TABLE=CONTABILIDAD X FACTURA
+DB=BACKUP08092023            TABLE=TOTROS_FacturaProveedor
+DB=jarbCartera               TABLE=T_Factura_EF_Cartera
+DB=jarb30012026              TABLE=TEMP_GLOSA1__DANIEL
+DB=jarb30012026              TABLE=T_Factura_Detalle_EF
+DB=jarb30012026              TABLE=TEMP_GLOSA1_PRUEBA
+DB=jarb30012026              TABLE=TEMP_T_Factura_EF_AJUSTE_DE_ESTADO
+DB=jarb30012026              TABLE=T_Factura_Dian_EF
+DB=jarb30012026              TABLE=TEMP_T_Factura_EF_AJUSTE_DE_ESTADO_noes16
+DB=jarb30012026              TABLE=T_FacturasProveedor_EF
+DB=jarb30012026              TABLE=T_Factura_EF
+DB=jarb30012026              TABLE=temp_facturas
+DB=jarb30012026              TABLE=T_Log_Estado_Factura_EF

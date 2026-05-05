@@ -1,0 +1,85 @@
+===== MUESTRA DE REGISTROS EN T_Factura_EF (CAMPO Factura) =====
+  Id=191406 | Factura=[] | Valor= | Sucursal=2 | Apb=86 | Admision=457787
+  Id=191405 | Factura=[] | Valor= | Sucursal=1 | Apb=130 | Admision=457786
+  Id=191404 | Factura=[] | Valor=1424800 | Sucursal=1 | Apb=165 | Admision=456887
+  Id=191403 | Factura=[] | Valor= | Sucursal=2 | Apb=165 | Admision=457785
+  Id=191402 | Factura=[] | Valor= | Sucursal=2 | Apb=129 | Admision=457784
+  Id=191401 | Factura=[] | Valor=6718800 | Sucursal=1 | Apb=165 | Admision=457271
+  Id=191400 | Factura=[] | Valor= | Sucursal=2 | Apb=86 | Admision=457783
+  Id=191399 | Factura=[146188] | Valor=2964785 | Sucursal=1 | Apb=86 | Admision=456958
+  Id=191398 | Factura=[] | Valor= | Sucursal=1 | Apb=86 | Admision=457782
+  Id=191397 | Factura=[] | Valor= | Sucursal=1 | Apb=130 | Admision=457781
+  Id=191396 | Factura=[] | Valor= | Sucursal=1 | Apb=130 | Admision=457780
+  Id=191395 | Factura=[] | Valor= | Sucursal=2 | Apb=86 | Admision=457779
+  Id=191394 | Factura=[] | Valor=3199200 | Sucursal=1 | Apb=165 | Admision=457353
+  Id=191393 | Factura=[] | Valor= | Sucursal=2 | Apb=86 | Admision=457778
+  Id=191392 | Factura=[] | Valor= | Sucursal=2 | Apb=86 | Admision=457777
+  Id=191391 | Factura=[] | Valor= | Sucursal=1 | Apb=316 | Admision=457776
+  Id=191390 | Factura=[] | Valor= | Sucursal=1 | Apb=86 | Admision=457775
+  Id=191389 | Factura=[] | Valor= | Sucursal=2 | Apb=86 | Admision=457774
+  Id=191388 | Factura=[] | Valor=9299300 | Sucursal=1 | Apb=165 | Admision=457368
+  Id=191387 | Factura=[] | Valor= | Sucursal=1 | Apb=129 | Admision=457773
+
+===== BUSCAR FEL142996 / FEL143261 / FEL143093 EN T_Factura_EF =====
+  ENCONTRADO -> Id=187087 | Factura=[142996] | Valor=1245680 | Sucursal=1
+  ENCONTRADO -> Id=187162 | Factura=[143093] | Valor=1314073 | Sucursal=1
+  ENCONTRADO -> Id=187272 | Factura=[143261] | Valor=1208673 | Sucursal=1
+
+===== PATRONES DE CAMPO Factura (DISTINCT primeros 30) =====
+  [99999] Sucursal=1
+  [99998] Sucursal=1
+  [99997] Sucursal=1
+  [99996] Sucursal=1
+  [99995] Sucursal=1
+  [99994] Sucursal=1
+  [99993] Sucursal=1
+  [99992] Sucursal=1
+  [99991] Sucursal=1
+  [99990] Sucursal=1
+  [9999] Sucursal=1
+  [9999] Sucursal=2
+  [99989] Sucursal=1
+  [99988] Sucursal=1
+  [99987] Sucursal=1
+  [99986] Sucursal=1
+  [99985] Sucursal=1
+  [99984] Sucursal=1
+  [99983] Sucursal=1
+  [99982] Sucursal=1
+  [99981] Sucursal=1
+  [99980] Sucursal=1
+  [9998] Sucursal=1
+  [9998] Sucursal=2
+  [99979] Sucursal=1
+  [99978] Sucursal=1
+  [99977] Sucursal=1
+  [99976] Sucursal=1
+  [99975] Sucursal=1
+  [99974] Sucursal=1
+
+===== COLUMNAS DE T_Factura_EF =====
+  id (numeric)
+  IdRelacionEnvio (numeric)
+  IdApb (numeric)
+  No_Admision (numeric)
+  AdmisionFacturacion (numeric)
+  IdSucursal (int)
+  Factura (nvarchar(15))
+  FechaFac (datetime)
+  ValorFactura (numeric)
+  Coopago (numeric)
+  Descuento (numeric)
+  ValorPagado (numeric)
+  ValorImpuestos (numeric)
+  ValorGlosado (numeric)
+  ValorGlosaAceptada (numeric)
+  ValorGlosaAPagar (numeric)
+  ValorConciliacionAceptada (numeric)
+  ValorConciliacionAPagar (numeric)
+  ValorConciliacionConceptoTercero (numeric)
+  IdEstado (numeric)
+  Fuac (datetime)
+  PeriodoCierre (nvarchar(6))
+  NoRadicado (nvarchar(20))
+  CUV (varchar(120))
+  ValorCruceAnticiposHistoricoContabilidad (numeric)

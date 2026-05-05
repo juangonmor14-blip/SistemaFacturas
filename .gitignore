@@ -1,0 +1,24 @@
+# Visual Studio / .NET
+[Oo]bj/
+[Bb]in/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# AppSettings (¡CRÍTICO: No subir contraseñas ni API Keys!)
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+
+# Carpetas de despliegue y archivos temporales
+publish/
+Adjuntos/
+Logs/
+
+# Mac / Linux
+.DS_Store
