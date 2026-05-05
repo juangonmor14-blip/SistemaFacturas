@@ -22,3 +22,7 @@ Logs/
 
 # Mac / Linux
 .DS_Store
+
+# Backups grandes
+*.zip
+Backup_V1_JARB.zip
