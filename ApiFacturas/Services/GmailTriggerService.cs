@@ -26,7 +26,7 @@ public class GmailTriggerService : BackgroundService
     private readonly ILogger<GmailTriggerService> _logger;
 
     // Control flag: allows pausing/resuming from API
-    public static volatile bool IsEnabled = true;
+    public static volatile bool IsEnabled = false;
     public static DateTime? LastRunTime { get; private set; }
     public static string? LastRunStatus { get; private set; }
     public static int TotalProcessed { get; private set; }

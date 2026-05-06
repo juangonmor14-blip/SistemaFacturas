@@ -176,6 +176,8 @@ public class DashboardController : ControllerBase
         }
 
         // Siempre marcamos nuestro modelo PostgreSQL para saber que el auditor ya la gestionó
+        if (dto.HojaInicio.HasValue) factura.HojaInicio = dto.HojaInicio.Value;
+        if (dto.HojaFin.HasValue) factura.HojaFin = dto.HojaFin.Value;
         factura.EstadoAuditoria = dto.Estado;
         await _pg.SaveChangesAsync();
 
@@ -188,4 +190,6 @@ public class EstadoUpdateDto
     public string Estado { get; set; } = "Pendiente";
     public string? TipoObjecion { get; set; } // "GL" o "DV"
     public decimal ValorObjecion { get; set; }
+    public int? HojaInicio { get; set; }
+    public int? HojaFin { get; set; }
 }

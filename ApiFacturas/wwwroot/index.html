@@ -561,7 +561,7 @@
     function renderFacturasTable(data, containerId, isSummary = false) {
         const el = document.getElementById(containerId);
         if (!data||data.length===0){el.innerHTML=`<div class="state-msg"><i data-lucide="inbox"></i><p>Sin facturas procesadas aún.</p></div>`;lucide.createIcons();return;}
-        el.innerHTML=`<div class="table-wrapper"><table><thead><tr><th>Tipo</th><th>Factura</th><th>Empresa</th><th>Facturado</th><th>Glosado</th><th>Saldo</th><th>Soportes</th><th>Auditoría</th><th>Fecha</th><th></th></tr></thead><tbody>${data.map(f=>{
+        el.innerHTML=`<div class="table-wrapper"><table><thead><tr><th>Tipo</th><th>Factura</th><th>Empresa</th><th>Facturado</th><th>Glosado</th><th>Saldo</th><th>Soportes y Hojas</th><th>Auditoría</th><th>Fecha</th><th></th></tr></thead><tbody>${data.map(f=>{
             const isLimpia = f.valorTotalGlosado === 0;
             const saldo = f.totalValorFactura - f.valorTotalGlosado;
             const pdfUrl = (f.rutaPdf||'').includes('Adjuntos') ? '/archivos_pdf'+f.rutaPdf.split('Adjuntos')[1].replace(/\\/g, '/') : '';
@@ -572,12 +572,26 @@
             <td class="mono text-muted">${fmt(f.totalValorFactura)}</td>
             <td class="mono fw-700" style="color:${isLimpia?'var(--text)':'var(--orange)'}">${fmt(f.valorTotalGlosado)}</td>
             <td class="mono fw-700" style="color:${saldo>0?'var(--success)':'var(--muted)'}">${fmt(saldo)}</td>
-            <td>${pdfUrl ? `<a href="${pdfUrl}#page=${f.hojaInicio||1}" target="_blank" class="badge" style="background:#E2E8F0;color:#0F172A;text-decoration:none;"><i data-lucide="file"></i> Hoja ${f.hojaInicio||1}</a>`:'—'}</td>
+            <td style="min-width:110px">
+                ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="badge" style="background:var(--primary);color:#fff;text-decoration:none;margin-bottom:4px;display:inline-flex"><i data-lucide="file-text"></i> PDF</a> <a href="javascript:void(0)" onclick="abrirPdfPagina('${pdfUrl}', '${f.codigoFactura}', ${f.hojaInicio||1})" class="badge" style="background:var(--success);color:#fff;text-decoration:none;margin-bottom:4px;display:inline-flex"><i data-lucide="book-open"></i> Pág <span id="lbl-hi-${f.codigoFactura}">${f.hojaInicio||1}</span></a><br>`:'—'}
+                ${!isLimpia ? `<div style="display:flex;align-items:center;gap:4px;margin-top:4px"><input type="number" id="hi-${f.codigoFactura}" value="${f.hojaInicio||''}" onchange="document.getElementById('lbl-hi-${f.codigoFactura}').innerText = this.value" style="width:35px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:2px;font-size:0.75rem" title="Hoja Inicio">→<input type="number" id="hf-${f.codigoFactura}" value="${f.hojaFin||''}" style="width:35px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:2px;font-size:0.75rem" title="Hoja Fin"></div>` : ''}
+            </td>
             <td><span class="badge" style="background:${f.estadoAuditoria==='Aprobado'?'#D1FAE5':f.estadoAuditoria==='Rechazado'?'#FEE2E2':'#F1F5F9'};color:${f.estadoAuditoria==='Aprobado'?'#059669':f.estadoAuditoria==='Rechazado'?'#DC2626':'#475569'};font-size:0.75rem">${f.estadoAuditoria||'Pendiente'}</span></td>
             <td style="font-size:.78rem;color:var(--muted)">${fmtDate(f.fechaCreacion)}</td>
-            <td>${isLimpia ? '' : `<button class="btn btn-ghost" style="padding:.4rem .75rem;font-size:.78rem" onclick="openMotivos('${f.codigoFactura}','${(f.empresaObjecion||'').replace(/'/g,'')}','${fmt(f.valorTotalGlosado)}')"><i data-lucide="zoom-in"></i> Detalles</button>`}</td>
+            <td>
+                ${isLimpia 
+                    ? `<button class="btn btn-ghost" style="padding:.4rem .75rem;font-size:.78rem;color:var(--success)" onclick="openMotivos('${f.codigoFactura}','${(f.empresaObjecion||'').replace(/'/g,'')}','${fmt(f.valorTotalGlosado)}')"><i data-lucide="check-circle"></i> Validar</button>` 
+                    : `<button class="btn btn-ghost" style="padding:.4rem .75rem;font-size:.78rem" onclick="openMotivos('${f.codigoFactura}','${(f.empresaObjecion||'').replace(/'/g,'')}','${fmt(f.valorTotalGlosado)}')"><i data-lucide="zoom-in"></i> Detalles</button>`
+                }
+            </td>
         </tr>`;}).join('')}</tbody></table></div>`;
         lucide.createIcons();
+    }
+
+    function abrirPdfPagina(url, codigo, hojaDefault) {
+        const el = document.getElementById(`hi-${codigo}`);
+        const hoja = (el && el.value) ? el.value : hojaDefault;
+        window.open(`${url}#page=${hoja}`, '_blank');
     }
 
     let currentPage = 1;
@@ -681,12 +695,24 @@
             return;
         }
 
+        // Leer los valores modificados en la tabla principal
+        const hiEl = document.getElementById(`hi-${codigo}`);
+        const hfEl = document.getElementById(`hf-${codigo}`);
+        const hi = hiEl && hiEl.value ? parseInt(hiEl.value) : null;
+        const hf = hfEl && hfEl.value ? parseInt(hfEl.value) : null;
+
         try {
             const token = localStorage.getItem('jarbToken');
             const resp = await fetch('/api/dashboard/facturas/'+codigo+'/estado', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ estado: 'Rechazado', tipoObjecion: tipoObje, valorObjecion: valorNum })
+                body: JSON.stringify({ 
+                    estado: 'Rechazado', 
+                    tipoObjecion: tipoObje, 
+                    valorObjecion: valorNum,
+                    hojaInicio: hi,
+                    hojaFin: hf
+                })
             });
 
             if (!resp.ok) {

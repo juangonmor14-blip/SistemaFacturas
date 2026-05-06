@@ -46,8 +46,8 @@ namespace SqlTest
                 Console.WriteLine($"  ❌ Error PostgreSQL: {ex.Message}");
             }
 
-            // ─── 2. SQL SERVER: Objeciones insertadas en el ERP ─────────────────
-            Console.WriteLine("\n🏦 [SQL Server - jarb] Últimas objeciones en T_Objeciones_EF:");
+            // ─── 2. SQL SERVER: Últimas objeciones en el ERP ─────────────────
+            Console.WriteLine("\n🏦 [SQL Server - jarb] Últimas inserciones en T_Objeciones_EF y T_Objeciones_Detalle_EF:");
             Console.WriteLine("-------------------------------------------------------");
             try
             {
@@ -56,23 +56,30 @@ namespace SqlTest
                 conn.Open();
 
                 using var cmd = new SqlCommand(@"
-                    SELECT 
-                        COUNT(*) AS TotalObjeciones,
-                        MIN(FechaObjecion) AS FechaMasAntigua,
-                        MAX(FechaObjecion) AS FechaMasReciente,
-                        SUM(Valor_Objecion) AS TotalValorGlosado
-                    FROM T_Objeciones_EF;", conn);
+                    SELECT TOP 1
+                        o.Id, o.Valor_Objecion, o.UsuCrea, o.FechaCrea,
+                        d.IdFactura, d.Valor_Facturado, d.Valor_Glosado, d.TipoObjecion
+                    FROM T_Objeciones_EF o
+                    JOIN T_Objeciones_Detalle_EF d ON o.Id = d.IdObjecion
+                    ORDER BY o.FechaCrea DESC;", conn);
+                
                 using var reader = cmd.ExecuteReader();
 
                 if (reader.Read())
                 {
-                    Console.WriteLine($"  Total registros históricos : {reader[0]:N0}");
-                    Console.WriteLine($"  Fecha más antigua          : {reader[1]}");
-                    Console.WriteLine($"  Fecha más reciente         : {reader[2]}");
-                    Console.WriteLine($"  Valor total acumulado      : ${reader[3]:N0}");
+                    Console.WriteLine($"  ID Objeción        : {reader[0]}");
+                    Console.WriteLine($"  Valor Objeción     : ${Convert.ToDecimal(reader[1]):N2}");
+                    Console.WriteLine($"  Usuario Creador    : {reader[2]}");
+                    Console.WriteLine($"  Fecha Creación     : {reader[3]}");
+                    Console.WriteLine($"  ID Factura (SQL)   : {reader[4]}");
+                    Console.WriteLine($"  Valor Facturado    : ${Convert.ToDecimal(reader[5]):N2}");
+                    Console.WriteLine($"  Valor Glosado      : ${Convert.ToDecimal(reader[6]):N2}");
+                    Console.WriteLine($"  Tipo Objeción      : {reader[7]}");
                 }
-                Console.WriteLine("\n  (Nota: Estos son datos históricos del ERP anterior)");
-                bool found = true;
+                else
+                {
+                    Console.WriteLine("  No se encontraron registros.");
+                }
             }
             catch (Exception ex)
             {

@@ -932,6 +932,11 @@
 
         // ─── FACTURAS TABLE ───────────────────────────────────────────────────────
 
+        function getPdfUrl(ruta) {
+            if(!ruta) return '#';
+            return '/archivos_pdf/' + ruta.replace(/^C:\\SistemaFacturas\\Adjuntos\\/i, '').replace(/\\/g, '/');
+        }
+
         function renderFacturasTable(data, containerId, compact = false) {
             const el = document.getElementById(containerId);
             if (!data || data.length === 0) {
@@ -942,6 +947,7 @@
             <div class="table-wrapper">
             <table>
                 <thead><tr>
+                    <th>PDF</th>
                     <th>Factura</th>
                     <th>Empresa</th>
                     <th>Valor Facturado</th>
@@ -949,23 +955,43 @@
                     <th>Hojas</th>
                     <th>Correo</th>
                     <th>Fecha</th>
-                    <th></th>
+                    <th>Acciones</th>
                 </tr></thead>
                 <tbody>
                 ${data.map(f => `
                     <tr>
-                        <td><span class="badge badge-fel"><i data-lucide="file-text"></i>${f.codigoFactura}</span></td>
+                        <td>
+                            <a href="${getPdfUrl(f.rutaPdf)}" target="_blank" title="Ver PDF completo" style="color:var(--accent); margin-right: 8px;">
+                                <i data-lucide="file-text"></i>
+                            </a>
+                            <a href="${getPdfUrl(f.rutaPdf)}#page=${f.hojaInicio ?? 1}" target="_blank" title="Ver PDF recortado" style="color:var(--success);">
+                                <i data-lucide="book-open"></i>
+                            </a>
+                        </td>
+                        <td><span class="badge badge-fel">${f.codigoFactura}</span></td>
                         <td style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:0.82rem">${f.empresaObjecion || '—'}</td>
                         <td class="mono text-muted">${fmt(f.totalValorFactura)}</td>
                         <td class="mono fw-700" style="color:var(--orange)">${fmt(f.valorTotalGlosado)}</td>
-                        <td class="text-muted" style="font-size:0.82rem">${f.hojaInicio ?? '?'} → ${f.hojaFin ?? '?'}</td>
+                        <td class="text-muted" style="font-size:0.82rem; min-width:90px;">
+                            <input type="number" id="hi-${f.codigoFactura}" value="${f.hojaInicio ?? ''}" style="width: 35px; background: transparent; color: white; border: 1px solid var(--border); border-radius: 4px; padding: 2px; font-size:0.75rem;">
+                            →
+                            <input type="number" id="hf-${f.codigoFactura}" value="${f.hojaFin ?? ''}" style="width: 35px; background: transparent; color: white; border: 1px solid var(--border); border-radius: 4px; padding: 2px; font-size:0.75rem;">
+                        </td>
                         <td style="font-size:0.78rem; color:var(--muted); max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${f.correoOrigen || '—'}</td>
                         <td style="font-size:0.8rem; color:var(--muted)">${fmtDate(f.fechaCreacion)}</td>
-                        <td>
+                        <td style="display:flex; gap:0.5rem; align-items:center;">
                             <button class="btn btn-ghost" style="padding:0.4rem 0.75rem; font-size:0.78rem"
                                 onclick="openMotivos('${f.codigoFactura}', '${f.empresaObjecion?.replace(/'/g, '') || ''}', '${fmt(f.valorTotalGlosado)}')">
                                 <i data-lucide="zoom-in"></i> Ver glosas
                             </button>
+                            ${f.estadoAuditoria === 'Pendiente' ? `
+                                <button class="btn btn-primary" style="padding:0.4rem 0.75rem; font-size:0.78rem"
+                                    onclick="crearObjecion('${f.codigoFactura}', ${f.totalValorFactura}, ${f.valorTotalGlosado})">
+                                    <i data-lucide="check-circle"></i> Crear Objeción
+                                </button>
+                            ` : `
+                                <span style="color:var(--success); font-size:0.8rem; font-weight:600; padding:0.4rem 0.75rem;"><i data-lucide="check"></i> Objeción Creada</span>
+                            `}
                         </td>
                     </tr>
                 `).join('')}
@@ -973,6 +999,56 @@
             </table>
             </div>`;
             lucide.createIcons();
+        }
+
+        async function crearObjecion(codigo, total, glosado) {
+            const tipo = prompt(`Crear Objeción para ${codigo}\nEl valor glosado es ${fmt(glosado)} y el total ${fmt(total)}.\nEscribe 'GL' para Glosa o 'DV' para Devolución:`);
+            if (!tipo) return;
+            const t = tipo.toUpperCase();
+            if (t !== 'GL' && t !== 'DV') {
+                alert('Tipo inválido. Debe ser GL o DV.');
+                return;
+            }
+            
+            // Si es Devolución el valor objetado DEBE ser el total de la factura. Si es Glosa, el sugerido por IA.
+            let v = t === 'GL' ? glosado : total;
+            
+            // Permitir ajuste manual si el usuario lo desea (opcional, aquí forzamos según regla)
+            if (t === 'GL' && glosado >= total) {
+                alert('Error: Una Glosa no puede ser mayor o igual al valor facturado.');
+                return;
+            }
+
+            const hi = document.getElementById(`hi-${codigo}`).value;
+            const hf = document.getElementById(`hf-${codigo}`).value;
+
+            try {
+                const res = await fetch(`${API}/dashboard/facturas/${codigo}/estado`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        Estado: 'Rechazado',
+                        TipoObjecion: t,
+                        ValorObjecion: v,
+                        HojaInicio: hi ? parseInt(hi) : null,
+                        HojaFin: hf ? parseInt(hf) : null
+                    })
+                });
+                
+                const textData = await res.text();
+                let data = {};
+                try { data = JSON.parse(textData); } catch(e) {}
+
+                if (!res.ok) {
+                    alert('Error del servidor: ' + (data.message || data.title || textData));
+                    return;
+                }
+                
+                alert('Éxito: ' + (data.message || 'Objeción creada y enviada a SQL Server'));
+                refreshAll();
+            } catch (e) {
+                alert('Error de conexión al crear objeción: ' + e.message);
+            }
         }
 
         // ─── ALL FACTURAS TAB ────────────────────────────────────────────────────
