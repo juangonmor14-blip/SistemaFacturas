@@ -1,0 +1,960 @@
+=======================================================
+   INFORME ABRIL 2026 - OBJECIONES Y DEVOLUCIONES ERP  
+=======================================================
+
+📋 OBJECIONES ABRIL 2026 - ESTADOS 22 (Creada) y 28 (Radicada):
+-------------------------------------------------------
+  ID:74699    IdApb:86    Valor:$492.198      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:38 FechaObjecion:14/04/2026
+  ID:74698    IdApb:86    Valor:$809.936      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:37 FechaObjecion:14/04/2026
+  ID:74697    IdApb:86    Valor:$1.597.156    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:37 FechaObjecion:14/04/2026
+  ID:74696    IdApb:86    Valor:$3.733.434    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:31 FechaObjecion:14/04/2026
+  ID:74695    IdApb:86    Valor:$10.177.424   Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:29 FechaObjecion:14/04/2026
+  ID:74694    IdApb:86    Valor:$886.388      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:28 FechaObjecion:14/04/2026
+  ID:74693    IdApb:86    Valor:$1.276.346    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:19 FechaObjecion:14/04/2026
+  ID:74692    IdApb:86    Valor:$1.073.400    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:17 FechaObjecion:14/04/2026
+  ID:74691    IdApb:86    Valor:$1.073.400    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 14:15 FechaObjecion:14/04/2026
+  ID:74689    IdApb:86    Valor:$245.499      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 13:36 FechaObjecion:14/04/2026
+  ID:74688    IdApb:86    Valor:$2.000        Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 10:06 FechaObjecion:14/04/2026
+  ID:74687    IdApb:86    Valor:$787.537      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 10:06 FechaObjecion:14/04/2026
+  ID:74686    IdApb:86    Valor:$4.455.173    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 10:05 FechaObjecion:14/04/2026
+  ID:74685    IdApb:86    Valor:$271.096      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 10:03 FechaObjecion:14/04/2026
+  ID:74684    IdApb:86    Valor:$245.499      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 10:02 FechaObjecion:14/04/2026
+  ID:74683    IdApb:86    Valor:$245.499      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 10:00 FechaObjecion:14/04/2026
+  ID:74682    IdApb:86    Valor:$77.000       Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:46 FechaObjecion:14/04/2026
+  ID:74681    IdApb:86    Valor:$4.440        Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:45 FechaObjecion:14/04/2026
+  ID:74680    IdApb:86    Valor:$1.276.346    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:45 FechaObjecion:14/04/2026
+  ID:74679    IdApb:86    Valor:$1.073.400    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:43 FechaObjecion:14/04/2026
+  ID:74678    IdApb:86    Valor:$1.448.300    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:34 FechaObjecion:14/04/2026
+  ID:74677    IdApb:86    Valor:$1.059.480    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:31 FechaObjecion:14/04/2026
+  ID:74675    IdApb:82    Valor:$1            Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:21 FechaObjecion:14/04/2026
+  ID:74674    IdApb:86    Valor:$79.100       Estado:28(Radicada) UsuCrea:1102  Creada:30/04/2026 09:19 FechaObjecion:14/04/2026
+  ID:74673    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 09:13 FechaObjecion:14/04/2026
+  ID:74672    IdApb:86    Valor:$79.100       Estado:28(Radicada) UsuCrea:1102  Creada:30/04/2026 07:42 FechaObjecion:14/04/2026
+  ID:74671    IdApb:86    Valor:$2.480.409    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:41 FechaObjecion:14/04/2026
+  ID:74670    IdApb:86    Valor:$399.303      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:37 FechaObjecion:14/04/2026
+  ID:74669    IdApb:86    Valor:$503.705      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:36 FechaObjecion:14/04/2026
+  ID:74668    IdApb:86    Valor:$5.291.309    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:36 FechaObjecion:14/04/2026
+  ID:74667    IdApb:86    Valor:$79.100       Estado:28(Radicada) UsuCrea:1102  Creada:30/04/2026 07:35 FechaObjecion:14/04/2026
+  ID:74666    IdApb:86    Valor:$992.380      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:35 FechaObjecion:14/04/2026
+  ID:74665    IdApb:86    Valor:$855.235      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:34 FechaObjecion:14/04/2026
+  ID:74664    IdApb:86    Valor:$4.440        Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:34 FechaObjecion:14/04/2026
+  ID:74663    IdApb:86    Valor:$8.508        Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:33 FechaObjecion:14/04/2026
+  ID:74662    IdApb:86    Valor:$858.737      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:32 FechaObjecion:14/04/2026
+  ID:74661    IdApb:86    Valor:$6.600        Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:30 FechaObjecion:14/04/2026
+  ID:74660    IdApb:86    Valor:$855.235      Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:28 FechaObjecion:14/04/2026
+  ID:74659    IdApb:86    Valor:$2.480.409    Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:04 FechaObjecion:14/04/2026
+  ID:74658    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 07:03 FechaObjecion:14/04/2026
+  ID:74657    IdApb:7     Valor:$77.000       Estado:22(Creada  ) UsuCrea:1102  Creada:30/04/2026 06:58 FechaObjecion:14/04/2026
+  ID:74656    IdApb:7     Valor:$77.000       Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 19:03 FechaObjecion:14/04/2026
+  ID:74655    IdApb:7     Valor:$77.000       Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:53 FechaObjecion:14/04/2026
+  ID:74653    IdApb:86    Valor:$170.863      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:46 FechaObjecion:14/04/2026
+  ID:74652    IdApb:10    Valor:$196.800      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:44 FechaObjecion:14/04/2026
+  ID:74651    IdApb:129   Valor:$8.940        Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:40 FechaObjecion:14/04/2026
+  ID:74650    IdApb:86    Valor:$309.410      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:38 FechaObjecion:13/04/2026
+  ID:74649    IdApb:86    Valor:$789.260      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:37 FechaObjecion:13/04/2026
+  ID:74648    IdApb:86    Valor:$228.380      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:36 FechaObjecion:13/04/2026
+  ID:74647    IdApb:86    Valor:$8.412.124    Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:35 FechaObjecion:13/04/2026
+  ID:74646    IdApb:86    Valor:$67.800       Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:34 FechaObjecion:13/04/2026
+  ID:74645    IdApb:86    Valor:$427.594      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:33 FechaObjecion:13/04/2026
+  ID:74644    IdApb:86    Valor:$289.331      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:33 FechaObjecion:13/04/2026
+  ID:74643    IdApb:86    Valor:$309.410      Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:31 FechaObjecion:13/04/2026
+  ID:74642    IdApb:86    Valor:$6.543.478    Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:30 FechaObjecion:13/04/2026
+  ID:74641    IdApb:86    Valor:$237          Estado:22(Creada  ) UsuCrea:1120  Creada:29/04/2026 18:29 FechaObjecion:13/04/2026
+  ID:74640    IdApb:165   Valor:$5.600        Estado:22(Creada  ) UsuCrea:1091  Creada:28/04/2026 07:31 FechaObjecion:27/04/2026
+  ID:74639    IdApb:165   Valor:$75.400       Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:54 FechaObjecion:27/04/2026
+  ID:74638    IdApb:165   Valor:$508.500      Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:53 FechaObjecion:27/04/2026
+  ID:74637    IdApb:165   Valor:$202.500      Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:52 FechaObjecion:27/04/2026
+  ID:74636    IdApb:165   Valor:$216.700      Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:51 FechaObjecion:27/04/2026
+  ID:74634    IdApb:165   Valor:$2.321.540    Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:49 FechaObjecion:27/04/2026
+  ID:74633    IdApb:165   Valor:$139.575      Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:48 FechaObjecion:27/04/2026
+  ID:74632    IdApb:165   Valor:$71.500       Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:47 FechaObjecion:27/04/2026
+  ID:74631    IdApb:165   Valor:$180.800      Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:46 FechaObjecion:27/04/2026
+  ID:74630    IdApb:165   Valor:$314.395      Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:46 FechaObjecion:27/04/2026
+  ID:74629    IdApb:165   Valor:$100          Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:45 FechaObjecion:27/04/2026
+  ID:74628    IdApb:165   Valor:$6.489.459    Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:44 FechaObjecion:27/04/2026
+  ID:74627    IdApb:165   Valor:$75.400       Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:44 FechaObjecion:27/04/2026
+  ID:74626    IdApb:165   Valor:$75.400       Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:43 FechaObjecion:27/04/2026
+  ID:74625    IdApb:165   Valor:$508.500      Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:42 FechaObjecion:27/04/2026
+  ID:74624    IdApb:165   Valor:$202.500      Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:41 FechaObjecion:27/04/2026
+  ID:74623    IdApb:165   Valor:$202.500      Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:40 FechaObjecion:27/04/2026
+  ID:74622    IdApb:165   Valor:$12.000       Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:39 FechaObjecion:27/04/2026
+  ID:74621    IdApb:165   Valor:$148.900      Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:38 FechaObjecion:27/04/2026
+  ID:74620    IdApb:165   Valor:$16.345.807   Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:37 FechaObjecion:27/04/2026
+  ID:74619    IdApb:165   Valor:$16.185.996   Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:36 FechaObjecion:27/04/2026
+  ID:74618    IdApb:165   Valor:$71.500       Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:35 FechaObjecion:27/04/2026
+  ID:74617    IdApb:165   Valor:$101.700      Estado:22(Creada  ) UsuCrea:1091  Creada:27/04/2026 15:33 FechaObjecion:27/04/2026
+  ID:74616    IdApb:165   Valor:$13.969.726   Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:32 FechaObjecion:27/04/2026
+  ID:74615    IdApb:165   Valor:$4.724.859    Estado:28(Radicada) UsuCrea:1091  Creada:27/04/2026 15:28 FechaObjecion:27/04/2026
+  ID:74614    IdApb:152   Valor:$1.475.500    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 15:08 FechaObjecion:13/04/2026
+  ID:74613    IdApb:86    Valor:$651.600      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 15:05 FechaObjecion:13/04/2026
+  ID:74612    IdApb:86    Valor:$1.338.080    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 15:05 FechaObjecion:13/04/2026
+  ID:74611    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 15:04 FechaObjecion:13/04/2026
+  ID:74610    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 15:04 FechaObjecion:13/04/2026
+  ID:74609    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:59 FechaObjecion:13/04/2026
+  ID:74608    IdApb:10    Valor:$1.394.643    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:48 FechaObjecion:11/04/2026
+  ID:74607    IdApb:10    Valor:$6.075.494    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:44 FechaObjecion:11/04/2026
+  ID:74606    IdApb:136   Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:41 FechaObjecion:11/04/2026
+  ID:74605    IdApb:136   Valor:$156.100      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:40 FechaObjecion:11/04/2026
+  ID:74604    IdApb:136   Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:39 FechaObjecion:11/04/2026
+  ID:74602    IdApb:136   Valor:$3.861.944    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:25 FechaObjecion:11/04/2026
+  ID:74601    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:19 FechaObjecion:11/04/2026
+  ID:74600    IdApb:86    Valor:$3.500.896    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:17 FechaObjecion:11/04/2026
+  ID:74599    IdApb:86    Valor:$230.000      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:16 FechaObjecion:11/04/2026
+  ID:74598    IdApb:86    Valor:$73.500       Estado:28(Radicada) UsuCrea:1102  Creada:27/04/2026 14:08 FechaObjecion:11/04/2026
+  ID:74597    IdApb:86    Valor:$8.379.804    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 14:07 FechaObjecion:11/04/2026
+  ID:74595    IdApb:86    Valor:$15.569.936   Estado:28(Radicada) UsuCrea:1102  Creada:27/04/2026 14:01 FechaObjecion:11/04/2026
+  ID:74594    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:55 FechaObjecion:11/04/2026
+  ID:74592    IdApb:86    Valor:$79.100       Estado:28(Radicada) UsuCrea:1102  Creada:27/04/2026 13:54 FechaObjecion:11/04/2026
+  ID:74591    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:49 FechaObjecion:11/04/2026
+  ID:74590    IdApb:86    Valor:$1.275.667    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:22 FechaObjecion:10/04/2026
+  ID:74589    IdApb:86    Valor:$158.200      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:21 FechaObjecion:10/04/2026
+  ID:74586    IdApb:86    Valor:$1.821.992    Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:02 FechaObjecion:10/04/2026
+  ID:74585    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:01 FechaObjecion:10/04/2026
+  ID:74584    IdApb:86    Valor:$237.300      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:01 FechaObjecion:10/04/2026
+  ID:74583    IdApb:86    Valor:$158.200      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 13:00 FechaObjecion:10/04/2026
+  ID:74582    IdApb:86    Valor:$237.300      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:54 FechaObjecion:10/04/2026
+  ID:74581    IdApb:86    Valor:$33.900       Estado:28(Radicada) UsuCrea:1102  Creada:27/04/2026 12:45 FechaObjecion:10/04/2026
+  ID:74580    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:44 FechaObjecion:10/04/2026
+  ID:74579    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:43 FechaObjecion:10/04/2026
+  ID:74578    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:42 FechaObjecion:10/04/2026
+  ID:74577    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:42 FechaObjecion:10/04/2026
+  ID:74576    IdApb:86    Valor:$79.100       Estado:28(Radicada) UsuCrea:1102  Creada:27/04/2026 12:42 FechaObjecion:10/04/2026
+  ID:74575    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:41 FechaObjecion:10/04/2026
+  ID:74574    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:41 FechaObjecion:10/04/2026
+  ID:74572    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:36 FechaObjecion:10/04/2026
+  ID:74571    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:35 FechaObjecion:10/04/2026
+  ID:74570    IdApb:86    Valor:$136.110      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:35 FechaObjecion:10/04/2026
+  ID:74569    IdApb:86    Valor:$357.960      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:34 FechaObjecion:10/04/2026
+  ID:74568    IdApb:86    Valor:$303.860      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:34 FechaObjecion:10/04/2026
+  ID:74567    IdApb:86    Valor:$8.880        Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:34 FechaObjecion:10/04/2026
+  ID:74566    IdApb:86    Valor:$45.200       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:33 FechaObjecion:10/04/2026
+  ID:74565    IdApb:86    Valor:$203.400      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:32 FechaObjecion:10/04/2026
+  ID:74564    IdApb:86    Valor:$203.400      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:31 FechaObjecion:10/04/2026
+  ID:74563    IdApb:86    Valor:$129.337      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:30 FechaObjecion:10/04/2026
+  ID:74562    IdApb:86    Valor:$168.750      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:30 FechaObjecion:10/04/2026
+  ID:74561    IdApb:86    Valor:$269.010      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:29 FechaObjecion:10/04/2026
+  ID:74560    IdApb:86    Valor:$50.000       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:27 FechaObjecion:10/04/2026
+  ID:74559    IdApb:86    Valor:$76.500       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 12:26 FechaObjecion:10/04/2026
+  ID:74558    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:56 FechaObjecion:10/04/2026
+  ID:74557    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:56 FechaObjecion:10/04/2026
+  ID:74556    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:52 FechaObjecion:10/04/2026
+  ID:74554    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:51 FechaObjecion:10/04/2026
+  ID:74553    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:50 FechaObjecion:10/04/2026
+  ID:74551    IdApb:86    Valor:$333.910      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:48 FechaObjecion:10/04/2026
+  ID:74550    IdApb:86    Valor:$707.027      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:47 FechaObjecion:10/04/2026
+  ID:74549    IdApb:86    Valor:$707.027      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:37 FechaObjecion:10/04/2026
+  ID:74548    IdApb:86    Valor:$110.085      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:36 FechaObjecion:10/04/2026
+  ID:74547    IdApb:86    Valor:$77.000       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:36 FechaObjecion:10/04/2026
+  ID:74546    IdApb:86    Valor:$18.934       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:35 FechaObjecion:10/04/2026
+  ID:74545    IdApb:86    Valor:$99.900       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:35 FechaObjecion:10/04/2026
+  ID:74544    IdApb:86    Valor:$303.300      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:34 FechaObjecion:10/04/2026
+  ID:74543    IdApb:86    Valor:$18.000       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:34 FechaObjecion:10/04/2026
+  ID:74542    IdApb:86    Valor:$303.300      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:33 FechaObjecion:10/04/2026
+  ID:74541    IdApb:86    Valor:$890.334      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:33 FechaObjecion:10/04/2026
+  ID:74540    IdApb:86    Valor:$280.400      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:31 FechaObjecion:10/04/2026
+  ID:74539    IdApb:86    Valor:$999.000      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:24 FechaObjecion:10/04/2026
+  ID:74538    IdApb:86    Valor:$99.900       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:22 FechaObjecion:10/04/2026
+  ID:74537    IdApb:86    Valor:$80.200       Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:21 FechaObjecion:10/04/2026
+  ID:74536    IdApb:86    Valor:$154.000      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:19 FechaObjecion:10/04/2026
+  ID:74535    IdApb:86    Valor:$135.700      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:19 FechaObjecion:10/04/2026
+  ID:74534    IdApb:86    Valor:$210.600      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:17 FechaObjecion:10/04/2026
+  ID:74533    IdApb:86    Valor:$194.300      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:17 FechaObjecion:10/04/2026
+  ID:74532    IdApb:86    Valor:$194.300      Estado:22(Creada  ) UsuCrea:1102  Creada:27/04/2026 11:16 FechaObjecion:10/04/2026
+  ID:74531    IdApb:130   Valor:$19.250       Estado:22(Creada  ) UsuCrea:1102  Creada:22/04/2026 14:50 FechaObjecion:20/04/2026
+  ID:74530    IdApb:130   Valor:$19.250       Estado:22(Creada  ) UsuCrea:1102  Creada:22/04/2026 14:48 FechaObjecion:20/04/2026
+  ID:74529    IdApb:130   Valor:$100          Estado:22(Creada  ) UsuCrea:1102  Creada:22/04/2026 14:14 FechaObjecion:20/04/2026
+  ID:74528    IdApb:7     Valor:$492.680      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 08:45 FechaObjecion:10/04/2026
+  ID:74527    IdApb:86    Valor:$457.300      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 08:42 FechaObjecion:10/04/2026
+  ID:74526    IdApb:86    Valor:$234.010      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 08:42 FechaObjecion:10/04/2026
+  ID:74525    IdApb:86    Valor:$457.710      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 08:40 FechaObjecion:10/04/2026
+  ID:74524    IdApb:86    Valor:$508.500      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 08:28 FechaObjecion:10/04/2026
+  ID:74523    IdApb:86    Valor:$207.146      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 08:26 FechaObjecion:10/04/2026
+  ID:74522    IdApb:86    Valor:$194.300      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 08:24 FechaObjecion:09/04/2026
+  ID:74520    IdApb:86    Valor:$774.880      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:46 FechaObjecion:09/04/2026
+  ID:74519    IdApb:86    Valor:$129.660      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:43 FechaObjecion:09/04/2026
+  ID:74518    IdApb:86    Valor:$129.660      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:43 FechaObjecion:09/04/2026
+  ID:74517    IdApb:86    Valor:$354.061      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:42 FechaObjecion:09/04/2026
+  ID:74515    IdApb:86    Valor:$358.756      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:41 FechaObjecion:09/04/2026
+  ID:74514    IdApb:86    Valor:$696.178      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:41 FechaObjecion:09/04/2026
+  ID:74513    IdApb:86    Valor:$577.000      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:40 FechaObjecion:09/04/2026
+  ID:74512    IdApb:86    Valor:$651.600      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:40 FechaObjecion:09/04/2026
+  ID:74511    IdApb:86    Valor:$522.092      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:39 FechaObjecion:09/04/2026
+  ID:74510    IdApb:86    Valor:$280.810      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:38 FechaObjecion:09/04/2026
+  ID:74509    IdApb:86    Valor:$91.500       Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:38 FechaObjecion:09/04/2026
+  ID:74508    IdApb:86    Valor:$91.500       Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:36 FechaObjecion:09/04/2026
+  ID:74507    IdApb:86    Valor:$1.276.204    Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:31 FechaObjecion:09/04/2026
+  ID:74506    IdApb:86    Valor:$3.642.567    Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:31 FechaObjecion:09/04/2026
+  ID:74505    IdApb:86    Valor:$202.146      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:28 FechaObjecion:09/04/2026
+  ID:74504    IdApb:86    Valor:$6.837        Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:27 FechaObjecion:09/04/2026
+  ID:74503    IdApb:86    Valor:$136.260      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:27 FechaObjecion:09/04/2026
+  ID:74502    IdApb:86    Valor:$136.260      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:26 FechaObjecion:09/04/2026
+  ID:74501    IdApb:86    Valor:$374.668      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:25 FechaObjecion:09/04/2026
+  ID:74500    IdApb:86    Valor:$272.606      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:25 FechaObjecion:09/04/2026
+  ID:74499    IdApb:86    Valor:$16.946       Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:24 FechaObjecion:09/04/2026
+  ID:74498    IdApb:86    Valor:$89.567       Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:24 FechaObjecion:09/04/2026
+  ID:74497    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:14 FechaObjecion:09/04/2026
+  ID:74496    IdApb:86    Valor:$434.860      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:14 FechaObjecion:09/04/2026
+  ID:74495    IdApb:86    Valor:$276.260      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:13 FechaObjecion:09/04/2026
+  ID:74494    IdApb:86    Valor:$363.046      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:13 FechaObjecion:09/04/2026
+  ID:74493    IdApb:86    Valor:$548.060      Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:12 FechaObjecion:09/04/2026
+  ID:74492    IdApb:86    Valor:$237          Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:11 FechaObjecion:09/04/2026
+  ID:74491    IdApb:55    Valor:$1.265.280    Estado:28(Radicada) UsuCrea:1091  Creada:21/04/2026 07:10 FechaObjecion:21/04/2026
+  ID:74489    IdApb:55    Valor:$1.991.074    Estado:28(Radicada) UsuCrea:1091  Creada:21/04/2026 07:09 FechaObjecion:21/04/2026
+  ID:74490    IdApb:86    Valor:$20.038       Estado:22(Creada  ) UsuCrea:1102  Creada:21/04/2026 07:08 FechaObjecion:09/04/2026
+  ID:74488    IdApb:55    Valor:$5.107.000    Estado:28(Radicada) UsuCrea:1091  Creada:21/04/2026 07:05 FechaObjecion:21/04/2026
+  ID:74479    IdApb:86    Valor:$223          Estado:22(Creada  ) UsuCrea:IA_Service Creada:20/04/2026 21:22 FechaObjecion:20/04/2026
+  ID:74478    IdApb:86    Valor:$750          Estado:22(Creada  ) UsuCrea:IA_Service Creada:20/04/2026 21:22 FechaObjecion:20/04/2026
+  ID:74477    IdApb:86    Valor:$33           Estado:22(Creada  ) UsuCrea:IA_Service Creada:20/04/2026 21:22 FechaObjecion:20/04/2026
+  ID:74487    IdApb:86    Valor:$166.460      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:14 FechaObjecion:09/04/2026
+  ID:74486    IdApb:86    Valor:$251.277      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:13 FechaObjecion:09/04/2026
+  ID:74485    IdApb:86    Valor:$280.042      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:12 FechaObjecion:09/04/2026
+  ID:74484    IdApb:86    Valor:$435.906      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:12 FechaObjecion:09/04/2026
+  ID:74483    IdApb:86    Valor:$380.860      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:11 FechaObjecion:09/04/2026
+  ID:74482    IdApb:86    Valor:$644.100      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:09 FechaObjecion:09/04/2026
+  ID:74481    IdApb:86    Valor:$435.906      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:04 FechaObjecion:09/04/2026
+  ID:74480    IdApb:86    Valor:$435.906      Estado:22(Creada  ) UsuCrea:1120  Creada:20/04/2026 19:03 FechaObjecion:09/04/2026
+  ID:74476    IdApb:130   Valor:$1.498.080    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:47 FechaObjecion:09/04/2026
+  ID:74475    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:47 FechaObjecion:09/04/2026
+  ID:74474    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:46 FechaObjecion:09/04/2026
+  ID:74473    IdApb:130   Valor:$1.636.668    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:45 FechaObjecion:09/04/2026
+  ID:74472    IdApb:130   Valor:$6.281.727    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:45 FechaObjecion:09/04/2026
+  ID:74471    IdApb:130   Valor:$10.893.310   Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:44 FechaObjecion:09/04/2026
+  ID:74470    IdApb:130   Valor:$10.893.310   Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:43 FechaObjecion:09/04/2026
+  ID:74469    IdApb:130   Valor:$1.154.268    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:43 FechaObjecion:09/04/2026
+  ID:74468    IdApb:130   Valor:$1.002.400    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:41 FechaObjecion:09/04/2026
+  ID:74467    IdApb:130   Valor:$946.485      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:41 FechaObjecion:09/04/2026
+  ID:74466    IdApb:130   Valor:$1.495.798    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:40 FechaObjecion:09/04/2026
+  ID:74465    IdApb:130   Valor:$139.446      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:35 FechaObjecion:09/04/2026
+  ID:74464    IdApb:130   Valor:$564.600      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:35 FechaObjecion:09/04/2026
+  ID:74463    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:33 FechaObjecion:09/04/2026
+  ID:74461    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:32 FechaObjecion:09/04/2026
+  ID:74460    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:29 FechaObjecion:09/04/2026
+  ID:74459    IdApb:130   Valor:$203.000      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:28 FechaObjecion:09/04/2026
+  ID:74458    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:28 FechaObjecion:09/04/2026
+  ID:74457    IdApb:130   Valor:$1.269.013    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:26 FechaObjecion:09/04/2026
+  ID:74456    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:26 FechaObjecion:09/04/2026
+  ID:74455    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:25 FechaObjecion:09/04/2026
+  ID:74454    IdApb:130   Valor:$290.900      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:25 FechaObjecion:09/04/2026
+  ID:74453    IdApb:130   Valor:$1.261.080    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:24 FechaObjecion:09/04/2026
+  ID:74452    IdApb:130   Valor:$559.900      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:23 FechaObjecion:09/04/2026
+  ID:74451    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:23 FechaObjecion:09/04/2026
+  ID:74450    IdApb:130   Valor:$139.446      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:22 FechaObjecion:09/04/2026
+  ID:74449    IdApb:130   Valor:$67.700       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:21 FechaObjecion:09/04/2026
+  ID:74448    IdApb:130   Valor:$1.360.900    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:21 FechaObjecion:09/04/2026
+  ID:74447    IdApb:130   Valor:$273.800      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:07 FechaObjecion:09/04/2026
+  ID:74446    IdApb:130   Valor:$373.700      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:07 FechaObjecion:09/04/2026
+  ID:74445    IdApb:130   Valor:$213.900      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:06 FechaObjecion:09/04/2026
+  ID:74444    IdApb:130   Valor:$1.581.700    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:05 FechaObjecion:09/04/2026
+  ID:74443    IdApb:130   Valor:$664.266      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:05 FechaObjecion:09/04/2026
+  ID:74442    IdApb:130   Valor:$613.362      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:03 FechaObjecion:09/04/2026
+  ID:74441    IdApb:130   Valor:$449.590      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:02 FechaObjecion:09/04/2026
+  ID:74440    IdApb:130   Valor:$67.700       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 14:01 FechaObjecion:09/04/2026
+  ID:74439    IdApb:130   Valor:$386.700      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 13:58 FechaObjecion:09/04/2026
+  ID:74438    IdApb:130   Valor:$386.700      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 12:21 FechaObjecion:09/04/2026
+  ID:74437    IdApb:130   Valor:$656.800      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 12:17 FechaObjecion:09/04/2026
+  ID:74436    IdApb:130   Valor:$1.103.800    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 12:17 FechaObjecion:09/04/2026
+  ID:74435    IdApb:130   Valor:$370.600      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 12:16 FechaObjecion:09/04/2026
+  ID:74434    IdApb:130   Valor:$73.900       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 12:16 FechaObjecion:09/04/2026
+  ID:74433    IdApb:130   Valor:$1.122.910    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 12:15 FechaObjecion:09/04/2026
+  ID:74432    IdApb:130   Valor:$95.200       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 12:13 FechaObjecion:09/04/2026
+  ID:74431    IdApb:130   Valor:$566.800      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:54 FechaObjecion:09/04/2026
+  ID:74430    IdApb:130   Valor:$1.154.400    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:54 FechaObjecion:09/04/2026
+  ID:74429    IdApb:130   Valor:$1.154.400    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:53 FechaObjecion:09/04/2026
+  ID:74428    IdApb:130   Valor:$708.646      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:53 FechaObjecion:09/04/2026
+  ID:74427    IdApb:130   Valor:$8.160.111    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:52 FechaObjecion:09/04/2026
+  ID:74426    IdApb:130   Valor:$129.200      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:50 FechaObjecion:09/04/2026
+  ID:74425    IdApb:130   Valor:$255.880      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:50 FechaObjecion:09/04/2026
+  ID:74424    IdApb:130   Valor:$179.000      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:46 FechaObjecion:09/04/2026
+  ID:74423    IdApb:130   Valor:$196.800      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:41 FechaObjecion:09/04/2026
+  ID:74422    IdApb:130   Valor:$73.900       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:40 FechaObjecion:09/04/2026
+  ID:74421    IdApb:130   Valor:$384.980      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:39 FechaObjecion:09/04/2026
+  ID:74420    IdApb:136   Valor:$219.600      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:36 FechaObjecion:09/04/2026
+  ID:74419    IdApb:136   Valor:$1.191.900    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:32 FechaObjecion:09/04/2026
+  ID:74418    IdApb:136   Valor:$674.980      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:24 FechaObjecion:09/04/2026
+  ID:74417    IdApb:86    Valor:$702.500      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:17 FechaObjecion:09/04/2026
+  ID:74416    IdApb:86    Valor:$390.720      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:16 FechaObjecion:09/04/2026
+  ID:74415    IdApb:129   Valor:$16.176       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:12 FechaObjecion:09/04/2026
+  ID:74414    IdApb:86    Valor:$1.652.439    Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:08 FechaObjecion:08/04/2026
+  ID:74413    IdApb:86    Valor:$997.012      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:06 FechaObjecion:08/04/2026
+  ID:74412    IdApb:86    Valor:$300.157      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:05 FechaObjecion:08/04/2026
+  ID:74411    IdApb:86    Valor:$119.037      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 11:00 FechaObjecion:08/04/2026
+  ID:74410    IdApb:86    Valor:$99.900       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 10:58 FechaObjecion:08/04/2026
+  ID:74409    IdApb:86    Valor:$32.910       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 10:50 FechaObjecion:08/04/2026
+  ID:74408    IdApb:86    Valor:$292.711      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 09:54 FechaObjecion:08/04/2026
+  ID:74407    IdApb:86    Valor:$191.160      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 09:37 FechaObjecion:08/04/2026
+  ID:74406    IdApb:86    Valor:$459.537      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 09:37 FechaObjecion:08/04/2026
+  ID:74405    IdApb:86    Valor:$2.220        Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 09:36 FechaObjecion:08/04/2026
+  ID:74404    IdApb:152   Valor:$19.250       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 09:30 FechaObjecion:08/04/2026
+  ID:74403    IdApb:152   Valor:$19.250       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 09:29 FechaObjecion:08/04/2026
+  ID:74402    IdApb:316   Valor:$67.800       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 09:21 FechaObjecion:08/04/2026
+  ID:74401    IdApb:316   Valor:$101.700      Estado:28(Radicada) UsuCrea:1102  Creada:20/04/2026 08:48 FechaObjecion:08/04/2026
+  ID:74399    IdApb:316   Valor:$67.800       Estado:28(Radicada) UsuCrea:1102  Creada:20/04/2026 08:40 FechaObjecion:08/04/2026
+  ID:74398    IdApb:316   Valor:$67.800       Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 08:36 FechaObjecion:08/04/2026
+  ID:74397    IdApb:316   Valor:$169.500      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 07:35 FechaObjecion:08/04/2026
+  ID:74396    IdApb:316   Valor:$183.200      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 07:19 FechaObjecion:08/04/2026
+  ID:74395    IdApb:7     Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:20/04/2026 06:57 FechaObjecion:08/04/2026
+  ID:74393    IdApb:86    Valor:$790.600      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 19:15 FechaObjecion:08/04/2026
+  ID:74392    IdApb:10    Valor:$1.382.062    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 19:10 FechaObjecion:08/04/2026
+  ID:74391    IdApb:86    Valor:$210.167      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 19:08 FechaObjecion:07/04/2026
+  ID:74390    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 19:08 FechaObjecion:07/04/2026
+  ID:74389    IdApb:86    Valor:$14.777.772   Estado:28(Radicada) UsuCrea:1120  Creada:17/04/2026 19:07 FechaObjecion:07/04/2026
+  ID:74388    IdApb:86    Valor:$2.712.404    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 19:05 FechaObjecion:07/04/2026
+  ID:74386    IdApb:86    Valor:$41.640       Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 19:01 FechaObjecion:07/04/2026
+  ID:74385    IdApb:86    Valor:$79.100       Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 19:00 FechaObjecion:07/04/2026
+  ID:74384    IdApb:316   Valor:$1.380.030    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:56 FechaObjecion:07/04/2026
+  ID:74383    IdApb:316   Valor:$74.168       Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:55 FechaObjecion:07/04/2026
+  ID:74382    IdApb:316   Valor:$232.396      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:54 FechaObjecion:07/04/2026
+  ID:74381    IdApb:86    Valor:$191.800      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:50 FechaObjecion:07/04/2026
+  ID:74380    IdApb:86    Valor:$1.066.306    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:48 FechaObjecion:07/04/2026
+  ID:74379    IdApb:316   Valor:$1.859.180    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:46 FechaObjecion:07/04/2026
+  ID:74378    IdApb:129   Valor:$179.000      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:43 FechaObjecion:07/04/2026
+  ID:74377    IdApb:129   Valor:$91.700       Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:35 FechaObjecion:07/04/2026
+  ID:74376    IdApb:129   Valor:$851.900      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:34 FechaObjecion:17/04/2026
+  ID:74375    IdApb:129   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:33 FechaObjecion:07/04/2026
+  ID:74374    IdApb:129   Valor:$169.900      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:33 FechaObjecion:07/04/2026
+  ID:74373    IdApb:129   Valor:$1.272.212    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:32 FechaObjecion:07/04/2026
+  ID:74372    IdApb:129   Valor:$140.648      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:31 FechaObjecion:07/04/2026
+  ID:74371    IdApb:129   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:31 FechaObjecion:07/04/2026
+  ID:74370    IdApb:129   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:30 FechaObjecion:07/04/2026
+  ID:74369    IdApb:129   Valor:$437.700      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:29 FechaObjecion:07/04/2026
+  ID:74368    IdApb:129   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:28 FechaObjecion:07/04/2026
+  ID:74367    IdApb:129   Valor:$75.570       Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:27 FechaObjecion:07/04/2026
+  ID:74366    IdApb:86    Valor:$56.679       Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:22 FechaObjecion:06/04/2026
+  ID:74365    IdApb:86    Valor:$1.053.788    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:21 FechaObjecion:06/04/2026
+  ID:74364    IdApb:86    Valor:$1.238.169    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:21 FechaObjecion:06/04/2026
+  ID:74363    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:20 FechaObjecion:06/04/2026
+  ID:74362    IdApb:86    Valor:$291.455      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:19 FechaObjecion:06/04/2026
+  ID:74361    IdApb:86    Valor:$1.349.461    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:18 FechaObjecion:06/04/2026
+  ID:74360    IdApb:86    Valor:$483.596      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:18 FechaObjecion:06/04/2026
+  ID:74359    IdApb:86    Valor:$1.128.986    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:17 FechaObjecion:06/04/2026
+  ID:74358    IdApb:86    Valor:$1.448.437    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:16 FechaObjecion:06/04/2026
+  ID:74357    IdApb:86    Valor:$2.000        Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:15 FechaObjecion:06/04/2026
+  ID:74356    IdApb:86    Valor:$380.860      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:14 FechaObjecion:06/04/2026
+  ID:74355    IdApb:86    Valor:$859.037      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:06 FechaObjecion:06/04/2026
+  ID:74354    IdApb:86    Valor:$909.448      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:06 FechaObjecion:06/04/2026
+  ID:74353    IdApb:86    Valor:$1.281.606    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:05 FechaObjecion:06/04/2026
+  ID:74352    IdApb:86    Valor:$120.372      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:04 FechaObjecion:06/04/2026
+  ID:74351    IdApb:86    Valor:$1.308.165    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:03 FechaObjecion:06/04/2026
+  ID:74350    IdApb:86    Valor:$906.364      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:03 FechaObjecion:06/04/2026
+  ID:74349    IdApb:86    Valor:$1.204.937    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:02 FechaObjecion:06/04/2026
+  ID:74348    IdApb:86    Valor:$522.421      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:01 FechaObjecion:06/04/2026
+  ID:74347    IdApb:86    Valor:$1.285.183    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 18:00 FechaObjecion:06/04/2026
+  ID:74346    IdApb:86    Valor:$1.333.474    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 17:59 FechaObjecion:06/04/2026
+  ID:74344    IdApb:86    Valor:$8.203.944    Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 17:58 FechaObjecion:06/04/2026
+  ID:74343    IdApb:86    Valor:$6.000        Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 17:57 FechaObjecion:06/04/2026
+  ID:74342    IdApb:86    Valor:$597.602      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 17:56 FechaObjecion:06/04/2026
+  ID:74341    IdApb:86    Valor:$274.360      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 17:55 FechaObjecion:06/04/2026
+  ID:74340    IdApb:86    Valor:$104.700      Estado:22(Creada  ) UsuCrea:1120  Creada:17/04/2026 17:53 FechaObjecion:06/04/2026
+  ID:74339    IdApb:86    Valor:$104.700      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 15:11 FechaObjecion:06/04/2026
+  ID:74338    IdApb:152   Valor:$8.000        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 14:17 FechaObjecion:06/04/2026
+  ID:74337    IdApb:152   Valor:$6.400        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 14:14 FechaObjecion:01/04/2026
+  ID:74336    IdApb:86    Valor:$1.066.306    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 14:07 FechaObjecion:01/04/2026
+  ID:74335    IdApb:86    Valor:$1.066.306    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 13:58 FechaObjecion:07/04/2026
+  ID:74334    IdApb:152   Valor:$270.700      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 13:49 FechaObjecion:01/04/2026
+  ID:74333    IdApb:152   Valor:$6.570.567    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 13:39 FechaObjecion:01/04/2026
+  ID:74332    IdApb:152   Valor:$226.800      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 13:38 FechaObjecion:01/04/2026
+  ID:74331    IdApb:152   Valor:$226.800      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 13:35 FechaObjecion:01/04/2026
+  ID:74328    IdApb:86    Valor:$3.683.450    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:57 FechaObjecion:01/04/2026
+  ID:74326    IdApb:86    Valor:$659.957      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:51 FechaObjecion:01/04/2026
+  ID:74325    IdApb:86    Valor:$1.587.485    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:51 FechaObjecion:01/04/2026
+  ID:74324    IdApb:86    Valor:$14.820       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:50 FechaObjecion:01/04/2026
+  ID:74323    IdApb:86    Valor:$14.820       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:49 FechaObjecion:01/04/2026
+  ID:74322    IdApb:86    Valor:$930.899      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:47 FechaObjecion:01/04/2026
+  ID:74321    IdApb:136   Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:35 FechaObjecion:01/04/2026
+  ID:74320    IdApb:136   Valor:$79.100       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:34 FechaObjecion:01/04/2026
+  ID:74319    IdApb:136   Valor:$137.200      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:34 FechaObjecion:01/04/2026
+  ID:74318    IdApb:86    Valor:$800          Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:03 FechaObjecion:01/04/2026
+  ID:74317    IdApb:86    Valor:$203.637      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:03 FechaObjecion:01/04/2026
+  ID:74316    IdApb:86    Valor:$233.837      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:02 FechaObjecion:01/04/2026
+  ID:74315    IdApb:86    Valor:$6.837        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:01 FechaObjecion:01/04/2026
+  ID:74314    IdApb:86    Valor:$50.537       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 12:01 FechaObjecion:01/04/2026
+  ID:74313    IdApb:86    Valor:$203.637      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:58 FechaObjecion:01/04/2026
+  ID:74312    IdApb:86    Valor:$835.400      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:58 FechaObjecion:01/04/2026
+  ID:74311    IdApb:86    Valor:$351.037      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:57 FechaObjecion:01/04/2026
+  ID:74310    IdApb:86    Valor:$415.920      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:57 FechaObjecion:01/04/2026
+  ID:74309    IdApb:86    Valor:$967.960      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:57 FechaObjecion:01/04/2026
+  ID:74308    IdApb:86    Valor:$761.792      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:56 FechaObjecion:01/04/2026
+  ID:74307    IdApb:86    Valor:$1.142.223    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:55 FechaObjecion:01/04/2026
+  ID:74306    IdApb:86    Valor:$6.837        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:43 FechaObjecion:01/04/2026
+  ID:74305    IdApb:86    Valor:$203.637      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:24 FechaObjecion:01/04/2026
+  ID:74304    IdApb:86    Valor:$1.215.221    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:23 FechaObjecion:01/04/2026
+  ID:74303    IdApb:86    Valor:$6.837        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:22 FechaObjecion:01/04/2026
+  ID:74302    IdApb:86    Valor:$203.637      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:22 FechaObjecion:01/04/2026
+  ID:74301    IdApb:86    Valor:$6.837        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:21 FechaObjecion:01/04/2026
+  ID:74300    IdApb:86    Valor:$1.034.662    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:21 FechaObjecion:01/04/2026
+  ID:74299    IdApb:86    Valor:$412.290      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:20 FechaObjecion:01/04/2026
+  ID:74298    IdApb:86    Valor:$598.539      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:19 FechaObjecion:01/04/2026
+  ID:74297    IdApb:86    Valor:$525.851      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:19 FechaObjecion:01/04/2026
+  ID:74296    IdApb:86    Valor:$1.772.306    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:17 FechaObjecion:01/04/2026
+  ID:74295    IdApb:86    Valor:$6.837        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 11:17 FechaObjecion:01/04/2026
+  ID:74294    IdApb:86    Valor:$227.939      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 10:02 FechaObjecion:01/04/2026
+  ID:74292    IdApb:129   Valor:$1.003.600    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:50 FechaObjecion:01/04/2026
+  ID:74290    IdApb:136   Valor:$811.080      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:45 FechaObjecion:01/04/2026
+  ID:74289    IdApb:86    Valor:$4.000        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:27 FechaObjecion:31/03/2026
+  ID:74288    IdApb:86    Valor:$800          Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:24 FechaObjecion:31/03/2026
+  ID:74287    IdApb:86    Valor:$2.800        Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:24 FechaObjecion:31/03/2026
+  ID:74286    IdApb:86    Valor:$739.939      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:22 FechaObjecion:31/03/2026
+  ID:74285    IdApb:86    Valor:$7.392.050    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:21 FechaObjecion:31/03/2026
+  ID:74284    IdApb:86    Valor:$800          Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 09:00 FechaObjecion:31/03/2026
+  ID:74283    IdApb:86    Valor:$424.360      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:59 FechaObjecion:31/03/2026
+  ID:74282    IdApb:86    Valor:$197.360      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:58 FechaObjecion:31/03/2026
+  ID:74281    IdApb:86    Valor:$237          Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:58 FechaObjecion:31/03/2026
+  ID:74280    IdApb:152   Valor:$1.730.491    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:54 FechaObjecion:31/03/2026
+  ID:74279    IdApb:152   Valor:$28.600       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:53 FechaObjecion:31/03/2026
+  ID:74278    IdApb:86    Valor:$8.757.958    Estado:28(Radicada) UsuCrea:1102  Creada:17/04/2026 08:51 FechaObjecion:31/03/2026
+  ID:74277    IdApb:86    Valor:$3.474.690    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:28 FechaObjecion:30/03/2026
+  ID:74276    IdApb:86    Valor:$3.246.188    Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:27 FechaObjecion:30/03/2026
+  ID:74275    IdApb:86    Valor:$274.360      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:26 FechaObjecion:30/03/2026
+  ID:74274    IdApb:86    Valor:$274.360      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:25 FechaObjecion:30/03/2026
+  ID:74273    IdApb:86    Valor:$274.360      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:23 FechaObjecion:30/03/2026
+  ID:74272    IdApb:86    Valor:$26.680       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 08:21 FechaObjecion:30/03/2026
+  ID:74271    IdApb:86    Valor:$26.680       Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 07:32 FechaObjecion:30/03/2026
+  ID:74270    IdApb:86    Valor:$113.004      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 07:31 FechaObjecion:30/03/2026
+  ID:74269    IdApb:86    Valor:$190.077      Estado:28(Radicada) UsuCrea:1102  Creada:17/04/2026 07:30 FechaObjecion:30/03/2026
+  ID:74268    IdApb:86    Valor:$286.360      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 07:30 FechaObjecion:30/03/2026
+  ID:74267    IdApb:152   Valor:$203.000      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 07:24 FechaObjecion:30/03/2026
+  ID:74266    IdApb:152   Valor:$270.800      Estado:22(Creada  ) UsuCrea:1102  Creada:17/04/2026 07:23 FechaObjecion:30/03/2026
+  ID:74265    IdApb:129   Valor:$221.100      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:57 FechaObjecion:29/03/2026
+  ID:74264    IdApb:129   Valor:$1.033.000    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:56 FechaObjecion:29/03/2026
+  ID:74263    IdApb:129   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:54 FechaObjecion:29/03/2026
+  ID:74262    IdApb:129   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:51 FechaObjecion:29/03/2026
+  ID:74261    IdApb:86    Valor:$6.600        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:41 FechaObjecion:29/03/2026
+  ID:74260    IdApb:86    Valor:$15.247.965   Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:24 FechaObjecion:29/03/2026
+  ID:74259    IdApb:86    Valor:$93.869       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:24 FechaObjecion:29/03/2026
+  ID:74258    IdApb:86    Valor:$146.537      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:23 FechaObjecion:29/03/2026
+  ID:74257    IdApb:86    Valor:$220.737      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:16 FechaObjecion:29/03/2026
+  ID:74256    IdApb:86    Valor:$72.500       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:15 FechaObjecion:29/03/2026
+  ID:74254    IdApb:86    Valor:$295.906      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:04 FechaObjecion:28/03/2026
+  ID:74253    IdApb:86    Valor:$220.737      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:03 FechaObjecion:28/03/2026
+  ID:74252    IdApb:86    Valor:$72.500       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 14:02 FechaObjecion:28/03/2026
+  ID:74251    IdApb:86    Valor:$3.902.494    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:53 FechaObjecion:28/03/2026
+  ID:74249    IdApb:130   Valor:$266.786      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:42 FechaObjecion:28/03/2026
+  ID:74248    IdApb:130   Valor:$569.600      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:41 FechaObjecion:28/03/2026
+  ID:74247    IdApb:130   Valor:$266.786      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:39 FechaObjecion:28/03/2026
+  ID:74246    IdApb:130   Valor:$206.100      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:27 FechaObjecion:28/03/2026
+  ID:74245    IdApb:130   Valor:$379.500      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:27 FechaObjecion:28/03/2026
+  ID:74244    IdApb:130   Valor:$77.000       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:26 FechaObjecion:28/03/2026
+  ID:74243    IdApb:130   Valor:$4.170.224    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:25 FechaObjecion:28/03/2026
+  ID:74242    IdApb:130   Valor:$4.170.224    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:24 FechaObjecion:28/03/2026
+  ID:74241    IdApb:130   Valor:$73.900       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:23 FechaObjecion:28/03/2026
+  ID:74240    IdApb:130   Valor:$10.016.310   Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:23 FechaObjecion:28/03/2026
+  ID:74239    IdApb:130   Valor:$396.600      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:22 FechaObjecion:28/03/2026
+  ID:74238    IdApb:130   Valor:$381.500      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:21 FechaObjecion:28/03/2026
+  ID:74237    IdApb:130   Valor:$350.800      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:20 FechaObjecion:28/03/2026
+  ID:74236    IdApb:130   Valor:$456.346      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:19 FechaObjecion:28/03/2026
+  ID:74235    IdApb:130   Valor:$11.800       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:15 FechaObjecion:28/03/2026
+  ID:74234    IdApb:130   Valor:$7.200        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:15 FechaObjecion:28/03/2026
+  ID:74233    IdApb:130   Valor:$7.200        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:10 FechaObjecion:28/03/2026
+  ID:74232    IdApb:130   Valor:$8.900        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:10 FechaObjecion:28/03/2026
+  ID:74231    IdApb:130   Valor:$3.700        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:09 FechaObjecion:28/03/2026
+  ID:74230    IdApb:130   Valor:$3.700        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:09 FechaObjecion:28/03/2026
+  ID:74229    IdApb:130   Valor:$458.500      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:08 FechaObjecion:28/03/2026
+  ID:74228    IdApb:130   Valor:$3.700        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:08 FechaObjecion:28/03/2026
+  ID:74227    IdApb:130   Valor:$3.700        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:07 FechaObjecion:28/03/2026
+  ID:74226    IdApb:130   Valor:$3.700        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:06 FechaObjecion:28/03/2026
+  ID:74225    IdApb:130   Valor:$8.900        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:06 FechaObjecion:28/03/2026
+  ID:74224    IdApb:130   Valor:$8.900        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:05 FechaObjecion:28/03/2026
+  ID:74223    IdApb:130   Valor:$573.346      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:05 FechaObjecion:28/03/2026
+  ID:74222    IdApb:130   Valor:$535.500      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:04 FechaObjecion:28/03/2026
+  ID:74221    IdApb:130   Valor:$651.600      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:04 FechaObjecion:28/03/2026
+  ID:74220    IdApb:130   Valor:$72.200       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:02 FechaObjecion:28/03/2026
+  ID:74219    IdApb:86    Valor:$72.200       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:02 FechaObjecion:28/03/2026
+  ID:74218    IdApb:130   Valor:$425.395      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 13:01 FechaObjecion:28/03/2026
+  ID:74217    IdApb:86    Valor:$166.137      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:58 FechaObjecion:28/03/2026
+  ID:74216    IdApb:130   Valor:$749.246      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:55 FechaObjecion:28/03/2026
+  ID:74215    IdApb:130   Valor:$213.900      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:52 FechaObjecion:28/03/2026
+  ID:74214    IdApb:130   Valor:$453.146      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:51 FechaObjecion:28/03/2026
+  ID:74213    IdApb:130   Valor:$541.146      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:47 FechaObjecion:28/03/2026
+  ID:74212    IdApb:130   Valor:$139.446      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:46 FechaObjecion:28/03/2026
+  ID:74211    IdApb:130   Valor:$129.100      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:46 FechaObjecion:28/03/2026
+  ID:74210    IdApb:130   Valor:$840.990      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 12:38 FechaObjecion:28/03/2026
+  ID:74209    IdApb:86    Valor:$10.314.342   Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:44 FechaObjecion:28/03/2026
+  ID:74208    IdApb:86    Valor:$156.100      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:43 FechaObjecion:28/03/2026
+  ID:74207    IdApb:86    Valor:$30.900       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:43 FechaObjecion:28/03/2026
+  ID:74206    IdApb:86    Valor:$10.700       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:43 FechaObjecion:28/03/2026
+  ID:74205    IdApb:86    Valor:$72.500       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:42 FechaObjecion:28/03/2026
+  ID:74204    IdApb:86    Valor:$82.846       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:41 FechaObjecion:28/03/2026
+  ID:74203    IdApb:86    Valor:$4.000        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:37 FechaObjecion:28/03/2026
+  ID:74202    IdApb:86    Valor:$80.200       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:37 FechaObjecion:28/03/2026
+  ID:74201    IdApb:86    Valor:$80.200       Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:36 FechaObjecion:28/03/2026
+  ID:74198    IdApb:10    Valor:$776.580      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 11:05 FechaObjecion:28/03/2026
+  ID:74196    IdApb:86    Valor:$1.191.760    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:52 FechaObjecion:27/03/2026
+  ID:74194    IdApb:86    Valor:$339.000      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:50 FechaObjecion:27/03/2026
+  ID:74193    IdApb:86    Valor:$283.379      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:49 FechaObjecion:27/03/2026
+  ID:74192    IdApb:86    Valor:$4.553.469    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:48 FechaObjecion:27/03/2026
+  ID:74191    IdApb:86    Valor:$936.323      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:48 FechaObjecion:27/03/2026
+  ID:74190    IdApb:86    Valor:$1.002.500    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:47 FechaObjecion:27/03/2026
+  ID:74189    IdApb:86    Valor:$401.230      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:47 FechaObjecion:27/03/2026
+  ID:74188    IdApb:86    Valor:$542.350      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:46 FechaObjecion:27/03/2026
+  ID:74187    IdApb:86    Valor:$632.230      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:46 FechaObjecion:27/03/2026
+  ID:74186    IdApb:86    Valor:$467.549      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:44 FechaObjecion:27/03/2026
+  ID:74185    IdApb:86    Valor:$460.176      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:44 FechaObjecion:27/03/2026
+  ID:74184    IdApb:86    Valor:$558.976      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:43 FechaObjecion:27/03/2026
+  ID:74183    IdApb:86    Valor:$419.876      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:43 FechaObjecion:27/03/2026
+  ID:74182    IdApb:86    Valor:$2.037.914    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:42 FechaObjecion:27/03/2026
+  ID:74181    IdApb:86    Valor:$2.179.571    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:42 FechaObjecion:27/03/2026
+  ID:74180    IdApb:86    Valor:$3.200        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:23 FechaObjecion:27/03/2026
+  ID:74179    IdApb:86    Valor:$3.600        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:23 FechaObjecion:27/03/2026
+  ID:74178    IdApb:86    Valor:$3.600        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:22 FechaObjecion:27/03/2026
+  ID:74177    IdApb:86    Valor:$4.000        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:22 FechaObjecion:27/03/2026
+  ID:74176    IdApb:86    Valor:$7.600        Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:21 FechaObjecion:27/03/2026
+  ID:74175    IdApb:86    Valor:$332.849      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:21 FechaObjecion:27/03/2026
+  ID:74174    IdApb:86    Valor:$577.130      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:20 FechaObjecion:27/03/2026
+  ID:74173    IdApb:86    Valor:$7.131.309    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:20 FechaObjecion:27/03/2026
+  ID:74172    IdApb:86    Valor:$434.486      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:19 FechaObjecion:27/03/2026
+  ID:74171    IdApb:86    Valor:$553.221      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:19 FechaObjecion:27/03/2026
+  ID:74170    IdApb:86    Valor:$668.676      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:18 FechaObjecion:27/03/2026
+  ID:74169    IdApb:86    Valor:$443.571      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:18 FechaObjecion:27/03/2026
+  ID:74168    IdApb:86    Valor:$461.594      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:17 FechaObjecion:27/03/2026
+  ID:74167    IdApb:152   Valor:$196.800      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:08 FechaObjecion:27/03/2026
+  ID:74166    IdApb:152   Valor:$342.960      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:08 FechaObjecion:27/03/2026
+  ID:74165    IdApb:152   Valor:$112.700      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 10:07 FechaObjecion:27/03/2026
+  ID:74164    IdApb:86    Valor:$7.320.577    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 09:54 FechaObjecion:27/03/2026
+  ID:74163    IdApb:86    Valor:$9.435.284    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 09:45 FechaObjecion:27/03/2026
+  ID:74160    IdApb:86    Valor:$7.938.677    Estado:28(Radicada) UsuCrea:1102  Creada:16/04/2026 09:04 FechaObjecion:27/03/2026
+  ID:74159    IdApb:86    Valor:$155.556      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:53 FechaObjecion:27/03/2026
+  ID:74158    IdApb:86    Valor:$140.037      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:52 FechaObjecion:27/03/2026
+  ID:74157    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:51 FechaObjecion:27/03/2026
+  ID:74156    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:51 FechaObjecion:27/03/2026
+  ID:74155    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:39 FechaObjecion:27/03/2026
+  ID:74154    IdApb:86    Valor:$184.864      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:38 FechaObjecion:27/03/2026
+  ID:74153    IdApb:86    Valor:$174.654      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:37 FechaObjecion:27/03/2026
+  ID:74152    IdApb:86    Valor:$220.737      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:36 FechaObjecion:27/03/2026
+  ID:74151    IdApb:86    Valor:$153.336      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:34 FechaObjecion:27/03/2026
+  ID:74150    IdApb:86    Valor:$153.336      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:17 FechaObjecion:27/03/2026
+  ID:74149    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:17 FechaObjecion:27/03/2026
+  ID:74148    IdApb:86    Valor:$194.283      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:16 FechaObjecion:27/03/2026
+  ID:74147    IdApb:86    Valor:$4.068.918    Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:12 FechaObjecion:27/03/2026
+  ID:74146    IdApb:86    Valor:$154.537      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:06 FechaObjecion:27/03/2026
+  ID:74145    IdApb:86    Valor:$490.545      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:06 FechaObjecion:27/03/2026
+  ID:74144    IdApb:86    Valor:$237.837      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:05 FechaObjecion:27/03/2026
+  ID:74143    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:04 FechaObjecion:27/03/2026
+  ID:74142    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:04 FechaObjecion:27/03/2026
+  ID:74141    IdApb:86    Valor:$260.637      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:03 FechaObjecion:27/03/2026
+  ID:74140    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:03 FechaObjecion:27/03/2026
+  ID:74139    IdApb:86    Valor:$136.140      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:02 FechaObjecion:27/03/2026
+  ID:74138    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:01 FechaObjecion:27/03/2026
+  ID:74137    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 08:00 FechaObjecion:27/03/2026
+  ID:74136    IdApb:86    Valor:$135.937      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 07:44 FechaObjecion:27/03/2026
+  ID:74135    IdApb:86    Valor:$635.706      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 07:43 FechaObjecion:27/03/2026
+  ID:74134    IdApb:86    Valor:$138.157      Estado:22(Creada  ) UsuCrea:1102  Creada:16/04/2026 07:40 FechaObjecion:27/03/2026
+  ID:74133    IdApb:86    Valor:$4.637.140    Estado:28(Radicada) UsuCrea:1102  Creada:15/04/2026 14:48 FechaObjecion:27/03/2026
+  ID:74132    IdApb:10    Valor:$148.900      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:43 FechaObjecion:27/03/2026
+  ID:74131    IdApb:10    Valor:$2.627.107    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:38 FechaObjecion:27/03/2026
+  ID:74130    IdApb:10    Valor:$305.100      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:33 FechaObjecion:27/03/2026
+  ID:74129    IdApb:10    Valor:$102.044      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:27 FechaObjecion:27/03/2026
+  ID:74128    IdApb:10    Valor:$280.940      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:24 FechaObjecion:27/03/2026
+  ID:74127    IdApb:10    Valor:$905.058      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:21 FechaObjecion:27/03/2026
+  ID:74126    IdApb:10    Valor:$12.192.444   Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:16 FechaObjecion:27/03/2026
+  ID:74125    IdApb:10    Valor:$11.737.280   Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 14:05 FechaObjecion:26/03/2026
+  ID:74124    IdApb:10    Valor:$56.304       Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 13:59 FechaObjecion:26/03/2026
+  ID:74123    IdApb:10    Valor:$491.069      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 13:52 FechaObjecion:26/03/2026
+  ID:74122    IdApb:10    Valor:$1.606.949    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 13:39 FechaObjecion:26/03/2026
+  ID:74121    IdApb:86    Valor:$194.283      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 13:29 FechaObjecion:26/03/2026
+  ID:74120    IdApb:86    Valor:$6.000        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:46 FechaObjecion:26/03/2026
+  ID:74119    IdApb:86    Valor:$1.660.716    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:46 FechaObjecion:26/03/2026
+  ID:74118    IdApb:86    Valor:$2.180.508    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:45 FechaObjecion:26/03/2026
+  ID:74117    IdApb:86    Valor:$234.160      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:45 FechaObjecion:26/03/2026
+  ID:74116    IdApb:86    Valor:$204.060      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:44 FechaObjecion:26/03/2026
+  ID:74115    IdApb:86    Valor:$534.860      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:43 FechaObjecion:26/03/2026
+  ID:74114    IdApb:86    Valor:$527.660      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:41 FechaObjecion:26/03/2026
+  ID:74113    IdApb:86    Valor:$534.860      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:41 FechaObjecion:26/03/2026
+  ID:74112    IdApb:86    Valor:$528.260      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:40 FechaObjecion:26/03/2026
+  ID:74111    IdApb:86    Valor:$642.560      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:40 FechaObjecion:26/03/2026
+  ID:74110    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:39 FechaObjecion:26/03/2026
+  ID:74109    IdApb:86    Valor:$245.637      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:39 FechaObjecion:26/03/2026
+  ID:74108    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:39 FechaObjecion:26/03/2026
+  ID:74107    IdApb:86    Valor:$344.594      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:38 FechaObjecion:26/03/2026
+  ID:74106    IdApb:86    Valor:$222.650      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:38 FechaObjecion:26/03/2026
+  ID:74105    IdApb:86    Valor:$463.506      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:37 FechaObjecion:26/03/2026
+  ID:74104    IdApb:86    Valor:$439.922      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:37 FechaObjecion:26/03/2026
+  ID:74103    IdApb:86    Valor:$342.860      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:36 FechaObjecion:26/03/2026
+  ID:74102    IdApb:86    Valor:$597.706      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:36 FechaObjecion:26/03/2026
+  ID:74101    IdApb:86    Valor:$497.600      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:35 FechaObjecion:26/03/2026
+  ID:74100    IdApb:86    Valor:$389.660      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:35 FechaObjecion:26/03/2026
+  ID:74099    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:34 FechaObjecion:26/03/2026
+  ID:74098    IdApb:86    Valor:$551.160      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:34 FechaObjecion:26/03/2026
+  ID:74097    IdApb:86    Valor:$204.810      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:33 FechaObjecion:26/03/2026
+  ID:74096    IdApb:86    Valor:$3.018.975    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:33 FechaObjecion:26/03/2026
+  ID:74095    IdApb:86    Valor:$13.103.611   Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:32 FechaObjecion:26/03/2026
+  ID:74094    IdApb:86    Valor:$219.500      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:20 FechaObjecion:26/03/2026
+  ID:74093    IdApb:86    Valor:$463.506      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:20 FechaObjecion:26/03/2026
+  ID:74092    IdApb:86    Valor:$613.894      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:19 FechaObjecion:26/03/2026
+  ID:74091    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:18 FechaObjecion:26/03/2026
+  ID:74090    IdApb:86    Valor:$288.760      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:18 FechaObjecion:26/03/2026
+  ID:74089    IdApb:86    Valor:$501.000      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:17 FechaObjecion:26/03/2026
+  ID:74088    IdApb:86    Valor:$183.800      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:17 FechaObjecion:26/03/2026
+  ID:74087    IdApb:86    Valor:$527.560      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:16 FechaObjecion:26/03/2026
+  ID:74086    IdApb:86    Valor:$493.706      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:15 FechaObjecion:26/03/2026
+  ID:74085    IdApb:86    Valor:$546.928      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:15 FechaObjecion:26/03/2026
+  ID:74084    IdApb:86    Valor:$519.060      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:14 FechaObjecion:26/03/2026
+  ID:74083    IdApb:86    Valor:$203.960      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:14 FechaObjecion:26/03/2026
+  ID:74082    IdApb:86    Valor:$194.283      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 12:13 FechaObjecion:26/03/2026
+  ID:74081    IdApb:152   Valor:$742.800      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:56 FechaObjecion:26/03/2026
+  ID:74080    IdApb:152   Valor:$1.397.882    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:54 FechaObjecion:26/03/2026
+  ID:74079    IdApb:86    Valor:$1.653.700    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:45 FechaObjecion:26/03/2026
+  ID:74078    IdApb:86    Valor:$177.970      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:43 FechaObjecion:26/03/2026
+  ID:74077    IdApb:86    Valor:$3.460.215    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:41 FechaObjecion:26/03/2026
+  ID:74076    IdApb:86    Valor:$3.584.363    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:38 FechaObjecion:26/03/2026
+  ID:74075    IdApb:86    Valor:$3.584.363    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:29 FechaObjecion:26/03/2026
+  ID:74074    IdApb:86    Valor:$1.653.700    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:27 FechaObjecion:26/03/2026
+  ID:74073    IdApb:86    Valor:$7.438.389    Estado:28(Radicada) UsuCrea:1102  Creada:15/04/2026 11:25 FechaObjecion:26/03/2026
+  ID:74072    IdApb:86    Valor:$7.340.318    Estado:28(Radicada) UsuCrea:1102  Creada:15/04/2026 11:23 FechaObjecion:26/03/2026
+  ID:74071    IdApb:86    Valor:$4.360.625    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:19 FechaObjecion:26/03/2026
+  ID:74070    IdApb:86    Valor:$377.660      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 11:18 FechaObjecion:26/03/2026
+  ID:74069    IdApb:86    Valor:$415.743      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:57 FechaObjecion:26/03/2026
+  ID:74068    IdApb:86    Valor:$450.033      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:56 FechaObjecion:26/03/2026
+  ID:74066    IdApb:136   Valor:$80.200       Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:14 FechaObjecion:25/03/2026
+  ID:74065    IdApb:10    Valor:$73.900       Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:11 FechaObjecion:25/03/2026
+  ID:74063    IdApb:86    Valor:$3.904.153    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:08 FechaObjecion:25/03/2026
+  ID:74062    IdApb:86    Valor:$4.492.534    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:07 FechaObjecion:25/03/2026
+  ID:74061    IdApb:86    Valor:$228.262      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:07 FechaObjecion:25/03/2026
+  ID:74060    IdApb:86    Valor:$6.444.609    Estado:28(Radicada) UsuCrea:1102  Creada:15/04/2026 10:06 FechaObjecion:25/03/2026
+  ID:74059    IdApb:86    Valor:$203.637      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:05 FechaObjecion:25/03/2026
+  ID:74058    IdApb:86    Valor:$1.772.867    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:05 FechaObjecion:25/03/2026
+  ID:74057    IdApb:86    Valor:$563.406      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:04 FechaObjecion:25/03/2026
+  ID:74056    IdApb:86    Valor:$811.660      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:03 FechaObjecion:25/03/2026
+  ID:74055    IdApb:86    Valor:$455.025      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 10:03 FechaObjecion:25/03/2026
+  ID:74054    IdApb:86    Valor:$509.331      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:55 FechaObjecion:25/03/2026
+  ID:74053    IdApb:86    Valor:$8.100.773    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:54 FechaObjecion:25/03/2026
+  ID:74052    IdApb:86    Valor:$400          Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:39 FechaObjecion:25/03/2026
+  ID:74051    IdApb:86    Valor:$3.600        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:38 FechaObjecion:25/03/2026
+  ID:74050    IdApb:86    Valor:$3.600        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:38 FechaObjecion:25/03/2026
+  ID:74049    IdApb:86    Valor:$928.337      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:37 FechaObjecion:25/03/2026
+  ID:74048    IdApb:86    Valor:$183.700      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:37 FechaObjecion:25/03/2026
+  ID:74047    IdApb:86    Valor:$920.137      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:36 FechaObjecion:25/03/2026
+  ID:74046    IdApb:86    Valor:$3.657.146    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:35 FechaObjecion:25/03/2026
+  ID:74045    IdApb:86    Valor:$232.400      Estado:28(Radicada) UsuCrea:1102  Creada:15/04/2026 09:34 FechaObjecion:25/03/2026
+  ID:74044    IdApb:86    Valor:$1.126.337    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:25 FechaObjecion:25/03/2026
+  ID:74043    IdApb:86    Valor:$194.450      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:24 FechaObjecion:25/03/2026
+  ID:74042    IdApb:86    Valor:$129.937      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:23 FechaObjecion:25/03/2026
+  ID:74041    IdApb:86    Valor:$27.000       Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:22 FechaObjecion:25/03/2026
+  ID:74040    IdApb:86    Valor:$24.500       Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:12 FechaObjecion:25/03/2026
+  ID:74039    IdApb:10    Valor:$321.600      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:09 FechaObjecion:25/03/2026
+  ID:74036    IdApb:130   Valor:$2.001.600    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:04 FechaObjecion:25/03/2026
+  ID:74035    IdApb:86    Valor:$791.600      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 09:01 FechaObjecion:24/03/2026
+  ID:74034    IdApb:86    Valor:$11.040.988   Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 08:56 FechaObjecion:24/03/2026
+  ID:74033    IdApb:86    Valor:$6.706.363    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 08:49 FechaObjecion:24/03/2026
+  ID:74032    IdApb:136   Valor:$154.000      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 08:44 FechaObjecion:24/03/2026
+  ID:74031    IdApb:136   Valor:$8.000        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 08:41 FechaObjecion:24/03/2026
+  ID:74030    IdApb:136   Valor:$1.170.400    Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 08:39 FechaObjecion:24/03/2026
+  ID:74029    IdApb:10    Valor:$155.609      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 08:19 FechaObjecion:24/03/2026
+  ID:74027    IdApb:10    Valor:$107.300      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:55 FechaObjecion:24/03/2026
+  ID:74026    IdApb:10    Valor:$176.000      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:53 FechaObjecion:24/03/2026
+  ID:74025    IdApb:86    Valor:$400          Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:36 FechaObjecion:23/03/2026
+  ID:74024    IdApb:86    Valor:$400          Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:35 FechaObjecion:23/03/2026
+  ID:74023    IdApb:86    Valor:$400          Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:31 FechaObjecion:23/03/2026
+  ID:74022    IdApb:86    Valor:$400          Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:30 FechaObjecion:23/03/2026
+  ID:74021    IdApb:86    Valor:$5.200        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:25 FechaObjecion:22/03/2026
+  ID:74020    IdApb:86    Valor:$6.000        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:24 FechaObjecion:22/03/2026
+  ID:74019    IdApb:86    Valor:$6.000        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:23 FechaObjecion:22/03/2026
+  ID:74018    IdApb:86    Valor:$8.000        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:20 FechaObjecion:22/03/2026
+  ID:74017    IdApb:86    Valor:$169.500      Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:19 FechaObjecion:22/03/2026
+  ID:74016    IdApb:86    Valor:$2.800        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:18 FechaObjecion:22/03/2026
+  ID:74015    IdApb:86    Valor:$2.800        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:17 FechaObjecion:22/03/2026
+  ID:74014    IdApb:86    Valor:$2.000        Estado:22(Creada  ) UsuCrea:1102  Creada:15/04/2026 07:14 FechaObjecion:22/03/2026
+  ID:74013    IdApb:86    Valor:$1.783.774    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 15:12 FechaObjecion:21/03/2026
+  ID:74012    IdApb:86    Valor:$5.088.427    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 15:09 FechaObjecion:21/03/2026
+  ID:74011    IdApb:86    Valor:$2.320.613    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 15:06 FechaObjecion:21/03/2026
+  ID:74010    IdApb:86    Valor:$1.889.672    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 15:02 FechaObjecion:21/03/2026
+  ID:74009    IdApb:86    Valor:$1.710.572    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 14:58 FechaObjecion:22/03/2026
+  ID:74008    IdApb:86    Valor:$1.875.400    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 14:54 FechaObjecion:21/03/2026
+  ID:74006    IdApb:86    Valor:$1.495.505    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 14:39 FechaObjecion:21/03/2026
+  ID:74004    IdApb:86    Valor:$1.875.400    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 14:29 FechaObjecion:21/03/2026
+  ID:74003    IdApb:86    Valor:$9.471.312    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 14:22 FechaObjecion:21/03/2026
+  ID:74001    IdApb:86    Valor:$1.710.942    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 14:08 FechaObjecion:21/03/2026
+  ID:74000    IdApb:86    Valor:$1.710.942    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 14:06 FechaObjecion:21/03/2026
+  ID:73999    IdApb:86    Valor:$11.017.213   Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 14:01 FechaObjecion:22/03/2025
+  ID:73998    IdApb:86    Valor:$1.920.805    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 13:55 FechaObjecion:21/03/2026
+  ID:73996    IdApb:86    Valor:$2.685.644    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 13:49 FechaObjecion:21/03/2026
+  ID:73995    IdApb:86    Valor:$17.314.933   Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 13:46 FechaObjecion:21/03/2026
+  ID:73994    IdApb:86    Valor:$4.505.101    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 13:36 FechaObjecion:21/03/2026
+  ID:73993    IdApb:86    Valor:$3.468.673    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 13:26 FechaObjecion:21/03/2026
+  ID:73991    IdApb:86    Valor:$508.500      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 13:08 FechaObjecion:21/03/2026
+  ID:73990    IdApb:86    Valor:$508.500      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 13:07 FechaObjecion:21/03/2026
+  ID:73989    IdApb:86    Valor:$101.700      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 13:01 FechaObjecion:21/03/2026
+  ID:73988    IdApb:86    Valor:$952.035      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 13:00 FechaObjecion:21/03/2026
+  ID:73987    IdApb:86    Valor:$417.882      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:57 FechaObjecion:21/03/2026
+  ID:73986    IdApb:86    Valor:$80.200       Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:57 FechaObjecion:21/03/2026
+  ID:73985    IdApb:86    Valor:$417.882      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:52 FechaObjecion:21/03/2026
+  ID:73984    IdApb:86    Valor:$504.240      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:51 FechaObjecion:21/03/2026
+  ID:73983    IdApb:86    Valor:$617.406      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:50 FechaObjecion:21/03/2026
+  ID:73982    IdApb:86    Valor:$80.200       Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:49 FechaObjecion:21/03/2026
+  ID:73981    IdApb:86    Valor:$237.300      Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 12:43 FechaObjecion:21/03/2026
+  ID:73980    IdApb:86    Valor:$1.465.709    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:41 FechaObjecion:21/03/2026
+  ID:73979    IdApb:86    Valor:$254.864      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:40 FechaObjecion:21/03/2026
+  ID:73978    IdApb:86    Valor:$35.900       Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:39 FechaObjecion:21/03/2026
+  ID:73977    IdApb:86    Valor:$103.287      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:11 FechaObjecion:20/03/2026
+  ID:73976    IdApb:86    Valor:$216.183      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:09 FechaObjecion:20/03/2026
+  ID:73975    IdApb:86    Valor:$216.183      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:08 FechaObjecion:20/03/2026
+  ID:73974    IdApb:86    Valor:$6.600        Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:05 FechaObjecion:20/03/2026
+  ID:73973    IdApb:86    Valor:$6.600        Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 12:04 FechaObjecion:20/03/2026
+  ID:73972    IdApb:86    Valor:$13.200       Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:59 FechaObjecion:20/03/2026
+  ID:73971    IdApb:86    Valor:$194.300      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:58 FechaObjecion:20/03/2026
+  ID:73970    IdApb:86    Valor:$356.600      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:57 FechaObjecion:20/03/2026
+  ID:73969    IdApb:129   Valor:$343.000      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:45 FechaObjecion:20/03/2026
+  ID:73968    IdApb:129   Valor:$1.207.000    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:44 FechaObjecion:20/03/2026
+  ID:73967    IdApb:130   Valor:$111.800      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:41 FechaObjecion:20/03/2026
+  ID:73966    IdApb:130   Valor:$1.475.500    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:39 FechaObjecion:20/03/2026
+  ID:73965    IdApb:130   Valor:$503.800      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:38 FechaObjecion:20/03/2026
+  ID:73964    IdApb:130   Valor:$290.900      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:27 FechaObjecion:20/03/2026
+  ID:73963    IdApb:130   Valor:$158.991      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:24 FechaObjecion:20/03/2026
+  ID:73960    IdApb:130   Valor:$4.074.819    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:11 FechaObjecion:20/03/2026
+  ID:73959    IdApb:130   Valor:$3.437.200    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:11 FechaObjecion:20/03/2026
+  ID:73958    IdApb:130   Valor:$73.500       Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 11:09 FechaObjecion:20/03/2026
+  ID:73957    IdApb:316   Valor:$1.859.180    Estado:28(Radicada) UsuCrea:1102  Creada:14/04/2026 11:03 FechaObjecion:20/03/2026
+  ID:73956    IdApb:86    Valor:$578.100      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:54 FechaObjecion:20/03/2026
+  ID:73955    IdApb:86    Valor:$785.366      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:53 FechaObjecion:20/03/2026
+  ID:73954    IdApb:86    Valor:$3.094.790    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:51 FechaObjecion:20/03/2026
+  ID:73953    IdApb:86    Valor:$184.800      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:50 FechaObjecion:20/03/2026
+  ID:73952    IdApb:86    Valor:$784.800      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:49 FechaObjecion:20/03/2026
+  ID:73951    IdApb:86    Valor:$184.800      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:39 FechaObjecion:20/03/2026
+  ID:73950    IdApb:86    Valor:$242.387      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:38 FechaObjecion:20/03/2026
+  ID:73949    IdApb:86    Valor:$5.200        Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:31 FechaObjecion:20/03/2026
+  ID:73948    IdApb:86    Valor:$1.645.900    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:31 FechaObjecion:20/03/2026
+  ID:73947    IdApb:86    Valor:$3.665.534    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:29 FechaObjecion:20/03/2026
+  ID:73946    IdApb:86    Valor:$588.385      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:03 FechaObjecion:20/03/2026
+  ID:73945    IdApb:86    Valor:$2.323.243    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:02 FechaObjecion:20/03/2026
+  ID:73944    IdApb:86    Valor:$572.390      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 10:00 FechaObjecion:20/03/2026
+  ID:73943    IdApb:86    Valor:$4.678.538    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:59 FechaObjecion:20/03/2026
+  ID:73942    IdApb:86    Valor:$630.840      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:57 FechaObjecion:20/03/2026
+  ID:73941    IdApb:10    Valor:$327.382      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:45 FechaObjecion:20/03/2026
+  ID:73940    IdApb:10    Valor:$1.218.400    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:29 FechaObjecion:20/03/2026
+  ID:73939    IdApb:10    Valor:$1.218.400    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:20 FechaObjecion:20/03/2026
+  ID:73938    IdApb:10    Valor:$1.218.400    Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:15 FechaObjecion:20/03/2026
+  ID:73937    IdApb:10    Valor:$152.500      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:11 FechaObjecion:20/03/2026
+  ID:73936    IdApb:10    Valor:$407.040      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:07 FechaObjecion:20/03/2026
+  ID:73935    IdApb:10    Valor:$293.400      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 09:05 FechaObjecion:20/03/2026
+  ID:73934    IdApb:82    Valor:$1            Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 08:58 FechaObjecion:20/03/2026
+  ID:73933    IdApb:7     Valor:$123.100      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 08:57 FechaObjecion:20/03/2026
+  ID:73932    IdApb:7     Valor:$75.400       Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 08:19 FechaObjecion:19/03/2026
+  ID:73929    IdApb:10    Valor:$600          Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 07:55 FechaObjecion:19/03/2026
+  ID:73928    IdApb:10    Valor:$219.131      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 07:41 FechaObjecion:19/03/2026
+  ID:73927    IdApb:152   Valor:$852.200      Estado:22(Creada  ) UsuCrea:1102  Creada:14/04/2026 07:23 FechaObjecion:18/03/2026
+  ID:73926    IdApb:86    Valor:$1.193.937    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:52 FechaObjecion:18/03/2026
+  ID:73925    IdApb:86    Valor:$1.547.885    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:51 FechaObjecion:18/03/2026
+  ID:73924    IdApb:86    Valor:$444.500      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:48 FechaObjecion:18/03/2026
+  ID:73923    IdApb:86    Valor:$714.300      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:38 FechaObjecion:18/03/2026
+  ID:73922    IdApb:86    Valor:$556.554      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:36 FechaObjecion:18/03/2026
+  ID:73921    IdApb:86    Valor:$400.426      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:32 FechaObjecion:18/03/2026
+  ID:73920    IdApb:86    Valor:$400.426      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:29 FechaObjecion:18/03/2026
+  ID:73919    IdApb:86    Valor:$3.527.363    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 14:26 FechaObjecion:18/03/2026
+  ID:73918    IdApb:86    Valor:$588.678      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 13:48 FechaObjecion:18/03/2026
+  ID:73917    IdApb:129   Valor:$100          Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:41 FechaObjecion:18/03/2026
+  ID:73916    IdApb:129   Valor:$4.930.614    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:40 FechaObjecion:18/03/2026
+  ID:73915    IdApb:7     Valor:$875.800      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:34 FechaObjecion:18/03/2026
+  ID:73913    IdApb:7     Valor:$201.400      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:31 FechaObjecion:18/03/2026
+  ID:73912    IdApb:7     Valor:$875.800      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:24 FechaObjecion:18/03/2026
+  ID:73911    IdApb:7     Valor:$696.127      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:13 FechaObjecion:18/03/2026
+  ID:73910    IdApb:7     Valor:$273.282      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:06 FechaObjecion:18/03/2026
+  ID:73909    IdApb:7     Valor:$108.200      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 12:02 FechaObjecion:18/03/2026
+  ID:73908    IdApb:7     Valor:$719.300      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:59 FechaObjecion:18/03/2026
+  ID:73906    IdApb:129   Valor:$77.600       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:43 FechaObjecion:18/03/2026
+  ID:73905    IdApb:129   Valor:$20.000       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:42 FechaObjecion:18/03/2026
+  ID:73904    IdApb:129   Valor:$100          Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:34 FechaObjecion:18/03/2026
+  ID:73903    IdApb:129   Valor:$6.000        Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:33 FechaObjecion:18/03/2026
+  ID:73902    IdApb:129   Valor:$800          Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:30 FechaObjecion:18/03/2026
+  ID:73901    IdApb:129   Valor:$6.000        Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:27 FechaObjecion:18/03/2026
+  ID:73900    IdApb:129   Valor:$417.400      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:03 FechaObjecion:18/03/2026
+  ID:73899    IdApb:129   Valor:$79.346       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:01 FechaObjecion:18/03/2026
+  ID:73898    IdApb:129   Valor:$26.820       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 11:00 FechaObjecion:18/03/2026
+  ID:73897    IdApb:129   Valor:$64.600       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:59 FechaObjecion:18/03/2026
+  ID:73896    IdApb:10    Valor:$4.000        Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:46 FechaObjecion:17/03/2026
+  ID:73895    IdApb:10    Valor:$8.700        Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:44 FechaObjecion:17/03/2026
+  ID:73894    IdApb:10    Valor:$172.073      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:38 FechaObjecion:17/03/2026
+  ID:73893    IdApb:10    Valor:$123.300      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:32 FechaObjecion:17/03/2026
+  ID:73892    IdApb:10    Valor:$334.700      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:29 FechaObjecion:17/03/2026
+  ID:73891    IdApb:10    Valor:$105.746      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:27 FechaObjecion:17/03/2026
+  ID:73890    IdApb:10    Valor:$258.400      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:22 FechaObjecion:17/03/2026
+  ID:73889    IdApb:86    Valor:$6.173.180    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:16 FechaObjecion:17/03/2026
+  ID:73888    IdApb:86    Valor:$148.000      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:05 FechaObjecion:17/03/2026
+  ID:73887    IdApb:86    Valor:$1.025.300    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 10:04 FechaObjecion:17/03/2026
+  ID:73886    IdApb:86    Valor:$371.400      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 09:57 FechaObjecion:17/03/2026
+  ID:73885    IdApb:86    Valor:$24.964       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 09:54 FechaObjecion:17/03/2026
+  ID:73883    IdApb:86    Valor:$952.534      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 09:43 FechaObjecion:17/03/2026
+  ID:73882    IdApb:152   Valor:$2.084.000    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 09:40 FechaObjecion:17/03/2026
+  ID:73881    IdApb:86    Valor:$75.400       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:37 FechaObjecion:17/03/2026
+  ID:73880    IdApb:86    Valor:$75.400       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:35 FechaObjecion:17/03/2026
+  ID:73879    IdApb:86    Valor:$872.434      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:23 FechaObjecion:17/03/2026
+  ID:73878    IdApb:86    Valor:$1.101.987    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:22 FechaObjecion:17/03/2026
+  ID:73876    IdApb:86    Valor:$994.972      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:21 FechaObjecion:17/03/2026
+  ID:73875    IdApb:86    Valor:$855.500      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:19 FechaObjecion:17/03/2026
+  ID:73874    IdApb:86    Valor:$1.073.400    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:17 FechaObjecion:17/03/2026
+  ID:73873    IdApb:86    Valor:$1.020.700    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:16 FechaObjecion:17/03/2026
+  ID:73872    IdApb:86    Valor:$75.511       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:15 FechaObjecion:17/03/2026
+  ID:73871    IdApb:86    Valor:$213.246      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:13 FechaObjecion:17/03/2026
+  ID:73870    IdApb:86    Valor:$1.043.087    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:12 FechaObjecion:17/03/2026
+  ID:73869    IdApb:86    Valor:$1.006.500    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:10 FechaObjecion:17/03/2026
+  ID:73868    IdApb:86    Valor:$787.434      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 08:09 FechaObjecion:17/03/2026
+  ID:73867    IdApb:86    Valor:$801.268      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:57 FechaObjecion:17/03/2026
+  ID:73866    IdApb:86    Valor:$738.899      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:54 FechaObjecion:17/03/2026
+  ID:73865    IdApb:86    Valor:$905.853      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:52 FechaObjecion:17/03/2026
+  ID:73864    IdApb:86    Valor:$402.346      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:51 FechaObjecion:17/03/2026
+  ID:73863    IdApb:86    Valor:$4.060.222    Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:46 FechaObjecion:17/03/2026
+  ID:73862    IdApb:136   Valor:$440.700      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:36 FechaObjecion:17/03/2026
+  ID:73861    IdApb:136   Valor:$218.337      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:34 FechaObjecion:17/03/2026
+  ID:73860    IdApb:136   Valor:$24.800       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:30 FechaObjecion:17/03/2026
+  ID:73858    IdApb:10    Valor:$43.861       Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:14 FechaObjecion:17/03/2026
+  ID:73857    IdApb:10    Valor:$800          Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:11 FechaObjecion:17/03/2026
+  ID:73856    IdApb:10    Valor:$6.000        Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:09 FechaObjecion:17/03/2026
+  ID:73855    IdApb:10    Valor:$6.000        Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:07 FechaObjecion:17/03/2026
+  ID:73854    IdApb:10    Valor:$167.200      Estado:22(Creada  ) UsuCrea:1102  Creada:11/04/2026 07:03 FechaObjecion:17/03/2026
+  ID:73853    IdApb:86    Valor:$286.360      Estado:22(Creada  ) UsuCrea:1120  Creada:01/04/2026 14:30 FechaObjecion:30/03/2026
+  ID:73852    IdApb:86    Valor:$274.360      Estado:22(Creada  ) UsuCrea:1120  Creada:01/04/2026 14:27 FechaObjecion:30/03/2026
+  ID:73851    IdApb:86    Valor:$113.004      Estado:22(Creada  ) UsuCrea:1120  Creada:01/04/2026 14:25 FechaObjecion:30/03/2026
+
+  >>> Total registros encontrados: 798
+
+
+🔄 DEVOLUCIONES (DV) - ABRIL 2026:
+-------------------------------------------------------
+  IdObjecion:74683    IdFactura:189464   Facturado:$570.880      Devuelto:$570.880      Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 10:03
+  IdObjecion:74678    IdFactura:189113   Facturado:$1.448.300    Devuelto:$1.448.300    Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 09:36
+  IdObjecion:74677    IdFactura:189626   Facturado:$1.059.480    Devuelto:$1.059.480    Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 09:33
+  IdObjecion:74676    IdFactura:189111   Facturado:$1.498.900    Devuelto:$1.498.900    Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 09:28
+  IdObjecion:74674    IdFactura:187664   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 09:22
+  IdObjecion:74672    IdFactura:189562   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 07:50
+  IdObjecion:74667    IdFactura:189599   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 07:37
+  IdObjecion:74658    IdFactura:188700   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:30/04/2026 07:05
+  IdObjecion:74654    IdFactura:189823   Facturado:$3.336.492    Devuelto:$3.336.492    Tipo:DV   UsuCrea:1120  Fecha:29/04/2026 18:58
+  IdObjecion:74646    IdFactura:177995   Facturado:$67.800       Devuelto:$67.800       Tipo:DV   UsuCrea:1120  Fecha:29/04/2026 18:43
+  IdObjecion:74640    IdFactura:26021    Facturado:$108.300      Devuelto:$5.600        Tipo:DV   UsuCrea:1091  Fecha:28/04/2026 07:33
+  IdObjecion:74639    IdFactura:182005   Facturado:$75.400       Devuelto:$75.400       Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:55
+  IdObjecion:74638    IdFactura:174502   Facturado:$508.500      Devuelto:$508.500      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:55
+  IdObjecion:74637    IdFactura:181544   Facturado:$202.500      Devuelto:$202.500      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:53
+  IdObjecion:74634    IdFactura:154252   Facturado:$2.321.540    Devuelto:$2.321.540    Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:51
+  IdObjecion:74633    IdFactura:181513   Facturado:$170.800      Devuelto:$170.800      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:50
+  IdObjecion:74632    IdFactura:178558   Facturado:$71.500       Devuelto:$71.500       Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:48
+  IdObjecion:74628    IdFactura:174669   Facturado:$6.489.459    Devuelto:$6.489.459    Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:46
+  IdObjecion:74627    IdFactura:177620   Facturado:$75.400       Devuelto:$75.400       Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:45
+  IdObjecion:74625    IdFactura:177815   Facturado:$508.500      Devuelto:$508.500      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:44
+  IdObjecion:74624    IdFactura:169207   Facturado:$202.500      Devuelto:$202.500      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:43
+  IdObjecion:74623    IdFactura:170092   Facturado:$202.500      Devuelto:$202.500      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:41
+  IdObjecion:74621    IdFactura:172869   Facturado:$148.900      Devuelto:$148.900      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:40
+  IdObjecion:74620    IdFactura:153130   Facturado:$16.345.807   Devuelto:$16.345.807   Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:39
+  IdObjecion:74619    IdFactura:166272   Facturado:$16.185.996   Devuelto:$16.185.996   Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:38
+  IdObjecion:74618    IdFactura:178559   Facturado:$71.500       Devuelto:$71.500       Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:37
+  IdObjecion:74617    IdFactura:178554   Facturado:$101.700      Devuelto:$101.700      Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:36
+  IdObjecion:74616    IdFactura:156334   Facturado:$13.969.726   Devuelto:$13.969.726   Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:34
+  IdObjecion:74615    IdFactura:148842   Facturado:$4.724.859    Devuelto:$4.724.859    Tipo:DV   UsuCrea:1091  Fecha:27/04/2026 15:33
+  IdObjecion:74612    IdFactura:186781   Facturado:$1.338.080    Devuelto:$1.338.080    Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 15:07
+  IdObjecion:74609    IdFactura:188381   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 15:01
+  IdObjecion:74606    IdFactura:189595   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:43
+  IdObjecion:74605    IdFactura:189488   Facturado:$156.100      Devuelto:$156.100      Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:42
+  IdObjecion:74604    IdFactura:189481   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:41
+  IdObjecion:74603    IdFactura:188618   Facturado:$179.000      Devuelto:$179.000      Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:34
+  IdObjecion:74598    IdFactura:176829   Facturado:$73.500       Devuelto:$73.500       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:10
+  IdObjecion:74597    IdFactura:187033   Facturado:$8.379.804    Devuelto:$8.379.804    Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:09
+  IdObjecion:74596    IdFactura:189547   Facturado:$2.593.459    Devuelto:$2.593.459    Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:06
+  IdObjecion:74595    IdFactura:189722   Facturado:$15.569.936   Devuelto:$15.569.936   Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 14:03
+  IdObjecion:74592    IdFactura:189260   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:56
+  IdObjecion:74591    IdFactura:189764   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:52
+  IdObjecion:74589    IdFactura:188872   Facturado:$79.100       Devuelto:$158.200      Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:23
+  IdObjecion:74588    IdFactura:188696   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:23
+  IdObjecion:74587    IdFactura:189551   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:04
+  IdObjecion:74585    IdFactura:188853   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:03
+  IdObjecion:74584    IdFactura:188763   Facturado:$79.100       Devuelto:$237.300      Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:03
+  IdObjecion:74583    IdFactura:188624   Facturado:$79.100       Devuelto:$158.200      Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:02
+  IdObjecion:74582    IdFactura:188490   Facturado:$79.100       Devuelto:$237.300      Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 13:01
+  IdObjecion:74581    IdFactura:182027   Facturado:$33.900       Devuelto:$33.900       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 12:47
+  IdObjecion:74580    IdFactura:189771   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 12:46
+  IdObjecion:74578    IdFactura:188960   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 12:44
+  IdObjecion:74576    IdFactura:188771   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 12:44
+  IdObjecion:74575    IdFactura:188699   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 12:43
+  IdObjecion:74574    IdFactura:188563   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 12:43
+  IdObjecion:74573    IdFactura:188605   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 12:42
+  IdObjecion:74558    IdFactura:189566   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 11:59
+  IdObjecion:74557    IdFactura:189558   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 11:58
+  IdObjecion:74556    IdFactura:188856   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 11:54
+  IdObjecion:74555    IdFactura:188600   Facturado:$256.000      Devuelto:$256.000      Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 11:53
+  IdObjecion:74554    IdFactura:188583   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 11:53
+  IdObjecion:74552    IdFactura:188401   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:27/04/2026 11:51
+  IdObjecion:74528    IdFactura:189059   Facturado:$492.680      Devuelto:$492.680      Tipo:DV   UsuCrea:1102  Fecha:21/04/2026 08:47
+  IdObjecion:74524    IdFactura:184316   Facturado:$508.500      Devuelto:$508.500      Tipo:DV   UsuCrea:1102  Fecha:21/04/2026 08:29
+  IdObjecion:74521    IdFactura:189147   Facturado:$9.277.375    Devuelto:$9.277.375    Tipo:DV   UsuCrea:1102  Fecha:21/04/2026 08:04
+  IdObjecion:74520    IdFactura:186447   Facturado:$774.880      Devuelto:$774.880      Tipo:DV   UsuCrea:1102  Fecha:21/04/2026 07:48
+  IdObjecion:74491    IdFactura:159461   Facturado:$1.265.280    Devuelto:$1.265.280    Tipo:DV   UsuCrea:1091  Fecha:21/04/2026 07:12
+  IdObjecion:74489    IdFactura:131389   Facturado:$1.991.074    Devuelto:$1.991.074    Tipo:DV   UsuCrea:1091  Fecha:21/04/2026 07:11
+  IdObjecion:74482    IdFactura:183742   Facturado:$644.100      Devuelto:$644.100      Tipo:DV   UsuCrea:1120  Fecha:20/04/2026 19:17
+  IdObjecion:74476    IdFactura:189809   Facturado:$1.498.080    Devuelto:$1.498.080    Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 14:49
+  IdObjecion:74471    IdFactura:189472   Facturado:$10.893.310   Devuelto:$10.893.310   Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 14:45
+  IdObjecion:74465    IdFactura:189687   Facturado:$622.926      Devuelto:$622.926      Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 14:37
+  IdObjecion:74453    IdFactura:189691   Facturado:$1.261.080    Devuelto:$1.261.080    Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 14:25
+  IdObjecion:74424    IdFactura:188998   Facturado:$179.000      Devuelto:$179.000      Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 11:50
+  IdObjecion:74418    IdFactura:189589   Facturado:$674.980      Devuelto:$674.980      Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 11:25
+  IdObjecion:74402    IdFactura:182169   Facturado:$67.800       Devuelto:$67.800       Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 09:23
+  IdObjecion:74401    IdFactura:181103   Facturado:$305.100      Devuelto:$305.100      Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 08:52
+  IdObjecion:74399    IdFactura:182170   Facturado:$67.800       Devuelto:$67.800       Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 08:42
+  IdObjecion:74398    IdFactura:181605   Facturado:$67.800       Devuelto:$67.800       Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 08:39
+  IdObjecion:74397    IdFactura:185294   Facturado:$169.500      Devuelto:$169.500      Tipo:DV   UsuCrea:1102  Fecha:20/04/2026 08:34
+  IdObjecion:74378    IdFactura:188562   Facturado:$179.000      Devuelto:$179.000      Tipo:DV   UsuCrea:1120  Fecha:17/04/2026 18:44
+  IdObjecion:74330    IdFactura:189034   Facturado:$1.404.482    Devuelto:$1.404.482    Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 13:29
+  IdObjecion:74329    IdFactura:188903   Facturado:$26.502.119   Devuelto:$26.502.119   Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 13:01
+  IdObjecion:74328    IdFactura:188994   Facturado:$3.683.450    Devuelto:$3.683.450    Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 12:59
+  IdObjecion:74327    IdFactura:189283   Facturado:$5.045.771    Devuelto:$5.045.771    Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 12:56
+  IdObjecion:74323    IdFactura:188303   Facturado:$147.480      Devuelto:$147.480      Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 12:50
+  IdObjecion:74321    IdFactura:189310   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 12:37
+  IdObjecion:74319    IdFactura:187860   Facturado:$137.200      Devuelto:$137.200      Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 12:35
+  IdObjecion:74317    IdFactura:189204   Facturado:$407.880      Devuelto:$407.880      Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 12:04
+  IdObjecion:74293    IdFactura:187592   Facturado:$1.676.580    Devuelto:$1.676.580    Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 10:03
+  IdObjecion:74291    IdFactura:189088   Facturado:$811.080      Devuelto:$811.080      Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 09:47
+  IdObjecion:74278    IdFactura:189254   Facturado:$8.757.958    Devuelto:$8.757.958    Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 08:52
+  IdObjecion:74269    IdFactura:188194   Facturado:$190.077      Devuelto:$190.077      Tipo:DV   UsuCrea:1102  Fecha:17/04/2026 07:32
+  IdObjecion:74255    IdFactura:188302   Facturado:$79.100       Devuelto:$79.100       Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 14:08
+  IdObjecion:74250    IdFactura:182342   Facturado:$421.500      Devuelto:$421.500      Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 13:47
+  IdObjecion:74248    IdFactura:189540   Facturado:$569.680      Devuelto:$569.680      Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 13:43
+  IdObjecion:74200    IdFactura:188890   Facturado:$5.355.981    Devuelto:$5.355.981    Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 11:28
+  IdObjecion:74199    IdFactura:189212   Facturado:$8.119.150    Devuelto:$8.119.150    Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 11:17
+  IdObjecion:74197    IdFactura:186412   Facturado:$776.580      Devuelto:$776.580      Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 10:59
+  IdObjecion:74195    IdFactura:187200   Facturado:$339.000      Devuelto:$339.000      Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 10:51
+  IdObjecion:74162    IdFactura:189002   Facturado:$2.589.742    Devuelto:$2.589.742    Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 09:08
+  IdObjecion:74161    IdFactura:189327   Facturado:$339.000      Devuelto:$339.000      Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 09:08
+  IdObjecion:74160    IdFactura:188779   Facturado:$7.938.677    Devuelto:$7.938.677    Tipo:DV   UsuCrea:1102  Fecha:16/04/2026 09:07
+  IdObjecion:74133    IdFactura:189180   Facturado:$4.637.140    Devuelto:$4.637.140    Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 14:50
+  IdObjecion:74132    IdFactura:186262   Facturado:$148.900      Devuelto:$148.900      Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 14:44
+  IdObjecion:74073    IdFactura:188884   Facturado:$7.438.389    Devuelto:$7.438.389    Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 11:27
+  IdObjecion:74072    IdFactura:188887   Facturado:$7.340.318    Devuelto:$7.340.318    Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 11:24
+  IdObjecion:74069    IdFactura:189116   Facturado:$1.145.572    Devuelto:$415.743      Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 10:58
+  IdObjecion:74067    IdFactura:189526   Facturado:$629.862      Devuelto:$629.862      Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 10:54
+  IdObjecion:74064    IdFactura:186422   Facturado:$372.900      Devuelto:$372.900      Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 10:10
+  IdObjecion:74060    IdFactura:188888   Facturado:$6.444.609    Devuelto:$6.444.609    Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 10:07
+  IdObjecion:74045    IdFactura:186429   Facturado:$232.400      Devuelto:$232.400      Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 09:35
+  IdObjecion:74038    IdFactura:189364   Facturado:$655.680      Devuelto:$655.680      Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 09:07
+  IdObjecion:74037    IdFactura:189314   Facturado:$2.288.880    Devuelto:$2.288.880    Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 09:06
+  IdObjecion:74036    IdFactura:189241   Facturado:$2.967.993    Devuelto:$2.967.993    Tipo:DV   UsuCrea:1102  Fecha:15/04/2026 09:05
+  IdObjecion:74013    IdFactura:189022   Facturado:$1.783.774    Devuelto:$1.783.774    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 15:14
+  IdObjecion:74012    IdFactura:188846   Facturado:$5.088.427    Devuelto:$5.088.427    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 15:11
+  IdObjecion:74011    IdFactura:189151   Facturado:$2.320.613    Devuelto:$2.320.613    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 15:08
+  IdObjecion:74010    IdFactura:188898   Facturado:$1.889.672    Devuelto:$1.889.672    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 15:03
+  IdObjecion:74009    IdFactura:188901   Facturado:$1.710.572    Devuelto:$1.710.572    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:59
+  IdObjecion:74007    IdFactura:189027   Facturado:$1.562.268    Devuelto:$1.562.268    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:50
+  IdObjecion:74005    IdFactura:189033   Facturado:$1.496.505    Devuelto:$1.496.505    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:39
+  IdObjecion:74004    IdFactura:189019   Facturado:$1.875.400    Devuelto:$1.875.400    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:30
+  IdObjecion:74003    IdFactura:188880   Facturado:$9.471.312    Devuelto:$9.471.312    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:24
+  IdObjecion:74002    IdFactura:188896   Facturado:$1.914.469    Devuelto:$1.914.469    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:19
+  IdObjecion:74001    IdFactura:189023   Facturado:$1.710.942    Devuelto:$1.710.942    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:10
+  IdObjecion:73999    IdFactura:188868   Facturado:$11.017.213   Devuelto:$11.017.213   Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 14:03
+  IdObjecion:73998    IdFactura:189016   Facturado:$1.920.805    Devuelto:$1.920.805    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 13:57
+  IdObjecion:73997    IdFactura:188198   Facturado:$182.800      Devuelto:$182.800      Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 13:55
+  IdObjecion:73996    IdFactura:188999   Facturado:$2.685.644    Devuelto:$2.685.644    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 13:51
+  IdObjecion:73995    IdFactura:186538   Facturado:$17.314.993   Devuelto:$17.314.993   Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 13:48
+  IdObjecion:73994    IdFactura:188984   Facturado:$4.505.101    Devuelto:$4.505.101    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 13:37
+  IdObjecion:73993    IdFactura:188997   Facturado:$3.468.673    Devuelto:$3.468.673    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 13:29
+  IdObjecion:73992    IdFactura:186649   Facturado:$508.500      Devuelto:$508.500      Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 13:10
+  IdObjecion:73981    IdFactura:186636   Facturado:$237.300      Devuelto:$237.300      Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 12:44
+  IdObjecion:73962    IdFactura:188979   Facturado:$4.142.277    Devuelto:$4.142.277    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 11:24
+  IdObjecion:73961    IdFactura:188956   Facturado:$4.074.819    Devuelto:$4.074.819    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 11:13
+  IdObjecion:73957    IdFactura:179311   Facturado:$1.859.180    Devuelto:$1.859.180    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 11:07
+  IdObjecion:73932    IdFactura:187801   Facturado:$75.400       Devuelto:$75.400       Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 08:21
+  IdObjecion:73931    IdFactura:188421   Facturado:$6.372.876    Devuelto:$6.372.876    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 08:11
+  IdObjecion:73930    IdFactura:161439   Facturado:$7.775.510    Devuelto:$7.775.510    Tipo:DV   UsuCrea:1102  Fecha:14/04/2026 07:59
+  IdObjecion:73907    IdFactura:180947   Facturado:$678.000      Devuelto:$678.000      Tipo:DV   UsuCrea:1102  Fecha:11/04/2026 11:51
+  IdObjecion:73881    IdFactura:185902   Facturado:$75.400       Devuelto:$75.400       Tipo:DV   UsuCrea:1102  Fecha:11/04/2026 08:39
+  IdObjecion:73859    IdFactura:189198   Facturado:$13.781.788   Devuelto:$13.781.788   Tipo:DV   UsuCrea:1102  Fecha:11/04/2026 07:18
+
+  >>> Total devoluciones : 143
+  >>> Valor total devuelto: $352.939.517 COP
+
+=======================================================
+   Consulta finalizada.
+=======================================================

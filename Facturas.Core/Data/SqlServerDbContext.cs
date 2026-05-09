@@ -12,6 +12,7 @@ public class SqlServerDbContext : DbContext
     public DbSet<T_Factura_EF> Facturas { get; set; } = null!;
     public DbSet<T_Objeciones_EF> Objeciones { get; set; } = null!;
     public DbSet<T_Objeciones_Detalle_EF> ObjecionesDetalle { get; set; } = null!;
+    public DbSet<T_Funcionario> Funcionarios { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

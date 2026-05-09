@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ApiFacturas.Services;
+using System.Diagnostics;
+using System.IO;
 
 namespace ApiFacturas.Controllers;
 
@@ -141,17 +143,20 @@ public class DashboardController : ControllerBase
                 });
             }
 
+            // Get user from claims, default to SistemaJARB_Web if missing for some reason
+            var usuCrea = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "SistemaJARB_Web";
+
             // 4. Persistir Cabecera (T_Objeciones_EF)
             var nuevaObjecion = new Facturas.Core.Models.T_Objeciones_EF
             {
                 IdApb = sqlFactura.IdApb,
                 Valor_Objecion = valorObjecionReq,
                 IdEstado = 22,
-                UsuCrea = "SistemaJARB_Web",
+                UsuCrea = usuCrea,
                 FechaCrea = DateTime.Now,
                 Fuac = DateTime.Now,
                 FechaObjecion = factura.FechaCreacion, 
-                UsuActual = "SistemaJARB_Web"
+                UsuActual = usuCrea
             };
 
             _sql.Objeciones.Add(nuevaObjecion);
@@ -167,12 +172,26 @@ public class DashboardController : ControllerBase
                 TipoObjecion = dto.TipoObjecion,
                 Valor_Aceptado = 0,
                 Valor_Apagar = 0,
-                UsuCrea = "SistemaJARB_Web",
+                UsuCrea = usuCrea,
                 FechaCrea = DateTime.Now
             };
 
             _sql.ObjecionesDetalle.Add(detalle);
             await _sql.SaveChangesAsync();
+
+            // 6. Sincronizar PDF con servidor de red centralizado (.242)
+            if (!dryRun && !string.IsNullOrEmpty(factura.RutaPdf) && System.IO.File.Exists(factura.RutaPdf))
+            {
+                try
+                {
+                    await SincronizarSoporteEnRed(nuevaObjecion.Id, factura.RutaPdf, factura.CodigoFactura);
+                }
+                catch (Exception ex)
+                {
+                    // No queremos que falle toda la transacción si el recurso de red está inaccesible temporalmente
+                    Console.WriteLine($"Error sincronizando PDF en red: {ex.Message}");
+                }
+            }
         }
 
         // Siempre marcamos nuestro modelo PostgreSQL para saber que el auditor ya la gestionó
@@ -182,6 +201,55 @@ public class DashboardController : ControllerBase
         await _pg.SaveChangesAsync();
 
         return Ok(new { Message = "Estado y auditoría actualizados correctamente.", Codigo = factura.CodigoFactura });
+    }
+
+    private async Task SincronizarSoporteEnRed(int idObjecion, string rutaLocalPdf, string codigoFactura)
+    {
+        string usuario = _config["NetworkSettings:User"] ?? "daniel.guevara";
+        string password = _config["NetworkSettings:Password"] ?? "Dg12345678";
+        string recurso = @"\\192.168.0.242\compartida";
+        string destinoBase = $@"{recurso}\SOPORTES\glosas";
+        string destinoCompleto = $@"{destinoBase}\OBJECION_{idObjecion}_";
+        string archivoDestino = $@"{destinoCompleto}\OBJECION_{idObjecion}_FACTURA_{codigoFactura}.pdf";
+
+        // Desconectar previo si existe
+        await RunProcessAsync("net", $@"use {recurso} /delete /y");
+        // Conectar
+        var res = await RunProcessAsync("net", $@"use {recurso} {password} /user:{usuario}");
+        
+        if (!Directory.Exists(destinoCompleto))
+        {
+            Directory.CreateDirectory(destinoCompleto);
+        }
+
+        System.IO.File.Copy(rutaLocalPdf, archivoDestino, overwrite: true);
+        
+        // Opcional: desconectar (lo dejamos montado si hay alto volumen, o desconectamos)
+        // await RunProcessAsync("net", $@"use {recurso} /delete /y");
+    }
+
+    private Task<int> RunProcessAsync(string filename, string arguments)
+    {
+        var tcs = new TaskCompletionSource<int>();
+        var process = new Process
+        {
+            StartInfo = {
+                FileName = filename,
+                Arguments = arguments,
+                CreateNoWindow = true,
+                UseShellExecute = false
+            },
+            EnableRaisingEvents = true
+        };
+
+        process.Exited += (sender, args) =>
+        {
+            tcs.SetResult(process.ExitCode);
+            process.Dispose();
+        };
+
+        process.Start();
+        return tcs.Task;
     }
 }
 

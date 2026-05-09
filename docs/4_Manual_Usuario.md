@@ -5,23 +5,25 @@ Bienvenido al **SistemaJARB - Monitor IA de Glosas**. Esta herramienta automatiz
 ## 1. Ingreso al Sistema
 1. Abre tu navegador web (Google Chrome o Edge).
 2. Ingresa a la dirección web provista por tu departamento de sistemas (Ej: `http://servidor:5117`).
-3. Ingresa la contraseña administrativa de la aplicación cuando la pantalla segura lo solicite.
+3. Ingresa utilizando tus credenciales corporativas (Usuario y Contraseña que usas en el ERP/SistemaJARB).
 
 ## 2. Navegando el Panel (Dashboard)
 El sistema está dividido en pestañas en el lado izquierdo:
-- **Dashboard:** Resumen global, facturas recientes extraídas por la IA.
-- **Facturas:** Histórico y buscador total de facturas.
+- **Dashboard:** Gráficas de volumen y distribución por EPS en tiempo real, junto con facturas recientes extraídas por la IA.
+- **Facturas:** Histórico y buscador reactivo total de facturas (empieza a buscar automáticamente al escribir).
 - **Remitentes:** Gestión de EPS autorizadas.
-- **Rendimiento e IA:** Consumo del dinero en OpenAI y estado de la RAM/Red.
+- **Rendimiento e IA:** Consumo persistente del dinero en OpenAI y estado de la RAM/Red.
 
 ## 3. ¿Cómo Auditar una Factura? (El Flujo Diario)
 
 Tu trabajo diario consiste en revisar lo que la IA detectó y validarlo o rechazarlo para que viaje al sistema contable.
 
-1. En el **Dashboard**, revisa la lista de facturas pendientes. Si una factura tiene glosa detectada, el valor "Glosado" aparecerá en naranja y un ícono de alerta ⚠️.
-2. Haz clic en el botón **"Soportes"** de esa fila. Se abrirá el documento original de la EPS para que puedas verificar visualmente.
-3. Haz clic en el botón de **"Detalles"** (La lupa 🔍).
-4. Verás el motivo textual exacto que la IA extrajo del PDF.
+1. En el **Dashboard** o **Facturas**, revisa la lista. Si una factura tiene glosa detectada, el valor "Glosado" aparecerá en naranja.
+2. Si necesitas copiar el número de factura para buscarlo en el ERP, haz clic en el **ícono de copiar** al lado del código de factura.
+3. Haz clic en el botón verde **"Pág X"** para abrir el PDF exactamente en la página donde la IA detectó la tabla. 
+   - *Nota:* Si la IA detectó la página incorrecta, puedes corregirla manualmente escribiendo el número correcto en las casillas `(1 → 3)` y haciendo clic en el ícono de **Guardar Rango** (disquete verde).
+4. Haz clic en el botón de **"Detalles"** (La lupa 🔍).
+5. Verás el motivo textual exacto que la IA extrajo del PDF.
 5. En la parte inferior de la ventana, toma tu decisión de auditoría:
    - **Validar Factura (Limpia) [Botón Verde]:** Usa este botón si el valor descontado NO es una glosa real (Ej. retención en la fuente). La factura se marca terminada pero NO ingresa a contabilidad como glosa.
    - **Crear Glosa (GL) [Botón Azul]:** Usa este si el soporte confirma una glosa. El sistema te pedirá digitar el valor exacto para insertarlo de forma permanente en el ERP de la clínica.

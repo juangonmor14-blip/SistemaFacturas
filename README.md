@@ -1,6 +1,6 @@
-# SistemaJARB V2.4 - Monitor IA de Glosas
+# SistemaJARB V2.5 - Monitor IA de Glosas
 
-El **SistemaJARB V2.4** es una aplicación monolítica de nivel empresarial (Enterprise-grade) desarrollada en **.NET 8** (C#) para automatizar la extracción, validación y almacenamiento de glosas médicas provenientes de aseguradoras (EPS).
+El **SistemaJARB V2.5** es una aplicación monolítica de nivel empresarial (Enterprise-grade) desarrollada en **.NET 8** (C#) para automatizar la extracción, validación y almacenamiento de glosas médicas provenientes de aseguradoras (EPS).
 
 Esta solución reemplaza arquitecturas anteriores fragmentadas (n8n + Python) consolidando todo el flujo en un único motor de alto rendimiento.
 
@@ -10,19 +10,20 @@ Esta solución reemplaza arquitecturas anteriores fragmentadas (n8n + Python) co
 2. **Motor de Inteligencia Artificial:** Integración directa con la API de OpenAI (GPT-4 Turbo) para extracción estructurada de datos médicos, valores facturados y motivos de glosa.
 3. **Flujo de Trabajo Dual (Auditoría):**
    - Extrae la información a un entorno seguro (**PostgreSQL**).
-   - Proporciona un Dashboard web en tiempo real para la revisión humana.
+   - Proporciona un Dashboard interactivo en tiempo real con gráficas (Chart.js) para la revisión humana.
    - Tras la aprobación del auditor, inyecta la información directamente en el ERP corporativo (**SQL Server**).
+   - Sincroniza automáticamente los PDFs de soporte hacia el servidor de red central (`\\192.168.0.242`).
 4. **Resiliencia y Monitoreo:**
-   - Contadores en tiempo real de uso de Tokens IA (Input/Output y Costo USD).
+   - Contadores **persistentes** en base de datos del uso de Tokens IA y Costo USD (sobreviven reinicios).
    - Reversión automática de correos (IMAP) si falla el procesamiento IA.
-   - Panel de salud integrado con monitoreo de RAM, Uptime y tiempos de respuesta IA.
+   - Panel de salud integrado con monitoreo de RAM, Uptime y alertas asíncronas de sistema (Toasts).
 
 ## 🛠️ Tecnologías Utilizadas
 
-*   **Backend:** C# / .NET 8, ASP.NET Core, Entity Framework Core.
-*   **Frontend:** HTML5, CSS Vanilla (Glassmorphism), Vanilla JavaScript, Lucide Icons.
-*   **IA & Procesamiento PDF:** OpenAI API, PdfPig (texto), SkiaSharp (Rasterización Vision API).
-*   **Bases de Datos:** PostgreSQL 16 (Staging) y SQL Server (ERP Producción).
+*   **Backend:** C# / .NET 8, ASP.NET Core, Entity Framework Core, MailKit.
+*   **Frontend:** HTML5, CSS Vanilla (Glassmorphism), Vanilla JavaScript, Chart.js, Lucide Icons.
+*   **IA & Procesamiento PDF:** OpenAI API (GPT-4 Turbo / Vision), PdfPig (texto), SkiaSharp (Rasterización).
+*   **Bases de Datos:** PostgreSQL 16 (Sistema Inteligente & Métricas) y SQL Server (ERP Historial Clínico).
 
 ## 📚 Documentación Completa
 

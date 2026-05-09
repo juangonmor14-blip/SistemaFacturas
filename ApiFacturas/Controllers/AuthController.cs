@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
+using Facturas.Core.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace ApiFacturas.Controllers;
 
@@ -11,10 +13,12 @@ namespace ApiFacturas.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly IConfiguration _config;
+    private readonly SqlServerDbContext _sql;
 
-    public AuthController(IConfiguration config)
+    public AuthController(IConfiguration config, SqlServerDbContext sql)
     {
         _config = config;
+        _sql = sql;
     }
 
     [HttpPost("login")]
@@ -24,12 +28,32 @@ public class AuthController : ControllerBase
         
         if (string.IsNullOrEmpty(request.Password) || request.Password != adminPassword)
         {
-            return Unauthorized(new { message = "Contraseña incorrecta" });
+            return Unauthorized(new { message = "Contraseña de sistema incorrecta" });
+        }
+
+        if (string.IsNullOrEmpty(request.Usuario))
+        {
+            return BadRequest(new { message = "El usuario es obligatorio" });
+        }
+
+        // Consultar T_Funcionarios en el ERP
+        var funcionario = await _sql.Funcionarios
+            .FirstOrDefaultAsync(f => f.Usuario == request.Usuario);
+
+        if (funcionario == null)
+        {
+            return Unauthorized(new { message = $"El usuario '{request.Usuario}' no existe en el sistema ERP." });
+        }
+
+        if (funcionario.Activo != "S")
+        {
+            return Unauthorized(new { message = $"El usuario '{request.Usuario}' está inactivo en el sistema ERP." });
         }
 
         var claims = new List<Claim>
         {
-            new Claim(ClaimTypes.Name, "Admin")
+            new Claim(ClaimTypes.Name, request.Usuario),
+            new Claim(ClaimTypes.NameIdentifier, funcionario.Cod_Funcionario.ToString())
         };
 
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -60,7 +84,11 @@ public class AuthController : ControllerBase
     {
         if (User.Identity != null && User.Identity.IsAuthenticated)
         {
-            return Ok(new { authenticated = true });
+            return Ok(new { 
+                authenticated = true, 
+                usuario = User.Identity.Name,
+                codFuncionario = User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+            });
         }
         
         return Unauthorized();
@@ -69,5 +97,6 @@ public class AuthController : ControllerBase
 
 public class LoginRequest
 {
+    public string Usuario { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
 }

@@ -5,7 +5,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 
 ---
 
-## [2.4.0] — 2026-04-29 (Versión Actual en Producción)
+## [2.5.0] — 2026-05-08 (Versión Actual en Producción)
+
+### Añadido
+- **Sincronización en Red (Shared Drive):** Se re-implementó la lógica del antiguo sistema Python para montar automáticamente la ruta `\\192.168.0.242\compartida\SOPORTES\glosas` vía `net use` y hacer backup automático de los PDFs de soporte al crear una objeción en el ERP.
+- **Interactividad Frontend (Premium UI):** Integración de `Chart.js` para visualización gráfica de volumen de procesamiento y distribución por EPS. Reemplazo de los `alert()` nativos por un sistema de **Toast Notifications** asíncrono y elegante.
+- **Búsqueda Reactiva (Debounce):** La tabla de facturas ahora se filtra automáticamente mientras el usuario escribe, sin necesidad de presionar Enter (500ms de retraso).
+- **Corrección Manual de Páginas:** Nuevo botón de guardado rápido ("Guardar Rango") en el Dashboard para corregir permanentemente los números de página de inicio/fin de un PDF en la base de datos si la IA los detectó incorrectamente.
+- **Acciones Rápidas (Portapapeles):** Iconos de copia de 1 clic para los números de factura.
+- **Monitoreo de Tokens Persistente:** Migración del tracking de OpenAI a PostgreSQL. El consumo de tokens de entrada/salida y el costo financiero en USD ahora sobreviven a los reinicios del servidor y se muestran en tiempo real en la barra de salud.
+- **Analizador Histórico IMAP (`SqlTest`):** Se adaptó la herramienta de consola para ejecutar escaneos masivos en Gmail (con MailKit) en rangos de fechas (ej. Enero-Abril) y generar reportes financieros/volumen sin colapsar el servicio principal.
+
+---
+
+## [2.4.0] — 2026-04-29
 
 ### Añadido
 - **Modo DryRun (`Testing:DryRun`):** Permite simular inserciones de glosas/devoluciones en SQL Server sin afectar la base de datos de producción. Devuelve un JSON de simulación con todos los datos que se habrían insertado.
