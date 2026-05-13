@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema JARB — Monitor de Glosas IA</title>
-    <meta name="description" content="Dashboard en tiempo real del procesamiento automático de correos, facturas y glosas SOAT con inteligencia artificial.">
+    <title>Sistema JARB â€” Monitor de Glosas IA</title>
+    <meta name="description" content="Dashboard en tiempo real del procesamiento automÃ¡tico de correos, facturas y glosas SOAT con inteligencia artificial.">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,9 +162,9 @@
         <p>Por favor ingresa tu usuario y la clave de administrador para acceder a la base de datos y al procesador de IA.</p>
         <form onsubmit="login(event)">
             <input type="text" id="auth-user" class="auth-input" placeholder="Usuario" required>
-            <input type="password" id="auth-pass" class="auth-input" placeholder="Contraseña segura" required>
+            <input type="password" id="auth-pass" class="auth-input" placeholder="ContraseÃ±a segura" required>
             <button type="submit" class="auth-btn" id="auth-submit"><i data-lucide="key"></i> Ingresar</button>
-            <div id="auth-error" class="auth-error">Error de autenticación</div>
+            <div id="auth-error" class="auth-error">Error de autenticaciÃ³n</div>
         </form>
     </div>
 </div>
@@ -181,7 +181,7 @@
     </div>
 
     <div>
-        <p class="nav-section-label" style="margin-bottom:.75rem">Menú</p>
+        <p class="nav-section-label" style="margin-bottom:.75rem">MenÃº</p>
         <nav class="nav-links">
             <a class="nav-item active" id="nav-dashboard" onclick="showTab('dashboard')"><i data-lucide="layout-dashboard"></i> Dashboard</a>
             <a class="nav-item" id="nav-facturas" onclick="showTab('facturas')"><i data-lucide="file-text"></i> Facturas</a>
@@ -197,12 +197,12 @@
             <span class="dot off" id="worker-dot"></span>
             <span id="worker-label">Cargando...</span>
         </div>
-        <div class="worker-meta" id="worker-meta">—</div>
+        <div class="worker-meta" id="worker-meta">â€”</div>
         <button class="worker-toggle start" id="worker-btn" onclick="toggleWorker()">
             <i data-lucide="play"></i> <span>Iniciar</span>
         </button>
         <button class="btn btn-ghost" style="width:100%;margin-top:0.75rem;color:var(--text);border:1px dashed var(--border)" onclick="openHistoricModal()">
-            <i data-lucide="history"></i> Escanear Histórico
+            <i data-lucide="history"></i> Escanear HistÃ³rico
         </button>
     </div>
 </aside>
@@ -220,7 +220,7 @@
             <button class="btn btn-ghost" onclick="refreshAll()" id="btnRefresh">
                 <i data-lucide="refresh-cw" id="refresh-icon"></i> Actualizar
             </button>
-            <button class="btn btn-ghost" onclick="logout()" title="Cerrar sesión" style="color:var(--danger);border-color:transparent">
+            <button class="btn btn-ghost" onclick="logout()" title="Cerrar sesiÃ³n" style="color:var(--danger);border-color:transparent">
                 <i data-lucide="log-out"></i>
             </button>
         </div>
@@ -234,7 +234,7 @@
             <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 1rem;">
                 <div class="section-card">
                     <div class="section-header">
-                        <div class="section-title"><i data-lucide="bar-chart-3"></i> Volumen de Procesamiento (Últimos 7 días)</div>
+                        <div class="section-title"><i data-lucide="bar-chart-3"></i> Volumen de Procesamiento (Ãšltimos 7 dÃ­as)</div>
                     </div>
                     <div style="padding: 1.5rem;">
                         <canvas id="volumeChart" class="chart-container"></canvas>
@@ -242,7 +242,7 @@
                 </div>
                 <div class="section-card">
                     <div class="section-header">
-                        <div class="section-title"><i data-lucide="pie-chart"></i> Distribución por EPS</div>
+                        <div class="section-title"><i data-lucide="pie-chart"></i> DistribuciÃ³n por EPS</div>
                     </div>
                     <div style="padding: 1.5rem; height: 300px; display: flex; align-items: center; justify-content: center;">
                         <canvas id="epsChart"></canvas>
@@ -253,7 +253,7 @@
             <div class="section-card" style="margin-top: 2rem; animation-delay:.3s">
                 <div class="section-header">
                     <div class="section-title"><i data-lucide="activity"></i> Facturas Procesadas Recientemente</div>
-                    <span id="badge-total" class="badge badge-fel" style="font-size:.75rem">—</span>
+                    <span id="badge-total" class="badge badge-fel" style="font-size:.75rem">â€”</span>
                 </div>
                 <div id="facturas-table-container"><div class="state-msg"><div class="spinner"></div><p>Cargando...</p></div></div>
             </div>
@@ -276,7 +276,7 @@
                 <div id="all-facturas-container"><div class="state-msg"><div class="spinner"></div><p>Cargando...</p></div></div>
                 <div class="pagination-panel" style="display:flex; justify-content:center; gap:1rem; align-items:center; margin-top:1.5rem">
                     <button class="btn btn-ghost" onclick="cambiarPagina(-1)" id="btn-prev"><i data-lucide="chevron-left"></i> Anterior</button>
-                    <span id="page-info" style="font-size:0.85rem; font-weight:600">Página 1</span>
+                    <span id="page-info" style="font-size:0.85rem; font-weight:600">PÃ¡gina 1</span>
                     <button class="btn btn-ghost" onclick="cambiarPagina(1)" id="btn-next">Siguiente <i data-lucide="chevron-right"></i></button>
                 </div>
             </div>
@@ -304,13 +304,13 @@
             <!-- PANEL TOKENS OPENAI -->
             <div class="section-card" style="margin-bottom:2rem;animation-delay:.1s">
                 <div class="section-header">
-                    <div class="section-title"><i data-lucide="brain-circuit"></i> Consumo OpenAI — Tiempo Real (Sesión Activa)</div>
+                    <div class="section-title"><i data-lucide="brain-circuit"></i> Consumo OpenAI â€” Tiempo Real (SesiÃ³n Activa)</div>
                     <span id="token-costo-badge" class="badge" style="background:rgba(245,158,11,0.15);color:#F59E0B;font-size:.75rem">$0.0000 USD usados</span>
                 </div>
                 <!-- Barra de saldo -->
                 <div style="margin:1.25rem 0">
                     <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.5rem">
-                        <span style="color:var(--muted)">Saldo consumido en sesión</span>
+                        <span style="color:var(--muted)">Saldo consumido en sesiÃ³n</span>
                         <span id="token-pct-label" style="font-weight:600;color:var(--warning)">0.00%</span>
                     </div>
                     <div style="background:rgba(255,255,255,0.06);border-radius:999px;height:8px;overflow:hidden">
@@ -321,7 +321,7 @@
                         <span id="token-saldo-inicial-label">Saldo inicial: $5.00 USD</span>
                     </div>
                 </div>
-                <!-- Grid de métricas de tokens -->
+                <!-- Grid de mÃ©tricas de tokens -->
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem">
                     <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:1rem">
                         <div style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem">Tokens Entrada (Input)</div>
@@ -334,12 +334,12 @@
                         <div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">$0.03 / 1K tokens</div>
                     </div>
                     <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:1rem">
-                        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem">Total Tokens Sesión</div>
+                        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem">Total Tokens SesiÃ³n</div>
                         <div id="token-total" class="mono" style="font-size:1.3rem;font-weight:700;color:#00D4FF">0</div>
-                        <div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">Acumulados en esta sesión</div>
+                        <div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">Acumulados en esta sesiÃ³n</div>
                     </div>
                     <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:1rem">
-                        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem">Costo Total Sesión</div>
+                        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem">Costo Total SesiÃ³n</div>
                         <div id="token-costo" class="mono" style="font-size:1.3rem;font-weight:700;color:#F59E0B">$0.0000</div>
                         <div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">USD gastado</div>
                     </div>
@@ -356,7 +356,7 @@
             </div>
 
             <div class="panel">
-                <div class="panel-header"><i data-lucide="alert-triangle"></i> Registro de Anomalías y Caídas en Vivo</div>
+                <div class="panel-header"><i data-lucide="alert-triangle"></i> Registro de AnomalÃ­as y CaÃ­das en Vivo</div>
                 <div id="health-alerts-container"></div>
             </div>
         </div>
@@ -380,8 +380,8 @@
 <!-- SCAN HISTORIC MODAL -->
 <div class="overlay" id="historic-overlay" onclick="closeHistoricModal(event)">
     <div class="modal" style="max-width: 400px; padding: 2rem;">
-        <h2 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Escáner Histórico</h2>
-        <p style="color:var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Fuerza la sincronización en un rango de fechas. (Puede demorar varios minutos).</p>
+        <h2 style="margin-bottom: 0.5rem; font-size: 1.25rem;">EscÃ¡ner HistÃ³rico</h2>
+        <p style="color:var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Fuerza la sincronizaciÃ³n en un rango de fechas. (Puede demorar varios minutos).</p>
         
         <div class="form-group" style="margin-bottom: 1rem;">
             <label style="display:block; margin-bottom: 0.25rem; font-size: 0.85rem; font-weight:600;">Desde Fecha y Hora</label>
@@ -397,13 +397,58 @@
     </div>
 </div>
 
+<!-- MODAL: Selección GL/DV (reemplaza el prompt()) -->
+<div class="overlay" id="overlay-tipo-objecion" onclick="if(event.target===this) cerrarModalTipoObjecion()">
+    <div class="modal" style="max-width:420px">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">Tipo de Objeción</div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-top:4px" id="modal-obje-sub"></div>
+            </div>
+            <button class="btn btn-ghost" onclick="cerrarModalTipoObjecion()" style="padding:.4rem"><i data-lucide="x"></i></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem">
+            <button class="btn" style="justify-content:center;background:var(--accent);font-size:.95rem;padding:.85rem" onclick="confirmarObjecion('GL')">
+                <i data-lucide="file-minus"></i> Glosa (GL) — Valor parcial
+            </button>
+            <button class="btn" style="justify-content:center;background:var(--danger);font-size:.95rem;padding:.85rem" onclick="confirmarObjecion('DV')">
+                <i data-lucide="x-circle"></i> Devolución (DV) — Valor total
+            </button>
+            <button class="btn btn-ghost" style="justify-content:center" onclick="cerrarModalTipoObjecion()">
+                Cancelar
+            </button>
+        </div>
+        <div id="modal-obje-info" style="margin-top:1rem;font-size:.8rem;color:var(--muted);padding:.75rem;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--border)"></div>
+    </div>
+</div>
+
+<!-- MODAL: Advertencia valor diferente correo vs SQL (HTTP 409) -->
+<div class="overlay" id="overlay-advertencia" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal" style="max-width:480px">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title" style="color:var(--orange)">⚠️ Valor Diferente en Sistema</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:4px">El valor del correo no coincide con SQL Server</div>
+            </div>
+            <button class="btn btn-ghost" onclick="document.getElementById('overlay-advertencia').classList.remove('open')" style="padding:.4rem"><i data-lucide="x"></i></button>
+        </div>
+        <div id="modal-adv-body" style="margin-top:1.25rem"></div>
+        <div style="display:flex;gap:.75rem;margin-top:1.5rem;justify-content:flex-end">
+            <button class="btn btn-ghost" onclick="document.getElementById('overlay-advertencia').classList.remove('open')">Cancelar</button>
+            <button class="btn" id="btn-adv-continuar" style="background:var(--orange)">
+                <i data-lucide="alert-triangle"></i> Continuar de todas formas
+            </button>
+        </div>
+    </div>
+</div>
+
 <div class="overlay" id="add-correo-overlay" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="modal" style="max-width: 400px; padding: 2rem;">
         <h2 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Nuevo Remitente</h2>
         <p style="color:var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Agrega un correo para permitir que el robot lea facturas enviadas desde esta cuenta.</p>
         
         <div class="form-group" style="margin-bottom: 1rem;">
-            <label style="display:block; margin-bottom: 0.25rem; font-size: 0.85rem; font-weight:600;">Dirección de Correo</label>
+            <label style="display:block; margin-bottom: 0.25rem; font-size: 0.85rem; font-weight:600;">DirecciÃ³n de Correo</label>
             <input type="email" id="new-c-email" class="input" style="width: 100%;" placeholder="ejemplo@sura.com.co">
         </div>
         <div class="form-group" style="margin-bottom: 1rem;">
@@ -424,9 +469,9 @@
     const API = '/api';
 
     const fmt = (v) => new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',minimumFractionDigits:0}).format(v||0);
-    const fmtDate = (d) => d ? new Date(d).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}) : '—';
+    const fmtDate = (d) => d ? new Date(d).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}) : 'â€”';
 
-    // ── TOAST SYSTEM ──
+    // â”€â”€ TOAST SYSTEM â”€â”€
     function showToast(msg, type = 'info') {
         const container = document.getElementById('toast-container') || (() => {
             const c = document.createElement('div');
@@ -473,7 +518,7 @@
         try { return await r.json(); } catch(e) { return null; }
     }
 
-    // ── AUTHENTICATION ──
+    // â”€â”€ AUTHENTICATION â”€â”€
     async function login(e) {
         e.preventDefault();
         const user = document.getElementById('auth-user').value;
@@ -496,14 +541,14 @@
                 document.getElementById('auth-pass').value = '';
                 await initApp();
             } else {
-                let msg = 'Error de autenticación';
+                let msg = 'Error de autenticaciÃ³n';
                 try { const errorData = await r.json(); if (errorData.message) msg = errorData.message; } catch(e){}
                 err.style.display = 'block';
                 err.textContent = msg;
             }
         } catch(ex) {
             err.style.display = 'block';
-            err.textContent = 'Error de conexión con el servidor.';
+            err.textContent = 'Error de conexiÃ³n con el servidor.';
         } finally {
             btn.innerHTML = '<i data-lucide="key"></i> Ingresar';
             btn.style.pointerEvents = 'auto';
@@ -527,20 +572,20 @@
         } catch { return false; }
     }
 
-    // ── TABS ──
+    // â”€â”€ TABS â”€â”€
     function showTab(tab) {
         document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
         document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
         document.getElementById('tab-'+tab).classList.add('active');
         document.getElementById('nav-'+tab).classList.add('active');
-        const t={dashboard:['Dashboard','Resumen general del procesamiento IA'],facturas:['Facturas','Histórico completo de facturas procesadas'],correos:['Remitentes','Aseguradoras habilitadas']};
+        const t={dashboard:['Dashboard','Resumen general del procesamiento IA'],facturas:['Facturas','HistÃ³rico completo de facturas procesadas'],correos:['Remitentes','Aseguradoras habilitadas']};
         document.getElementById('page-title').textContent=t[tab][0];
         document.getElementById('page-sub').textContent=t[tab][1];
         if(tab==='facturas')loadAllFacturas();
         if(tab==='correos')loadCorreos();
     }
 
-    // ── WORKER CONTROL ──
+    // â”€â”€ WORKER CONTROL â”€â”€
     async function loadWorkerStatus() {
         try {
             const s = await apiFetch('/worker/status');
@@ -550,11 +595,11 @@
             const btn = document.getElementById('worker-btn');
 
             dot.className = 'dot ' + (s.running ? 'on' : 'off');
-            label.textContent = s.running ? 'Activo — escaneando cada 60s' : 'Detenido';
+            label.textContent = s.running ? 'Activo â€” escaneando cada 60s' : 'Detenido';
             label.style.color = s.running ? 'var(--success)' : 'var(--danger)';
 
             let metaText = '';
-            if(s.lastRun) metaText += `Último ciclo: ${fmtDate(s.lastRun)}\n`;
+            if(s.lastRun) metaText += `Ãšltimo ciclo: ${fmtDate(s.lastRun)}\n`;
             if(s.lastStatus) metaText += `Estado: ${s.lastStatus}\n`;
             metaText += `Procesados: ${s.totalProcessed}`;
             meta.textContent = metaText;
@@ -565,7 +610,7 @@
                 : '<i data-lucide="play"></i> <span>Iniciar Worker</span>';
             lucide.createIcons();
         } catch(e) {
-            document.getElementById('worker-label').textContent = 'Sin conexión';
+            document.getElementById('worker-label').textContent = 'Sin conexiÃ³n';
         }
     }
 
@@ -580,7 +625,7 @@
         try {
             await apiFetch('/worker/scan-historic', 'POST', { Desde: d, Hasta: h });
             document.getElementById('hist-msg').style.display='block';
-            document.getElementById('hist-msg').textContent = 'Seúl enviada a segundo plano correctamente. Puedes cerrar esta ventana.';
+            document.getElementById('hist-msg').textContent = 'SeÃºl enviada a segundo plano correctamente. Puedes cerrar esta ventana.';
         } catch(e) { alert(e.message); }
     }
 
@@ -593,7 +638,7 @@
         } catch(e) { console.error(e); }
     }
 
-    // ── DASHBOARD ──
+    // â”€â”€ DASHBOARD â”€â”€
     async function loadDashboard() {
         try {
             const [stats, fac] = await Promise.all([apiFetch('/dashboard/stats'), apiFetch('/glosas?pageSize=10')]);
@@ -612,9 +657,9 @@
         const cards = [
             {label:'Correos Procesados',value:s.totalCorreos,icon:'mail-check',color:'#4F46E5'},
             {label:'Facturas con Glosa',value:s.totalFacturas,icon:'file-text',color:'#00D4FF'},
-            {label:'Ítems Glosados',value:s.totalGlosas,icon:'list-checks',color:'#7C3AED'},
-            {label:'Extracción Texto (Normal)',value:s.pdfNormal,icon:'type',color:'#10B981'},
-            {label:'Extracción Escáner (Visión)',value:s.pdfFallback,icon:'eye',color:'#F59E0B'},
+            {label:'Ãtems Glosados',value:s.totalGlosas,icon:'list-checks',color:'#7C3AED'},
+            {label:'ExtracciÃ³n Texto (Normal)',value:s.pdfNormal,icon:'type',color:'#10B981'},
+            {label:'ExtracciÃ³n EscÃ¡ner (VisiÃ³n)',value:s.pdfFallback,icon:'eye',color:'#F59E0B'},
             {label:'Total Glosado',value:fmt(s.montoGlosado),icon:'trending-down',color:'#F97316',mono:true},
             {label:'Total Facturado',value:fmt(s.montoFacturado),icon:'dollar-sign',color:'#10B981',mono:true},
         ];
@@ -629,34 +674,38 @@
 
     function renderFacturasTable(data, containerId, isSummary = false) {
         const el = document.getElementById(containerId);
-        if (!data||data.length===0){el.innerHTML=`<div class="state-msg"><i data-lucide="inbox"></i><p>Sin facturas procesadas aún.</p></div>`;lucide.createIcons();return;}
-        el.innerHTML=`<div class="table-wrapper"><table><thead><tr><th>Tipo</th><th>Factura</th><th>Empresa</th><th>Facturado</th><th>Glosado</th><th>Saldo</th><th>Soportes y Hojas</th><th>Auditoría</th><th>Fecha</th><th></th></tr></thead><tbody>${data.map(f=>{
+        if (!data||data.length===0){el.innerHTML=`<div class="state-msg"><i data-lucide="inbox"></i><p>Sin facturas procesadas aÃºn.</p></div>`;lucide.createIcons();return;}
+        el.innerHTML=`<div class="table-wrapper"><table><thead><tr><th>Tipo</th><th>Factura</th><th>Empresa</th><th>Facturado</th><th>Glosado</th><th>Saldo</th><th>Soportes y Hojas</th><th>AuditorÃ­a</th><th>Fecha</th><th></th></tr></thead><tbody>${data.map(f=>{
             const isLimpia = f.valorTotalGlosado === 0;
             const saldo = f.totalValorFactura - f.valorTotalGlosado;
             const pdfUrl = (f.rutaPdf||'').includes('Adjuntos') ? '/archivos_pdf'+f.rutaPdf.split('Adjuntos')[1].replace(/\\/g, '/') : '';
             return `<tr>
             <td><span class="badge" style="background:${isLimpia?'rgba(59,130,246,0.1)':'rgba(249,115,22,0.1)'};color:${isLimpia?'#2563EB':'#EA580C'};border:1px solid ${isLimpia?'rgba(59,130,246,0.2)':'rgba(249,115,22,0.2)'}"><i data-lucide="${isLimpia?'check':'alert-circle'}"></i> ${isLimpia?'Limpia':'Glosada'}</span></td>
             <td>
-                <span class="badge badge-fel"><i data-lucide="file-text"></i>${f.codigoFactura}</span>
+                <span class="badge badge-fel" data-codigo="${f.codigoFactura}" data-prefijo="${f.prefijoFactura||''}" data-estado="${f.tieneObjecionSQL ? 'Rechazado' : (f.estadoAuditoria||'Pendiente')}"><i data-lucide="file-text"></i>${f.codigoFactura}</span>
                 <i data-lucide="copy" class="copy-btn" onclick="copyToClipboard('${f.codigoFactura}')" style="width:12px; height:12px; margin-left:4px"></i>
             </td>
-            <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.82rem">${f.empresaObjecion||'—'}</td>
+            <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.82rem">${f.empresaObjecion||'â€”'}</td>
             <td class="mono text-muted">${fmt(f.totalValorFactura)}</td>
             <td class="mono fw-700" style="color:${isLimpia?'var(--text)':'var(--orange)'}">${fmt(f.valorTotalGlosado)}</td>
             <td class="mono fw-700" style="color:${saldo>0?'var(--success)':'var(--muted)'}">${fmt(saldo)}</td>
             <td style="min-width:110px">
-                ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="badge" style="background:var(--primary);color:#fff;text-decoration:none;margin-bottom:4px;display:inline-flex"><i data-lucide="file-text"></i> PDF</a> <a href="javascript:void(0)" onclick="abrirPdfPagina('${pdfUrl}', '${f.codigoFactura}', ${f.hojaInicio||1})" class="badge" style="background:var(--success);color:#fff;text-decoration:none;margin-bottom:4px;display:inline-flex"><i data-lucide="book-open"></i> Pág <span id="lbl-hi-${f.codigoFactura}">${f.hojaInicio||1}</span></a><br>`:'—'}
+                ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="badge" style="background:var(--primary);color:#fff;text-decoration:none;margin-bottom:4px;display:inline-flex"><i data-lucide="file-text"></i> PDF</a> <a href="javascript:void(0)" onclick="abrirPdfPagina('${pdfUrl}', '${f.codigoFactura}', ${f.hojaInicio||1})" class="badge" style="background:var(--success);color:#fff;text-decoration:none;margin-bottom:4px;display:inline-flex"><i data-lucide="book-open"></i> PÃ¡g <span id="lbl-hi-${f.codigoFactura}">${f.hojaInicio||1}</span></a><br>`:'â€”'}
                 ${!isLimpia ? `
                     <div style="display:flex;align-items:center;gap:4px;margin-top:4px">
                         <input type="number" id="hi-${f.codigoFactura}" value="${f.hojaInicio||''}" onchange="document.getElementById('lbl-hi-${f.codigoFactura}').innerText = this.value" style="width:35px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:2px;font-size:0.75rem" title="Hoja Inicio">
-                        →
+                        â†’
                         <input type="number" id="hf-${f.codigoFactura}" value="${f.hojaFin||''}" style="width:35px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:2px;font-size:0.75rem" title="Hoja Fin">
                         <button class="btn btn-ghost" onclick="guardarRango('${f.codigoFactura}')" style="padding:2px; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; color:var(--success); border-color:transparent" title="Guardar Rango">
                             <i data-lucide="save" style="width:14px; height:14px"></i>
                         </button>
                     </div>` : ''}
             </td>
-            <td><span class="badge" style="background:${f.estadoAuditoria==='Aprobado'?'#D1FAE5':f.estadoAuditoria==='Rechazado'?'#FEE2E2':'#F1F5F9'};color:${f.estadoAuditoria==='Aprobado'?'#059669':f.estadoAuditoria==='Rechazado'?'#DC2626':'#475569'};font-size:0.75rem">${f.estadoAuditoria||'Pendiente'}</span></td>
+            <td>${
+                f.tieneObjecionSQL
+                    ? `<span class="badge" style="background:#D1FAE5;color:#065F46;font-size:0.75rem;border:1px solid #6EE7B7"><i data-lucide="check-circle" style="width:11px;height:11px"></i> Objeción Creada</span>`
+                    : `<span class="badge" style="background:${f.estadoAuditoria==='Aprobado'?'#D1FAE5':f.estadoAuditoria==='Rechazado'?'#FEE2E2':'#F1F5F9'};color:${f.estadoAuditoria==='Aprobado'?'#059669':f.estadoAuditoria==='Rechazado'?'#DC2626':'#475569'};font-size:0.75rem">${f.estadoAuditoria||'Pendiente'}</span>`
+            }</td>
             <td style="font-size:.78rem;color:var(--muted)">${fmtDate(f.fechaCreacion)}</td>
             <td>
                 ${isLimpia 
@@ -682,9 +731,9 @@
             const r = await apiFetch(`/dashboard/facturas/${codigo}/estado`, 'POST', {
                 hojaInicio: parseInt(hi),
                 hojaFin: parseInt(hf),
-                estado: 'Pendiente' // Mantenemos el estado o podrías obtenerlo dinámicamente
+                estado: 'Pendiente' // Mantenemos el estado o podrÃ­as obtenerlo dinÃ¡micamente
             });
-            showToast('Rango de páginas guardado', 'success');
+            showToast('Rango de pÃ¡ginas guardado', 'success');
         } catch(e) { showToast(e.message, 'error'); }
     }
 
@@ -696,7 +745,7 @@
         if (volumeChart) volumeChart.destroy();
         if (epsChart) epsChart.destroy();
 
-        // Datos simulados o derivados para volumen por día (basado en facturas recientes)
+        // Datos simulados o derivados para volumen por dÃ­a (basado en facturas recientes)
         const days = {};
         facturas.forEach(f => {
             const date = new Date(f.fechaCreacion).toLocaleDateString('es-CO');
@@ -729,7 +778,7 @@
             }
         });
 
-        // Distribución por EPS
+        // DistribuciÃ³n por EPS
         const eps = {};
         facturas.forEach(f => {
             const name = f.empresaObjecion || 'Otros';
@@ -763,7 +812,7 @@
         try {
             const r = await apiFetch(`/glosas?page=${page}&pageSize=15` + (q ? `&search=${encodeURIComponent(q)}` : ''));
             renderFacturasTable(r.data, 'all-facturas-container', false);
-            document.getElementById('page-info').textContent = `Página ${r.page} de ${Math.ceil(r.total/r.pageSize) || 1} (${r.total} exp.)`;
+            document.getElementById('page-info').textContent = `PÃ¡gina ${r.page} de ${Math.ceil(r.total/r.pageSize) || 1} (${r.total} exp.)`;
             document.getElementById('btn-prev').disabled = r.page <= 1;
             document.getElementById('btn-next').disabled = r.page >= Math.ceil(r.total/r.pageSize);
         } catch(e) { document.getElementById('all-facturas-container').innerHTML = renderError(e.message); }
@@ -788,8 +837,8 @@
             if(!data.length){el.innerHTML=`<div class="state-msg"><i data-lucide="mail-x"></i><p>No hay remitentes registrados.</p></div>`;lucide.createIcons();return;}
             el.innerHTML=`<div class="table-wrapper"><table><thead><tr><th>Estado</th><th>Correo</th><th>Aseguradora</th><th>Tipo</th><th>Registro</th><th>Acciones</th></tr></thead><tbody>${data.map(c=>`<tr>
                 <td><span class="badge ${c.estado==='Habilitado'?'badge-ok':'badge-off'}"><i data-lucide="${c.estado==='Habilitado'?'check-circle':'x-circle'}"></i>${c.estado}</span></td>
-                <td class="mono" style="font-size:.85rem">${c.correo}</td><td>${c.aseguradora||'—'}</td>
-                <td style="color:var(--muted);font-size:.82rem">${c.tipoCorreo||'—'}</td>
+                <td class="mono" style="font-size:.85rem">${c.correo}</td><td>${c.aseguradora||'â€”'}</td>
+                <td style="color:var(--muted);font-size:.82rem">${c.tipoCorreo||'â€”'}</td>
                 <td style="color:var(--muted);font-size:.82rem">${fmtDate(c.fechaRegistro)}</td>
                 <td style="display:flex;gap:0.5rem">
                     <button class="btn btn-ghost" style="padding:0.4rem" onclick="toggleCorreo(${c.id})"><i data-lucide="power"></i></button>
@@ -808,34 +857,34 @@
                 TipoCorreo: document.getElementById('new-c-tipo').value
             });
             document.getElementById('add-correo-overlay').classList.remove('open');
-            showToast('Remitente guardado con éxito', 'success');
+            showToast('Remitente guardado con Ã©xito', 'success');
             loadCorreos();
         } catch(e) { showToast(e.message, 'error'); }
     }
     async function toggleCorreo(id) { try{await apiFetch('/glosas/correos/'+id+'/toggle', 'PUT'); showToast('Estado actualizado', 'success'); loadCorreos();}catch(e){} }
-    async function delCorreo(id) { if(confirm("¿Eliminar regla de este remitente?")){try{await apiFetch('/glosas/correos/'+id, 'DELETE'); showToast('Remitente eliminado', 'success'); loadCorreos();}catch(e){}} }
+    async function delCorreo(id) { if(confirm("Â¿Eliminar regla de este remitente?")){try{await apiFetch('/glosas/correos/'+id, 'DELETE'); showToast('Remitente eliminado', 'success'); loadCorreos();}catch(e){}} }
 
     async function openMotivos(codigo,empresa,total){
-        document.getElementById('modal-title').textContent=`Glosas · ${codigo}`;
-        document.getElementById('modal-sub').textContent=`${empresa}  ·  Total glosado: ${total}`;
-        document.getElementById('modal-body').innerHTML=`<div class="state-msg"><div class="spinner"></div><p>Cargando ítems...</p></div>`;
+        document.getElementById('modal-title').textContent=`Glosas Â· ${codigo}`;
+        document.getElementById('modal-sub').textContent=`${empresa}  Â·  Total glosado: ${total}`;
+        document.getElementById('modal-body').innerHTML=`<div class="state-msg"><div class="spinner"></div><p>Cargando Ã­tems...</p></div>`;
         document.getElementById('overlay').classList.add('open');lucide.createIcons();
         try{
             const motivos=await apiFetch(`/glosas/${codigo}/motivos`);
             if(!motivos.length){document.getElementById('modal-body').innerHTML=`<div class="state-msg" style="padding:2rem"><i data-lucide="inbox"></i><p>Sin motivos registrados.</p></div>`;}
             else{
                 document.getElementById('modal-body').innerHTML=motivos.map((m,i)=>`<div class="motivo-item"><div class="motivo-num">${i+1}</div><div class="motivo-info"><dl style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
-                <div><dt>Tipo Objeción</dt><dd><span class="badge ${m.tipoObjecion==='GL'?'badge-gl':'badge-dv'}">${m.tipoObjecion}</span></dd></div>
+                <div><dt>Tipo ObjeciÃ³n</dt><dd><span class="badge ${m.tipoObjecion==='GL'?'badge-gl':'badge-dv'}">${m.tipoObjecion}</span></dd></div>
                 <div><dt>Valor Objetado</dt><dd class="mono fw-700" style="color:var(--orange)">${fmt(m.valorObjetado)}</dd></div>
-                <div><dt>Código Ítem</dt><dd class="mono">${m.codigoItemFac||'—'}</dd></div>
-                <div><dt>Código Detalle</dt><dd class="mono">${m.codigoDetalleObje||'—'}</dd></div>
-                <div style="grid-column:1/-1"><dt>Motivo</dt><dd>${m.motivo||'—'}</dd></div></dl></div></div>`).join('');
+                <div><dt>CÃ³digo Ãtem</dt><dd class="mono">${m.codigoItemFac||'â€”'}</dd></div>
+                <div><dt>CÃ³digo Detalle</dt><dd class="mono">${m.codigoDetalleObje||'â€”'}</dd></div>
+                <div style="grid-column:1/-1"><dt>Motivo</dt><dd>${m.motivo||'â€”'}</dd></div></dl></div></div>`).join('');
             }
             
-            // Acción de estados
+            // AcciÃ³n de estados
             document.getElementById('modal-body').innerHTML += `
                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)">
-                  <h4 style="margin-bottom:1rem;color:var(--text);font-size:.9rem">Auditoría Humana:</h4>
+                  <h4 style="margin-bottom:1rem;color:var(--text);font-size:.9rem">AuditorÃ­a Humana:</h4>
                   <div style="display:flex;gap:1rem;flex-wrap:wrap">
                      <button class="btn" style="background:var(--success)" onclick="cambiarEstado('${codigo}', 'Aprobado')"><i data-lucide="check"></i> Validar Factura (Limpia)</button>
                      <button class="btn" style="background:var(--accent)" onclick="procesarObjecion('${codigo}', 'GL')"><i data-lucide="file-minus"></i> Crear Glosa (GL)</button>
@@ -857,65 +906,165 @@
         } catch(e) { alert("Error: No se pudo cambiar el estado"); }
     }
 
-    async function procesarObjecion(codigo, tipoObje) {
-        let valorObje = prompt(`Has seleccionado ${tipoObje == 'GL' ? 'GLOSA' : 'DEVOLUCIÓN'} para la factura ${codigo}.\n\nPor favor, ingresa el VALOR exactamente (solo números, sin puntos ni comas):`);
-        if (!valorObje) return; 
-        
-        let valorNum = parseFloat(valorObje);
-        if (isNaN(valorNum) || valorNum <= 0) {
-            alert("Error: El valor ingresado no es un número válido.");
+    // ==========================================
+    // FASE B: FLUJO COMPLETO DE OBJECIÃ“N
+    // Equivalente al _accion_objecion del Python
+    // ==========================================
+    let _pendingObjecion = null;
+
+    function abrirModalTipoObjecion(codigo) {
+        // Verificar si ya tiene objeciÃ³n (como el Python)
+        const badge = document.querySelector(`[data-codigo="${codigo}"]`);
+        const estadoActual = badge?.dataset.estado || 'Pendiente';
+
+        if (estadoActual === 'Rechazado') {
+            if (!confirm(`âš ï¸ La factura ${codigo} ya tiene una objeciÃ³n registrada anteriormente.\nÂ¿Desea continuar de todas formas?`)) return;
+        }
+
+        // Obtener valores de la fila de la tabla
+        const hiEl = document.getElementById(`hi-${codigo}`);
+        const hfEl = document.getElementById(`hf-${codigo}`);
+        const prefijo = badge?.dataset.prefijo || '';
+
+        // Necesitamos los valores de la factura â€” los leemos del DOM mÃ¡s cercano
+        // Buscamos la fila que contiene el badge
+        const fila = badge?.closest('tr');
+        const celdas = fila ? fila.querySelectorAll('td') : [];
+        // Facturado estÃ¡ en celda 3, Glosado en celda 4
+        const totalRaw  = celdas[3]?.textContent?.replace(/[^0-9.]/g,'') || '0';
+        const glosadoRaw = celdas[4]?.textContent?.replace(/[^0-9.]/g,'') || '0';
+        const total   = parseFloat(totalRaw)   || 0;
+        const glosado = parseFloat(glosadoRaw) || 0;
+
+        _pendingObjecion = {
+            codigo,
+            total,
+            glosado,
+            prefijo,
+            hi: hiEl?.value ? parseInt(hiEl.value) : null,
+            hf: hfEl?.value ? parseInt(hfEl.value) : null
+        };
+
+        document.getElementById('modal-obje-sub').textContent =
+            `${codigo}  Â·  Glosado: ${fmt(glosado)}  Â·  Facturado: ${fmt(total)}`;
+        document.getElementById('modal-obje-info').textContent =
+            'GL: El valor glosado debe ser MENOR al facturado. DV: El valor debe ser IGUAL al facturado.';
+        document.getElementById('overlay-tipo-objecion').classList.add('open');
+    }
+
+    function cerrarModalTipoObjecion() {
+        document.getElementById('overlay-tipo-objecion').classList.remove('open');
+        _pendingObjecion = null;
+    }
+
+    async function confirmarObjecion(tipo) {
+        if (!_pendingObjecion) return;
+        const { codigo, total, glosado, prefijo, hi, hf } = _pendingObjecion;
+        cerrarModalTipoObjecion();
+
+        // Validaciones en cliente (igual al Python)
+        if (tipo === 'GL' && glosado >= total) {
+            showToast(`GL invÃ¡lida: El valor glosado (${fmt(glosado)}) no puede ser â‰¥ al total facturado (${fmt(total)})`, 'error');
+            return;
+        }
+        if (tipo === 'DV' && glosado !== total) {
+            showToast(`DV invÃ¡lida: Para devoluciÃ³n el glosado (${fmt(glosado)}) debe ser igual al facturado (${fmt(total)})`, 'error');
             return;
         }
 
-        // Leer los valores modificados en la tabla principal
-        const hiEl = document.getElementById(`hi-${codigo}`);
-        const hfEl = document.getElementById(`hf-${codigo}`);
-        const hi = hiEl && hiEl.value ? parseInt(hiEl.value) : null;
-        const hf = hfEl && hfEl.value ? parseInt(hfEl.value) : null;
+        const valorObjecion = tipo === 'GL' ? glosado : total;
+        await _enviarObjecion(codigo, tipo, valorObjecion, prefijo, hi, hf, false);
+    }
 
+    async function _enviarObjecion(codigo, tipo, valorObjecion, prefijo, hi, hf, forzar) {
         try {
             const token = localStorage.getItem('jarbToken');
-            const resp = await fetch('/api/dashboard/facturas/'+codigo+'/estado', {
+            const resp = await fetch(`/api/dashboard/facturas/${codigo}/estado`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ 
-                    estado: 'Rechazado', 
-                    tipoObjecion: tipoObje, 
-                    valorObjecion: valorNum,
+                body: JSON.stringify({
+                    estado: 'Rechazado',
+                    tipoObjecion: tipo,
+                    valorObjecion,
                     hojaInicio: hi,
-                    hojaFin: hf
+                    hojaFin: hf,
+                    prefijo,
+                    forzarValorDiferente: forzar
                 })
             });
 
+            const textData = await resp.text();
+            let data = {};
+            try { data = JSON.parse(textData); } catch (e) {}
+
+            // 409 = valor diferente entre correo y SQL Server (aviso como el Python)
+            if (resp.status === 409) {
+                _mostrarAdvertencia409(data, codigo, tipo, valorObjecion, prefijo, hi, hf);
+                return;
+            }
+
             if (!resp.ok) {
-                const errText = await resp.text();
-                let errMsg = errText;
-                try { const parsed = JSON.parse(errText); if(parsed.title) errMsg = parsed.title; } catch {}
-                throw new Error(errMsg);
+                showToast('Error: ' + (data.message || data.title || textData).substring(0, 200), 'error');
+                return;
             }
 
-            const result = await resp.json();
+            // Ã‰xito: cerrar modal de glosas y refrescar
             document.getElementById('overlay').classList.remove('open');
-            await loadDashboard(); 
-            if(document.getElementById('tab-facturas').classList.contains('active')) loadAllFacturas();
-            
-            if (result.message && result.message.includes('DRY RUN')) {
-                const sim = result.simulacionObjecion;
-                // No more alert, using a larger custom notification or just keeping a simplified toast
-                showToast(`TEST OK: $${sim.valorObjecion.toLocaleString()}`, 'success');
-                console.log("DRY RUN Result:", result);
+            await loadDashboard();
+            if (document.getElementById('tab-facturas').classList.contains('active')) loadAllFacturas();
+
+            if (data.message?.includes('DRY RUN')) {
+                showToast(`TEST OK Â· Sim. ObjeciÃ³n: ${fmt(data.simulacionObjecion?.valorObjecion||0)}`, 'success');
             } else {
-                showToast(`Registrada objeción de $${valorNum.toLocaleString('es-CO')}`, 'success');
+                // Mostrar IDs generados como el Python
+                _mostrarExitoObjecion(data);
             }
 
-        } catch(e) { 
-            showToast(e.message, 'error'); 
+        } catch (e) {
+            showToast('Error de conexiÃ³n: ' + e.message, 'error');
         }
+    }
+
+    function _mostrarAdvertencia409(data, codigo, tipo, valorObjecion, prefijo, hi, hf) {
+        const el = document.getElementById('modal-adv-body');
+        el.innerHTML = `
+            <p style="margin-bottom:1rem">${data.message || 'Advertencia de valor diferente.'}</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem">
+                <div style="background:rgba(249,115,22,0.1);padding:.75rem;border-radius:8px;border:1px solid rgba(249,115,22,0.2)">
+                    <div style="font-size:.75rem;color:var(--muted)">Valor en correo</div>
+                    <div class="mono fw-700" style="color:var(--orange);font-size:1.1rem">${fmt(data.valorCorreo||0)}</div>
+                </div>
+                <div style="background:rgba(79,70,229,0.1);padding:.75rem;border-radius:8px;border:1px solid rgba(79,70,229,0.2)">
+                    <div style="font-size:.75rem;color:var(--muted)">Valor en SQL Server</div>
+                    <div class="mono fw-700" style="color:var(--primary);font-size:1.1rem">${fmt(data.valorSistema||0)}</div>
+                </div>
+            </div>
+            <p style="font-size:.85rem;color:var(--muted)">Diferencia: <strong class="mono" style="color:var(--danger)">${fmt(data.diferencia||0)}</strong></p>
+        `;
+        document.getElementById('btn-adv-continuar').onclick = () => {
+            document.getElementById('overlay-advertencia').classList.remove('open');
+            _enviarObjecion(codigo, tipo, valorObjecion, prefijo, hi, hf, true);
+        };
+        document.getElementById('overlay-advertencia').classList.add('open');
+    }
+
+    function _mostrarExitoObjecion(data) {
+        showToast(
+            `âœ… ObjeciÃ³n ${data.tipoObjecion} creada Â· ID: ${data.idGlosas} Â· Detalle: ${data.idDetalle}`,
+            'success'
+        );
+        // Log en consola para auditorÃ­a
+        console.info('[JARB] ObjeciÃ³n creada:', data);
+    }
+
+    // Mantener compatibilidad con botones que llamen procesarObjecion directamente
+    async function procesarObjecion(codigo, tipoObje) {
+        abrirModalTipoObjecion(codigo);
     }
 
     function closeModal(e){if(e.target===document.getElementById('overlay'))document.getElementById('overlay').classList.remove('open');}
 
-    function renderError(msg){return `<div class="state-msg" style="color:var(--danger)"><i data-lucide="server-crash" style="opacity:.5"></i><p style="color:var(--danger)">Error de conexión</p><p style="font-size:.8rem;color:var(--muted)">${msg}</p></div>`;}
+    function renderError(msg){return `<div class="state-msg" style="color:var(--danger)"><i data-lucide="server-crash" style="opacity:.5"></i><p style="color:var(--danger)">Error de conexiÃ³n</p><p style="font-size:.8rem;color:var(--muted)">${msg}</p></div>`;}
 
     function markUpdated(){
         const el=document.getElementById('last-update');
@@ -959,10 +1108,10 @@
             if(!data.alerts || !data.alerts.length){
                 cont.innerHTML=`<div class="state-msg"><i data-lucide="check-circle" style="color:var(--success)"></i><p>Todo el sistema IA operando al 100%. No hay errores recientes.</p></div>`;
             }else{
-                cont.innerHTML=`<div class="table-wrapper"><table><thead><tr><th>Nivel</th><th>Fecha</th><th>Contexto/Archivo</th><th>Mensaje Técnico</th></tr></thead><tbody>${data.alerts.map(a=>`<tr>
+                cont.innerHTML=`<div class="table-wrapper"><table><thead><tr><th>Nivel</th><th>Fecha</th><th>Contexto/Archivo</th><th>Mensaje TÃ©cnico</th></tr></thead><tbody>${data.alerts.map(a=>`<tr>
                     <td><span class="badge ${a.nivel.includes('Error')?'badge-off':'badge-dv'}">${a.nivel}</span></td>
                     <td style="color:var(--muted);font-size:.82rem">${fmtDate(a.fecha)}</td>
-                    <td class="mono" style="font-size:.85rem">${a.archivoCorreo||'—'}</td>
+                    <td class="mono" style="font-size:.85rem">${a.archivoCorreo||'â€”'}</td>
                     <td style="color:var(--danger);font-size:.82rem;word-break:break-all">${a.mensaje}</td>
                 </tr>`).join('')}</tbody></table></div>`;
             }
@@ -987,3 +1136,4 @@
 </script>
 </body>
 </html>
+

@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using ApiFacturas.Services;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
 
 namespace ApiFacturas.Controllers;
 
@@ -16,12 +17,14 @@ public class DashboardController : ControllerBase
     private readonly PostgresDbContext _pg;
     private readonly SqlServerDbContext _sql;
     private readonly IConfiguration _config;
+    private readonly ILogger<DashboardController> _logger;
 
-    public DashboardController(PostgresDbContext pg, SqlServerDbContext sql, IConfiguration config)
+    public DashboardController(PostgresDbContext pg, SqlServerDbContext sql, IConfiguration config, ILogger<DashboardController> logger)
     {
         _pg = pg;
         _sql = sql;
         _config = config;
+        _logger = logger;
     }
 
     [HttpGet("stats")]
@@ -101,6 +104,20 @@ public class DashboardController : ControllerBase
             decimal valorFacturadoSql = sqlFactura.ValorFactura ?? 0;
             decimal valorObjecionReq  = dto.ValorObjecion;
 
+            // 2b. Aviso de valor diferente entre correo y SQL Server (como hacía el Python)
+            decimal valorCorreo = factura.TotalValorFactura;
+            if (valorCorreo != valorFacturadoSql && dto.ForzarValorDiferente != true)
+            {
+                return StatusCode(409, new
+                {
+                    Message = $"ADVERTENCIA: El valor de la factura del correo ({valorCorreo:N2}) es diferente al registrado en el sistema ({valorFacturadoSql:N2}).",
+                    ValorCorreo = valorCorreo,
+                    ValorSistema = valorFacturadoSql,
+                    Diferencia = Math.Abs(valorCorreo - valorFacturadoSql),
+                    AccionRequerida = "Si desea continuar de todas formas, confirme en el modal."
+                });
+            }
+
             // 3. Reglas de Negocio Monetarias
             if (dto.TipoObjecion == "GL")
             {
@@ -146,10 +163,27 @@ public class DashboardController : ControllerBase
             // Get user from claims, default to SistemaJARB_Web if missing for some reason
             var usuCrea = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "SistemaJARB_Web";
 
-            // 4. Persistir Cabecera (T_Objeciones_EF)
+            // 4a. Fallback IdApb: Si SQL Server no tiene IdApb, buscar en PostgreSQL por aseguradora
+            int idApbFinal = sqlFactura.IdApb;
+            if (idApbFinal == 0)
+            {
+                var correoConfig = await _pg.CorreosGlosas
+                    .FirstOrDefaultAsync(c => c.Aseguradora == factura.EmpresaObjecion);
+                if (correoConfig?.IdApb != null && correoConfig.IdApb.Value > 0)
+                {
+                    idApbFinal = correoConfig.IdApb.Value;
+                    _logger.LogWarning("IdApb fallback: Usando IdApb={IdApb} de PostgreSQL para factura {Codigo}", idApbFinal, factura.CodigoFactura);
+                }
+                else
+                {
+                    return BadRequest($"No se encontró el IdApb para la factura {factura.CodigoFactura} ni en SQL Server ni en PostgreSQL. Contacte al área de sistemas.");
+                }
+            }
+
+            // 4b. Persistir Cabecera (T_Objeciones_EF)
             var nuevaObjecion = new Facturas.Core.Models.T_Objeciones_EF
             {
-                IdApb = sqlFactura.IdApb,
+                IdApb = idApbFinal,
                 Valor_Objecion = valorObjecionReq,
                 IdEstado = 22,
                 UsuCrea = usuCrea,
@@ -179,6 +213,11 @@ public class DashboardController : ControllerBase
             _sql.ObjecionesDetalle.Add(detalle);
             await _sql.SaveChangesAsync();
 
+            // 5b. Log de auditoría con Serilog (equivalente a _guardar_log_objecion del Python)
+            _logger.LogInformation(
+                "OBJECION CREADA | IdGlosas={IdGlosas} | IdDetalle={IdDetalle} | Factura={Codigo} | Tipo={Tipo} | ValorObjecion={Valor} | ValorFacturadoSQL={ValorSQL} | Usuario={Usuario}",
+                nuevaObjecion.Id, detalle.Id, factura.CodigoFactura, dto.TipoObjecion, valorObjecionReq, valorFacturadoSql, usuCrea);
+
             // 6. Sincronizar PDF con servidor de red centralizado (.242)
             if (!dryRun && !string.IsNullOrEmpty(factura.RutaPdf) && System.IO.File.Exists(factura.RutaPdf))
             {
@@ -192,11 +231,118 @@ public class DashboardController : ControllerBase
                     Console.WriteLine($"Error sincronizando PDF en red: {ex.Message}");
                 }
             }
+
+            // 7. Descargar y guardar el PDF recortado (_CG) desde el servicio de PDFs (puerto 8001)
+            //    Equivalente al SOPORTE_{IdGlosas}_{codigo}_CG.pdf del AppCategorizador Python
+            string warningPdfCg = string.Empty;
+            if (!dryRun && !string.IsNullOrEmpty(factura.RutaPdf) &&
+                dto.HojaInicio.HasValue && dto.HojaFin.HasValue)
+            {
+                try
+                {
+                    string pdfServiceUrl  = _config["ServicioPdf:Url"] ?? "http://192.168.0.141:8001";
+                    // Normalizar la ruta relativa del PDF para el servicio
+                    string rutaRelativa = factura.RutaPdf
+                        .Replace("\\\\", "/")
+                        .Replace("\\", "/");
+                    // Quitar prefijo local si existe
+                    int idxFacturas = rutaRelativa.IndexOf("facturas/", StringComparison.OrdinalIgnoreCase);
+                    if (idxFacturas >= 0) rutaRelativa = rutaRelativa[idxFacturas..];
+
+                    string urlCg = $"{pdfServiceUrl}/pdf/{rutaRelativa}?pagina_inicio={dto.HojaInicio.Value}&pagina_fin={dto.HojaFin.Value}";
+
+                    using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+                    var pdfBytes = await httpClient.GetByteArrayAsync(urlCg);
+
+                    // Guardar en la carpeta de soportes de red (misma raíz que el completo)
+                    // El recurso de red ya fue montado por SincronizarSoporteEnRed en el paso 6
+                    string recurso  = @"\\192.168.0.242\compartida";
+                    string destinoCg = $@"{recurso}\SOPORTES\glosas\OBJECION_{nuevaObjecion.Id}_";
+                    if (!Directory.Exists(destinoCg)) Directory.CreateDirectory(destinoCg);
+
+                    string archivoCg = $@"{destinoCg}\SOPORTE_{nuevaObjecion.Id}_{factura.CodigoFactura}_CG.pdf";
+                    await System.IO.File.WriteAllBytesAsync(archivoCg, pdfBytes);
+                }
+                catch (Exception ex)
+                {
+                    warningPdfCg = $"PDF recortado _CG no se pudo guardar: {ex.Message}";
+                    Console.WriteLine($"[WARN] {warningPdfCg}");
+                }
+            }
+
+            // 8. Etiquetado de Gmail post-objeción (equivalente al lavel_correo del Python)
+            //    factura.IdCorreo  = message_id de Gmail (ej: "18f3b2c1...")
+            //    factura.CorreoOrigen = dirección del remitente (ej: "empresa@eps.com")
+            //    La etiqueta a aplicar se busca en la tabla correosglosas por correo de origen
+            string warningGmail = string.Empty;
+            try
+            {
+                string gmailServiceUrl = _config["ServicioGmail:Url"] ?? "http://192.168.0.141:8002";
+                string? messageId      = factura.IdCorreo;    // message_id directo de Gmail
+                string? correoOrigen   = factura.CorreoOrigen;
+
+                if (!string.IsNullOrEmpty(messageId) && !string.IsNullOrEmpty(correoOrigen))
+                {
+                    // Buscar la etiqueta configurada para este correo remitente
+                    var configCorreo = await _pg.CorreosGlosas
+                        .FirstOrDefaultAsync(c => c.Correo == correoOrigen);
+
+                    string etiqueta    = configCorreo?.EtiquetaCorreo ?? "JARB_GLOSADO";
+                    string etiquetaEnc = Uri.EscapeDataString(etiqueta);
+
+                    using var gmailClient = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+
+                    // Aplicar la etiqueta de la glosa al mensaje
+                    var respLabel = await gmailClient.PostAsync(
+                        $"{gmailServiceUrl}/gmail/label?message_id={messageId}&label={etiquetaEnc}",
+                        null);
+
+                    // Quitar de INBOX (como lo hacía el Python)
+                    var respUnlabel = await gmailClient.PostAsync(
+                        $"{gmailServiceUrl}/gmail/unlabel?message_id={messageId}&label=INBOX",
+                        null);
+
+                    if (!respLabel.IsSuccessStatusCode || !respUnlabel.IsSuccessStatusCode)
+                        warningGmail = $"Gmail parcialmente etiquetado (label:{respLabel.StatusCode}, unlabel:{respUnlabel.StatusCode})";
+                }
+                else
+                {
+                    warningGmail = "Sin message_id o correo de origen; etiquetado Gmail omitido.";
+                }
+            }
+            catch (Exception ex)
+            {
+                // El etiquetado NO revierte la objeción (igual que en Python)
+                warningGmail = $"Etiquetado Gmail no disponible: {ex.Message}";
+                Console.WriteLine($"[WARN] {warningGmail}");
+            }
+
+            // Marcar en PostgreSQL con los IDs generados
+            factura.EstadoAuditoria = dto.Estado;
+            if (dto.HojaInicio.HasValue) factura.HojaInicio = dto.HojaInicio.Value;
+            if (dto.HojaFin.HasValue)    factura.HojaFin    = dto.HojaFin.Value;
+            await _pg.SaveChangesAsync();
+
+            return Ok(new
+            {
+                Message     = "Objeción creada correctamente en SQL Server.",
+                Codigo      = factura.CodigoFactura,
+                IdGlosas    = nuevaObjecion.Id,
+                IdDetalle   = detalle.Id,
+                TipoObjecion = dto.TipoObjecion,
+                ValorObjecion = valorObjecionReq,
+                ValorFacturadoSQL = valorFacturadoSql,
+                Warnings    = new
+                {
+                    PdfCg   = warningPdfCg.Length > 0 ? warningPdfCg : null,
+                    Gmail   = warningGmail.Length  > 0 ? warningGmail  : null
+                }
+            });
         }
 
-        // Siempre marcamos nuestro modelo PostgreSQL para saber que el auditor ya la gestionó
+        // Para estados que no son Rechazado/Objeción formal (ej. Aprobado, Revisión)
         if (dto.HojaInicio.HasValue) factura.HojaInicio = dto.HojaInicio.Value;
-        if (dto.HojaFin.HasValue) factura.HojaFin = dto.HojaFin.Value;
+        if (dto.HojaFin.HasValue)    factura.HojaFin    = dto.HojaFin.Value;
         factura.EstadoAuditoria = dto.Estado;
         await _pg.SaveChangesAsync();
 
@@ -210,7 +356,7 @@ public class DashboardController : ControllerBase
         string recurso = @"\\192.168.0.242\compartida";
         string destinoBase = $@"{recurso}\SOPORTES\glosas";
         string destinoCompleto = $@"{destinoBase}\OBJECION_{idObjecion}_";
-        string archivoDestino = $@"{destinoCompleto}\OBJECION_{idObjecion}_FACTURA_{codigoFactura}.pdf";
+        string archivoDestino = $@"{destinoCompleto}\SOPORTE_{idObjecion}_{codigoFactura}_Completo.pdf";
 
         // Desconectar previo si existe
         await RunProcessAsync("net", $@"use {recurso} /delete /y");
@@ -260,4 +406,8 @@ public class EstadoUpdateDto
     public decimal ValorObjecion { get; set; }
     public int? HojaInicio { get; set; }
     public int? HojaFin { get; set; }
+    /// <summary>Prefijo de la factura (ej: "FFE"). Se usa para determinar id_sucursal.</summary>
+    public string? Prefijo { get; set; }
+    /// <summary>Si true, continúa aunque el valor del correo difiera del de SQL Server.</summary>
+    public bool? ForzarValorDiferente { get; set; }
 }
