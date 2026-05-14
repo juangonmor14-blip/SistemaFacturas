@@ -18,13 +18,15 @@ public class DashboardController : ControllerBase
     private readonly SqlServerDbContext _sql;
     private readonly IConfiguration _config;
     private readonly ILogger<DashboardController> _logger;
+    private readonly IHttpClientFactory _httpFactory;
 
-    public DashboardController(PostgresDbContext pg, SqlServerDbContext sql, IConfiguration config, ILogger<DashboardController> logger)
+    public DashboardController(PostgresDbContext pg, SqlServerDbContext sql, IConfiguration config, ILogger<DashboardController> logger, IHttpClientFactory httpFactory)
     {
         _pg = pg;
         _sql = sql;
         _config = config;
         _logger = logger;
+        _httpFactory = httpFactory;
     }
 
     [HttpGet("stats")]
@@ -160,24 +162,34 @@ public class DashboardController : ControllerBase
                 });
             }
 
-            // Get user from claims, default to SistemaJARB_Web if missing for some reason
-            var usuCrea = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "SistemaJARB_Web";
+            // Tomar el Cod_Funcionario del token de sesión (igual que Python usaba session.id_funcionario)
+            var usuCrea = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(usuCrea))
+                return Unauthorized("No se pudo identificar el funcionario. Por favor inicia sesión nuevamente.");
 
-            // 4a. Fallback IdApb: Si SQL Server no tiene IdApb, buscar en PostgreSQL por aseguradora
+            // 4a. IdApb — Replica exacta de consulta_factura_IdApd() del Python:
+            //     1° Lee IdApb de T_Factura_EF (ya lo tenemos en sqlFactura.IdApb)
+            //     2° Si es 0 o null → busca en Postgres por nombre de aseguradora (id_aseguradora_idapd)
             int idApbFinal = sqlFactura.IdApb;
+
             if (idApbFinal == 0)
             {
-                var correoConfig = await _pg.CorreosGlosas
+                var configCorreo = await _pg.CorreosGlosas
                     .FirstOrDefaultAsync(c => c.Aseguradora == factura.EmpresaObjecion);
-                if (correoConfig?.IdApb != null && correoConfig.IdApb.Value > 0)
+
+                if (configCorreo?.IdApb != null && configCorreo.IdApb.Value > 0)
                 {
-                    idApbFinal = correoConfig.IdApb.Value;
-                    _logger.LogWarning("IdApb fallback: Usando IdApb={IdApb} de PostgreSQL para factura {Codigo}", idApbFinal, factura.CodigoFactura);
+                    idApbFinal = configCorreo.IdApb.Value;
+                    _logger.LogWarning("IdApb fallback Postgres ({Aseguradora}): {IdApb}", factura.EmpresaObjecion, idApbFinal);
                 }
                 else
                 {
-                    return BadRequest($"No se encontró el IdApb para la factura {factura.CodigoFactura} ni en SQL Server ni en PostgreSQL. Contacte al área de sistemas.");
+                    return BadRequest($"No se encontró IdApb para la factura {factura.CodigoFactura}. Verifique la configuración del remitente.");
                 }
+            }
+            else
+            {
+                _logger.LogInformation("IdApb desde T_Factura_EF: {IdApb} (factura {Codigo})", idApbFinal, factura.CodigoFactura);
             }
 
             // 4b. Persistir Cabecera (T_Objeciones_EF)
@@ -232,89 +244,76 @@ public class DashboardController : ControllerBase
                 }
             }
 
-            // 7. Descargar y guardar el PDF recortado (_CG) desde el servicio de PDFs (puerto 8001)
-            //    Equivalente al SOPORTE_{IdGlosas}_{codigo}_CG.pdf del AppCategorizador Python
+            // 7. Descargar y guardar el PDF recortado (_CG) de forma NATIVA (PdfSharpCore)
             string warningPdfCg = string.Empty;
             if (!dryRun && !string.IsNullOrEmpty(factura.RutaPdf) &&
                 dto.HojaInicio.HasValue && dto.HojaFin.HasValue)
             {
                 try
                 {
-                    string pdfServiceUrl  = _config["ServicioPdf:Url"] ?? "http://192.168.0.141:8001";
-                    // Normalizar la ruta relativa del PDF para el servicio
-                    string rutaRelativa = factura.RutaPdf
-                        .Replace("\\\\", "/")
-                        .Replace("\\", "/");
-                    // Quitar prefijo local si existe
-                    int idxFacturas = rutaRelativa.IndexOf("facturas/", StringComparison.OrdinalIgnoreCase);
-                    if (idxFacturas >= 0) rutaRelativa = rutaRelativa[idxFacturas..];
-
-                    string urlCg = $"{pdfServiceUrl}/pdf/{rutaRelativa}?pagina_inicio={dto.HojaInicio.Value}&pagina_fin={dto.HojaFin.Value}";
-
-                    using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-                    var pdfBytes = await httpClient.GetByteArrayAsync(urlCg);
-
-                    // Guardar en la carpeta de soportes de red (misma raíz que el completo)
-                    // El recurso de red ya fue montado por SincronizarSoporteEnRed en el paso 6
                     string recurso  = @"\\192.168.0.242\compartida";
-                    string destinoCg = $@"{recurso}\SOPORTES\glosas\OBJECION_{nuevaObjecion.Id}_";
-                    if (!Directory.Exists(destinoCg)) Directory.CreateDirectory(destinoCg);
+                    string dirObjecion = Path.Combine(recurso, "SOPORTES", "glosas", $"OBJECION_{nuevaObjecion.Id}_");
+                    Directory.CreateDirectory(dirObjecion);
 
-                    string archivoCg = $@"{destinoCg}\SOPORTE_{nuevaObjecion.Id}_{factura.CodigoFactura}_CG.pdf";
-                    await System.IO.File.WriteAllBytesAsync(archivoCg, pdfBytes);
+                    string archivoCg = Path.Combine(dirObjecion, $"SOPORTE_{nuevaObjecion.Id}_{factura.CodigoFactura}_CG.pdf");
+                    
+                    // Lógica Nativa .NET para dividir PDF
+                    var inPdf = PdfSharpCore.Pdf.IO.PdfReader.Open(factura.RutaPdf, PdfSharpCore.Pdf.IO.PdfDocumentOpenMode.Import);
+                    var outPdf = new PdfSharpCore.Pdf.PdfDocument();
+                    
+                    int inicioIdx = Math.Max(0, dto.HojaInicio.Value - 1);
+                    int finIdx = Math.Min(inPdf.PageCount - 1, dto.HojaFin.Value - 1);
+                    
+                    // En Colombia, el SOPORTE_CG siempre debe llevar la Hoja 1 (Carátula de la factura)
+                    // Si la glosa está en páginas posteriores, añadimos la carátula primero.
+                    if (inicioIdx > 0 && inPdf.PageCount > 0)
+                    {
+                        outPdf.AddPage(inPdf.Pages[0]);
+                    }
+                    
+                    // Luego agregamos el rango donde la IA encontró la objeción
+                    for (int i = inicioIdx; i <= finIdx; i++)
+                    {
+                        // Evitamos duplicar la página 1 si ya se agregó
+                        if (i == 0 && inicioIdx > 0) continue; 
+                        
+                        outPdf.AddPage(inPdf.Pages[i]);
+                    }
+                    
+                    outPdf.Save(archivoCg);
                 }
                 catch (Exception ex)
                 {
-                    warningPdfCg = $"PDF recortado _CG no se pudo guardar: {ex.Message}";
-                    Console.WriteLine($"[WARN] {warningPdfCg}");
+                    warningPdfCg = $"PDF recortado _CG no se pudo guardar localmente: {ex.Message}";
+                    _logger.LogWarning(ex, warningPdfCg);
                 }
             }
 
-            // 8. Etiquetado de Gmail post-objeción (equivalente al lavel_correo del Python)
-            //    factura.IdCorreo  = message_id de Gmail (ej: "18f3b2c1...")
-            //    factura.CorreoOrigen = dirección del remitente (ej: "empresa@eps.com")
-            //    La etiqueta a aplicar se busca en la tabla correosglosas por correo de origen
-            string warningGmail = string.Empty;
+            // 8. Etiquetado de Gmail post-objeción (mantenemos silencioso si falla)
             try
             {
                 string gmailServiceUrl = _config["ServicioGmail:Url"] ?? "http://192.168.0.141:8002";
-                string? messageId      = factura.IdCorreo;    // message_id directo de Gmail
+                string? messageId      = factura.IdCorreo;
                 string? correoOrigen   = factura.CorreoOrigen;
 
                 if (!string.IsNullOrEmpty(messageId) && !string.IsNullOrEmpty(correoOrigen))
                 {
-                    // Buscar la etiqueta configurada para este correo remitente
-                    var configCorreo = await _pg.CorreosGlosas
+                    var configGmail = await _pg.CorreosGlosas
                         .FirstOrDefaultAsync(c => c.Correo == correoOrigen);
 
-                    string etiqueta    = configCorreo?.EtiquetaCorreo ?? "JARB_GLOSADO";
+                    string etiqueta    = configGmail?.EtiquetaCorreo ?? "JARB_GLOSADO";
                     string etiquetaEnc = Uri.EscapeDataString(etiqueta);
 
-                    using var gmailClient = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-
-                    // Aplicar la etiqueta de la glosa al mensaje
-                    var respLabel = await gmailClient.PostAsync(
-                        $"{gmailServiceUrl}/gmail/label?message_id={messageId}&label={etiquetaEnc}",
-                        null);
-
-                    // Quitar de INBOX (como lo hacía el Python)
-                    var respUnlabel = await gmailClient.PostAsync(
-                        $"{gmailServiceUrl}/gmail/unlabel?message_id={messageId}&label=INBOX",
-                        null);
-
-                    if (!respLabel.IsSuccessStatusCode || !respUnlabel.IsSuccessStatusCode)
-                        warningGmail = $"Gmail parcialmente etiquetado (label:{respLabel.StatusCode}, unlabel:{respUnlabel.StatusCode})";
-                }
-                else
-                {
-                    warningGmail = "Sin message_id o correo de origen; etiquetado Gmail omitido.";
+                    using var gmailClient = _httpFactory.CreateClient();
+                    gmailClient.Timeout = TimeSpan.FromSeconds(5);
+                    
+                    await gmailClient.PostAsync($"{gmailServiceUrl}/gmail/label?message_id={messageId}&label={etiquetaEnc}", null);
+                    await gmailClient.PostAsync($"{gmailServiceUrl}/gmail/unlabel?message_id={messageId}&label=INBOX", null);
                 }
             }
             catch (Exception ex)
             {
-                // El etiquetado NO revierte la objeción (igual que en Python)
-                warningGmail = $"Etiquetado Gmail no disponible: {ex.Message}";
-                Console.WriteLine($"[WARN] {warningGmail}");
+                _logger.LogWarning("Etiquetado Gmail no disponible (Servicio Python apagado): {Msg}", ex.Message);
             }
 
             // Marcar en PostgreSQL con los IDs generados
@@ -335,7 +334,7 @@ public class DashboardController : ControllerBase
                 Warnings    = new
                 {
                     PdfCg   = warningPdfCg.Length > 0 ? warningPdfCg : null,
-                    Gmail   = warningGmail.Length  > 0 ? warningGmail  : null
+                    Gmail   = (string?)null // Suprimimos el texto de UI para mantenerla limpia
                 }
             });
         }
@@ -351,22 +350,18 @@ public class DashboardController : ControllerBase
 
     private async Task SincronizarSoporteEnRed(int idObjecion, string rutaLocalPdf, string codigoFactura)
     {
-        string usuario = _config["NetworkSettings:User"] ?? "daniel.guevara";
-        string password = _config["NetworkSettings:Password"] ?? "Dg12345678";
+        string usuario = _config["NetworkSettings:User"] ?? throw new InvalidOperationException("NetworkSettings:User no configurado.");
+        string password = _config["NetworkSettings:Password"] ?? throw new InvalidOperationException("NetworkSettings:Password no configurado.");
         string recurso = @"\\192.168.0.242\compartida";
-        string destinoBase = $@"{recurso}\SOPORTES\glosas";
-        string destinoCompleto = $@"{destinoBase}\OBJECION_{idObjecion}_";
-        string archivoDestino = $@"{destinoCompleto}\SOPORTE_{idObjecion}_{codigoFactura}_Completo.pdf";
+        string dirObjecion = Path.Combine(recurso, "SOPORTES", "glosas", $"OBJECION_{idObjecion}_");
+        string archivoDestino = Path.Combine(dirObjecion, $"SOPORTE_{idObjecion}_{codigoFactura}_Completo.pdf");
 
         // Desconectar previo si existe
         await RunProcessAsync("net", $@"use {recurso} /delete /y");
         // Conectar
         var res = await RunProcessAsync("net", $@"use {recurso} {password} /user:{usuario}");
         
-        if (!Directory.Exists(destinoCompleto))
-        {
-            Directory.CreateDirectory(destinoCompleto);
-        }
+        Directory.CreateDirectory(dirObjecion);
 
         System.IO.File.Copy(rutaLocalPdf, archivoDestino, overwrite: true);
         

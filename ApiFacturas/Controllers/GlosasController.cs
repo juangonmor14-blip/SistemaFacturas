@@ -67,6 +67,17 @@ public class GlosasController : ControllerBase
             .Select(x => $"{x.NumeroFactura}|{x.IdSucursal}")
             .ToHashSet();
 
+        // Traer también el ValorFactura real de SQL Server (para mostrar el valor contable, no el de la IA)
+        var valoresSql = await _sql.Facturas
+            .Where(f => numerosLimpios.Contains(f.NumeroFactura!))
+            .Select(f => new { f.NumeroFactura, f.IdSucursal, f.ValorFactura })
+            .ToListAsync();
+
+        var hashValores = valoresSql.ToDictionary(
+            x => $"{x.NumeroFactura}|{x.IdSucursal}",
+            x => x.ValorFactura ?? 0
+        );
+
         // ─────────────────────────────────────────────────────────────────────
         // Enriquecer cada factura con el estado real de SQL Server
         // ─────────────────────────────────────────────────────────────────────
@@ -74,6 +85,7 @@ public class GlosasController : ControllerBase
         {
             var clave        = claves.First(c => c.CodigoOriginal == f.CodigoFactura);
             var tieneEnSql   = hashObjeciones.Contains($"{clave.FacturaLimpia}|{clave.IdSucursal}");
+            var valorSql     = hashValores.TryGetValue($"{clave.FacturaLimpia}|{clave.IdSucursal}", out var vs) ? vs : (decimal?)null;
 
             return new
             {
@@ -81,7 +93,10 @@ public class GlosasController : ControllerBase
                 f.CodigoFactura,
                 f.PrefijoFactura,
                 f.ValorTotalGlosado,
-                f.TotalValorFactura,
+                // TotalValorFactura: muestra el valor de SQL Server si existe, si no el de la IA
+                TotalValorFactura = valorSql ?? f.TotalValorFactura,
+                ValorFacturaIA    = f.TotalValorFactura,   // conservamos el de la IA para auditoría
+                ValorFacturaSql   = valorSql,              // el contable real
                 f.HojaInicio,
                 f.HojaFin,
                 f.EmpresaObjecion,
@@ -89,10 +104,8 @@ public class GlosasController : ControllerBase
                 f.RutaPdf,
                 f.IdCorreo,
                 f.FechaCreacion,
-                // Si en SQL Server ya existe objeción real → forzar "Rechazado"
-                // equivalente al "Objeción creada" verde del Python
-                EstadoAuditoria = tieneEnSql ? "Rechazado" : f.EstadoAuditoria,
-                TieneObjecionSQL = tieneEnSql   // campo extra para que el frontend muestre el badge diferenciado
+                EstadoAuditoria  = tieneEnSql ? "Rechazado" : f.EstadoAuditoria,
+                TieneObjecionSQL = tieneEnSql
             };
         });
 

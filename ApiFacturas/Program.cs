@@ -53,7 +53,8 @@ public class Program
                 options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddDbContext<SqlServerDbContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection")));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection"),
+                    sqlOpts => sqlOpts.UseCompatibilityLevel(110)));
 
             // ── WORKER SERVICES ──
             builder.Services.AddHttpClient();
@@ -62,7 +63,7 @@ public class Program
 
             // Registrar el Worker de correos como Singleton y HostedService
             builder.Services.AddSingleton<GmailTriggerService>();
-            builder.Services.AddHostedService(p => p.GetRequiredService<GmailTriggerService>());
+            // builder.Services.AddHostedService(p => p.GetRequiredService<GmailTriggerService>());
 
             var app = builder.Build();
 

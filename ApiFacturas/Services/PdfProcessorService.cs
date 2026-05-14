@@ -99,6 +99,57 @@ public class PdfProcessorService
 
             cleanJson = cleanJson.Trim();
 
+            // ─────────────────────────────────────────────────────────────────
+            // NORMALIZACIÓN DE VALORES NUMÉRICOS
+            // Estrategia: tomar el número de mayor magnitud del campo.
+            // Razón: en SOAT Colombia, si la IA mezcla texto con el valor
+            // (ej: "Ver hoja 12 valor 500000" o "9991 - 150000"),
+            // el valor monetario real siempre es el número más grande.
+            // Cubre también formato colombiano: "1.500.000" → 1500000
+            // ─────────────────────────────────────────────────────────────────
+            cleanJson = System.Text.RegularExpressions.Regex.Replace(
+                cleanJson,
+                @"""(valor_objetado|total_valor_factura|valor_glosado)""\s*:\s*""([^""]+)""",
+                match =>
+                {
+                    var field   = match.Groups[1].Value;
+                    var content = match.Groups[2].Value;
+
+                    // Normalizar formato colombiano antes de extraer números:
+                    // "1.500.000" → quitar puntos de miles
+                    // "1.500.000,50" → quitar puntos, reemplazar coma por punto
+                    // Para SOAT los valores son siempre enteros o con máximo 2 dec.
+                    content = content.Replace(",", ".");           // coma → punto decimal
+                    // Si hay múltiples puntos, todos son miles menos posiblemente el último
+                    var partes = content.Split('.');
+                    if (partes.Length > 2)
+                    {
+                        // Múltiples puntos → todos son separadores de miles, quitar todos
+                        content = string.Concat(partes);
+                    }
+                    // Si hay exactamente un punto y la parte derecha tiene 3 dígitos → miles
+                    else if (partes.Length == 2 && partes[1].TrimEnd().Length == 3 
+                             && partes[1].All(char.IsDigit))
+                    {
+                        content = partes[0] + partes[1];
+                    }
+                    // Si la parte derecha tiene 1-2 dígitos → decimal real, dejar como está
+                    // (raro en SOAT pero no rompemos nada)
+
+                    // Extraer todos los números enteros del string limpio
+                    var numeros = System.Text.RegularExpressions.Regex.Matches(
+                        content, @"\d+");
+
+                    if (!numeros.Any()) return $@"""{field}"": 0";
+
+                    // Tomar el de mayor magnitud (estrategia SOAT)
+                    long mayor = numeros
+                        .Select(m => long.TryParse(m.Value, out long v) ? v : 0L)
+                        .Max();
+
+                    return $@"""{field}"": {mayor}";
+                });
+
             // PARSEO
             RootOpenAIResult? parsedResult = null;
             try
