@@ -82,6 +82,39 @@ public class DashboardController : ControllerBase
         });
     }
 
+    [HttpGet("test-connection")]
+    [AllowAnonymous]
+    public IActionResult TestConnection([FromQuery] string? user, [FromQuery] string? pass, [FromQuery] string? path)
+    {
+        string targetUser = user ?? _config["NetworkSettings:User"] ?? "N/A";
+        string targetPass = pass ?? _config["NetworkSettings:Password"] ?? "N/A";
+        string targetPath = path ?? @"\\192.168.0.242\compartida";
+
+        try
+        {
+            ConectarRecursoRed(targetPath, targetUser, targetPass);
+            DesconectarRecursoRed(targetPath);
+            return Ok(new 
+            { 
+                Success = true, 
+                Message = "Conexión de prueba exitosa", 
+                Details = "Conexión establecida correctamente con el servidor de red.",
+                Path = targetPath,
+                User = targetUser
+            });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new 
+            { 
+                Success = false, 
+                Message = "Fallo de conexión", 
+                ErrorType = ex.GetType().Name,
+                ErrorMessage = ex.Message
+            });
+        }
+    }
+
     [HttpPost("facturas/{id}/estado")]
     public async Task<IActionResult> UpdateEstadoAuditoria(string id, [FromBody] EstadoUpdateDto dto)
     {
@@ -251,8 +284,18 @@ public class DashboardController : ControllerBase
             {
                 try
                 {
-                    string recurso  = @"\\192.168.0.242\compartida";
+                    string recurso     = @"\\192.168.0.242\compartida";
                     string dirObjecion = Path.Combine(recurso, "SOPORTES", "glosas", $"OBJECION_{nuevaObjecion.Id}_");
+
+                    // Autenticar contra la carpeta de red usando las credenciales de appsettings.json
+                    string netUser = _config["NetworkSettings:User"] ?? "";
+                    string netPass = _config["NetworkSettings:Password"] ?? "";
+                    if (!string.IsNullOrEmpty(netUser))
+                    {
+                        ConectarRecursoRed(recurso, netUser, netPass);
+                        _logger.LogInformation("Autenticación de red P/Invoke ejecutada exitosamente para PDF CG: {User}", netUser);
+                    }
+
                     Directory.CreateDirectory(dirObjecion);
 
                     string archivoCg = Path.Combine(dirObjecion, $"SOPORTE_{nuevaObjecion.Id}_{factura.CodigoFactura}_CG.pdf");
@@ -281,10 +324,11 @@ public class DashboardController : ControllerBase
                     }
                     
                     outPdf.Save(archivoCg);
+                    _logger.LogInformation("PDF CG guardado exitosamente en red: {Ruta}", archivoCg);
                 }
                 catch (Exception ex)
                 {
-                    warningPdfCg = $"PDF recortado _CG no se pudo guardar localmente: {ex.Message}";
+                    warningPdfCg = $"PDF recortado _CG no se pudo guardar en red: {ex.Message}";
                     _logger.LogWarning(ex, warningPdfCg);
                 }
             }
@@ -356,42 +400,105 @@ public class DashboardController : ControllerBase
         string dirObjecion = Path.Combine(recurso, "SOPORTES", "glosas", $"OBJECION_{idObjecion}_");
         string archivoDestino = Path.Combine(dirObjecion, $"SOPORTE_{idObjecion}_{codigoFactura}_Completo.pdf");
 
-        // Desconectar previo si existe
-        await RunProcessAsync("net", $@"use {recurso} /delete /y");
-        // Conectar
-        var res = await RunProcessAsync("net", $@"use {recurso} {password} /user:{usuario}");
-        
-        Directory.CreateDirectory(dirObjecion);
+        // Autenticar contra el recurso de red
+        ConectarRecursoRed(recurso, usuario, password);
 
+        Directory.CreateDirectory(dirObjecion);
         System.IO.File.Copy(rutaLocalPdf, archivoDestino, overwrite: true);
-        
-        // Opcional: desconectar (lo dejamos montado si hay alto volumen, o desconectamos)
-        // await RunProcessAsync("net", $@"use {recurso} /delete /y");
+
+        await Task.CompletedTask;
     }
 
-    private Task<int> RunProcessAsync(string filename, string arguments)
+    private async Task<ProcessResult> RunProcessAsync(string filename, string arguments)
     {
-        var tcs = new TaskCompletionSource<int>();
+        var tcs = new TaskCompletionSource<ProcessResult>();
         var process = new Process
         {
             StartInfo = {
                 FileName = filename,
                 Arguments = arguments,
                 CreateNoWindow = true,
-                UseShellExecute = false
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
             },
             EnableRaisingEvents = true
         };
 
-        process.Exited += (sender, args) =>
+        process.Exited += async (sender, args) =>
         {
-            tcs.SetResult(process.ExitCode);
+            string output = await process.StandardOutput.ReadToEndAsync();
+            string error = await process.StandardError.ReadToEndAsync();
+            
+            if (process.ExitCode != 0)
+            {
+                _logger.LogError("Proceso {File} falló con código {ExitCode}. Argumentos: {Args}. Salida: {Out}. Error: {Err}", 
+                    filename, process.ExitCode, arguments.Replace(_config["NetworkSettings:Password"] ?? "---", "******"), output, error);
+            }
+            else
+            {
+                _logger.LogInformation("Proceso {File} ejecutado con éxito. Salida: {Out}", filename, output);
+            }
+            
+            tcs.SetResult(new ProcessResult { ExitCode = process.ExitCode, Output = output, Error = error });
             process.Dispose();
         };
 
         process.Start();
-        return tcs.Task;
+        return await tcs.Task;
     }
+
+    [System.Runtime.InteropServices.DllImport("mpr.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern int WNetAddConnection2(NetResource netResource, string password, string username, int flags);
+
+    [System.Runtime.InteropServices.DllImport("mpr.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern int WNetCancelConnection2(string name, int flags, bool force);
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private class NetResource
+    {
+        public int Scope;
+        public int ResourceType;
+        public int DisplayType;
+        public int Usage;
+        public string? LocalName;
+        public string? RemoteName;
+        public string? Comment;
+        public string? Provider;
+    }
+
+    private void ConectarRecursoRed(string remoteName, string username, string password)
+    {
+        var netResource = new NetResource
+        {
+            Scope = 2, // ResourceScope.GlobalNetwork
+            ResourceType = 1, // ResourceType.Disk
+            DisplayType = 3, // ResourceDisplaytype.Share
+            Usage = 1, // ResourceUsage.Connectable
+            RemoteName = remoteName
+        };
+
+        // Cancelar conexiones anteriores activas para este recurso para evitar conflictos de múltiples credenciales
+        WNetCancelConnection2(remoteName, 0, true);
+
+        int result = WNetAddConnection2(netResource, password, username, 0);
+        if (result != 0)
+        {
+            throw new System.ComponentModel.Win32Exception(result, $"Fallo WNetAddConnection2 ({result})");
+        }
+    }
+
+    private void DesconectarRecursoRed(string remoteName)
+    {
+        WNetCancelConnection2(remoteName, 0, true);
+    }
+}
+
+public class ProcessResult
+{
+    public int ExitCode { get; set; }
+    public string Output { get; set; } = string.Empty;
+    public string Error { get; set; } = string.Empty;
 }
 
 public class EstadoUpdateDto

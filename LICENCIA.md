@@ -1,38 +1,67 @@
-# Licencias y Términos — SistemaJARB V2.4
+# Contrato de Licencia de Software y Propiedad Intelectual
 
-## Propiedad del Software
+**Producto:** Sistema JARB (Monitor de Glosas IA y Procesamiento Automático de Facturas)  
+**Versión:** 2.5.1  
+**Fecha de Vigencia:** 20 de Mayo, 2026  
 
-Este software fue desarrollado **exclusivamente para uso interno** de:
+---
 
-**GRUPO EMPRESARIAL JARBSALUD IPS S.A.S.**  
-NIT: [NIT de la empresa]  
-Dirección: [Ciudad, Colombia]
+## 1. Declaración de Propiedad Intelectual y Derechos de Autor
 
-## Derechos de Uso
+Este software, incluyendo pero no limitado a su código fuente, ejecutables, interfaces gráficas (UI/UX), algoritmos de Inteligencia Artificial (Prompting y Flujo de Procesamiento), bases de datos de cuarentena y toda la documentación técnica adjunta, es de **propiedad intelectual y autoría exclusiva** de:
 
-- El código fuente, los ejecutables y toda la documentación asociada son **propiedad exclusiva de JARB Salud IPS**.
-- Queda **prohibida** la distribución, venta, sublicencia o cualquier uso externo del sistema sin autorización escrita de la gerencia.
-- El software puede ser modificado únicamente por el área de Sistemas autorizado.
+*   **Licenciante/Desarrollador:** Juan Pablo González Moreno  
+*   **Identificación:** Cédula de Ciudadanía N° 1.141.114.396  
 
-## Componentes de Terceros (Licencias Open Source)
+El Desarrollador retiene de manera ilimitada y exclusiva todos los derechos morales, patrimoniales, de copia (Copyright), marcas y patentes sobre el Software a nivel global.
 
-| Componente | Licencia | Uso en el sistema |
-|------------|----------|-------------------|
-| .NET 8 Runtime (Microsoft) | MIT License | Motor de ejecución |
-| Entity Framework Core | MIT License | ORM de base de datos |
-| MailKit / MimeKit | MIT License | Conexión IMAP Gmail |
-| PdfPig | Apache 2.0 | Extracción de texto PDF |
-| PdfSharpCore | MIT License | Fusión de PDFs |
-| PDFtoImage | MIT License | Conversión PDF a imagen |
-| Serilog | Apache 2.0 | Sistema de logging |
-| Lucide Icons (Frontend) | ISC License | Iconografía del panel |
-| OpenAI API | Términos de uso de OpenAI | Clasificación IA de facturas |
+---
 
-## Responsabilidad
+## 2. Concesión de Licencia de Uso a Terceros
 
-El área de Sistemas de JARB Salud no se hace responsable por:
-- Uso indebido de las credenciales de acceso al panel web.
-- Inserciones incorrectas en el ERP realizadas por usuarios autorizados.
-- Interrupciones del servicio debidas a caídas en los proveedores externos (OpenAI, Gmail).
+El Desarrollador otorga una licencia de uso de software bajo las siguientes condiciones específicas:
 
-**Versión del documento:** 1.0 — Abril 2026
+*   **Licenciatario Autorizado:** GRUPO EMPRESARIAL JARBSALUD IPS S.A.S.  
+*   **Carácter de la Licencia:** Comercial, No Exclusiva, Intransferible y de Ámbito de Operación Limitado a las sedes internas de JARBSALUD.  
+*   **Permiso de Uso:** JARBSALUD IPS S.A.S. está autorizada para ejecutar, operar y mantener el sistema instalado en sus servidores de producción local (`.90`) para optimizar el flujo de auditoría de sus cuentas médicas y ERP contable.
+*   **Prohibición de Transferencia:** Queda estrictamente prohibido al Licenciatario vender, sublicenciar, alquilar, arrendar, ceder o transferir de forma total o parcial el software, su código fuente o su derecho de uso a cualquier persona natural o jurídica ajena a GRUPO EMPRESARIAL JARBSALUD IPS S.A.S.
+
+---
+
+## 3. Reservas y Derechos de Comercialización Libre
+
+El Desarrollador (Juan Pablo González Moreno) se reserva expresamente todos los derechos de explotación económica comercial del producto, estando plenamente facultado para:
+
+1.  Vender, comercializar, transferir o arrendar licencias de este software a cualquier otra clínica, hospital, IPS, EPS, o entidad de salud a nivel nacional o internacional.
+2.  Desarrollar versiones derivadas, módulos adicionales, marcas blancas o redistribuciones basadas en este sistema.
+3.  Modificar la arquitectura, licenciamiento y precios para clientes externos sin requerir autorización previa de JARBSALUD IPS S.A.S.
+
+---
+
+## 4. Componentes de Terceros (Licencias Open Source)
+
+El sistema utiliza las siguientes librerías de código abierto para su funcionamiento, las cuales se rigen por sus propios términos de licencia:
+
+| Componente | Licencia | Uso en el Sistema |
+| :--- | :--- | :--- |
+| .NET 8 Runtime (Microsoft) | MIT License | Motor de ejecución del Backend |
+| Entity Framework Core | MIT License | ORM para Base de Datos (PostgreSQL & SQL Server) |
+| MailKit / MimeKit | MIT License | Conexión e integración IMAP con Gmail |
+| PdfPig | Apache 2.0 | Extracción nativa de texto en PDFs legibles |
+| PdfSharpCore | MIT License | Fusión y procesamiento visual de documentos PDF |
+| PDFtoImage | MIT License | Conversión de páginas PDF a imágenes JPG para visión |
+| Serilog | Apache 2.0 | Motor de logs estructurados persistentes |
+| Lucide Icons | ISC License | Biblioteca de iconos de la interfaz de usuario |
+| OpenAI API | Términos OpenAI | Clasificación mediante Modelos GPT-4 Turbo y Vision |
+
+---
+
+## 5. Exclusión de Garantías y Responsabilidad
+
+*   El software se entrega "tal cual" (as is), habiéndose validado y personalizado para los procesos de JARBSALUD IPS S.A.S.
+*   El Desarrollador no se hace responsable por pérdidas financieras resultantes de fallos en proveedores externos (como caídas en el servicio de OpenAI o Gmail).
+*   El Licenciatario es responsable exclusivo del resguardo y uso confidencial de las API Keys, credenciales de correo e inyecciones de datos en el ERP.
+
+---
+
+**© 2026, Juan Pablo González Moreno.** Todos los derechos reservados.

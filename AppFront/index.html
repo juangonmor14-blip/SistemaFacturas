@@ -887,6 +887,7 @@
 
             if (tab === 'facturas') loadAllFacturas();
             if (tab === 'correos') loadCorreos();
+            window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
         // ─── DASHBOARD ────────────────────────────────────────────────────────────
@@ -909,14 +910,14 @@
 
         function renderMetrics(s) {
             const cards = [
-                { label: 'Correos Procesados', value: s.totalCorreos, icon: 'mail-check', color: '#4F46E5', glow: '#4F46E5' },
-                { label: 'Facturas con Glosa', value: s.totalFacturas, icon: 'file-text', color: '#00D4FF', glow: '#00D4FF' },
-                { label: 'Ítems Glosados', value: s.totalGlosas, icon: 'list-checks', color: '#7C3AED', glow: '#7C3AED' },
-                { label: 'Total Glosado', value: fmt(s.montoGlosado), icon: 'trending-down', color: '#F97316', glow: '#F97316', mono: true },
-                { label: 'Total Facturado', value: fmt(s.montoFacturado), icon: 'dollar-sign', color: '#10B981', glow: '#10B981', mono: true },
+                { label: 'Correos Procesados', value: s.totalCorreos, icon: 'mail-check', color: '#4F46E5', glow: '#4F46E5', tab: 'correos' },
+                { label: 'Facturas con Glosa', value: s.totalFacturas, icon: 'file-text', color: '#00D4FF', glow: '#00D4FF', tab: 'facturas' },
+                { label: 'Ítems Glosados', value: s.totalGlosas, icon: 'list-checks', color: '#7C3AED', glow: '#7C3AED', tab: 'facturas' },
+                { label: 'Total Glosado', value: fmt(s.montoGlosado), icon: 'trending-down', color: '#F97316', glow: '#F97316', mono: true, tab: 'facturas' },
+                { label: 'Total Facturado', value: fmt(s.montoFacturado), icon: 'dollar-sign', color: '#10B981', glow: '#10B981', mono: true, tab: 'facturas' },
             ];
             document.getElementById('metrics-container').innerHTML = cards.map(c => `
-            <div class="metric-card">
+            <div class="metric-card" style="cursor:pointer" onclick="showTab('${c.tab}')">
                 <div class="glow" style="background:${c.glow}"></div>
                 <div class="metric-label">
                     ${c.label}

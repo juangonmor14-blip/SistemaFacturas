@@ -1,34 +1,33 @@
 # Manual de Arquitectura Técnica
 
 ## 1. Visión General del Sistema
-El **SistemaJARB V2.5** es una solución monolítica que sustituye la arquitectura de scripts aislados. Está diseñado para garantizar transaccionalidad, velocidad y control humano sobre la extracción de datos de IA.
+El **SistemaJARB V2.5.1** es una solución monolítica de nivel empresarial diseñada para garantizar transaccionalidad, velocidad y control humano sobre la extracción de datos realizada por Modelos de Inteligencia Artificial (LLM).
 
 ## 2. Componentes Principales
 
 ### 2.1. IMAP Worker Service (`GmailTriggerService.cs`)
-- **Propósito:** Conexión constante a un buzón de Gmail (`carterajarbsalud@gmail.com`).
-- **Flujo:** Extrae correos marcados como "No Leídos", descarga archivos PDF anexos y los envía al procesador.
-- **Resiliencia:** Implementa un patrón Try/Catch. Si la IA falla, revierte el flag del correo a "No Leído" para que no se pierda.
-- **Escalabilidad:** Procesamiento controlado por lotes mediante el parámetro `MaxEmailsPerCiclo`.
+- **Propósito:** Conexión persistente mediante protocolo IMAP a la cuenta de correo de la clínica (`carterajarbsalud@gmail.com`).
+- **Flujo:** Monitorea y extrae correos "No Leídos" enviados por las aseguradoras (EPS) registradas en la lista blanca, descarga soportes PDF y los envía al procesador.
+- **Resiliencia:** Si el procesamiento IA falla o se agotan los créditos, revierte el flag del correo a "No Leído" para asegurar que ningún documento se pierda.
 
 ### 2.2. Motor de IA (`PdfProcessorService.cs`)
-- **Flujo Primario (Texto):** Utiliza `PdfPig` para extraer texto nativo. Es ultrarrápido y consume pocos tokens de IA.
-- **Flujo Fallback (Visión):** Si el PDF es un documento escaneado, utiliza `SkiaSharp` para renderizar imágenes JPEG y emplea el modelo GPT-4 Vision.
-- **Prompting:** Utiliza un *System Prompt* estructurado que obliga a OpenAI a devolver un JSON con una estructura estricta (`FacturaJsonResult` y `GlosaJsonResult`).
+- **Flujo Primario (Texto Nacio):** Utiliza la librería `PdfPig` para extraer el texto directamente si el PDF es digital. Esto ahorra costes y reduce la latencia.
+- **Flujo Fallback (Visión/OCR):** Si la factura está escaneada o es una imagen, `SkiaSharp` rasteriza las páginas a formato de imagen para procesarlas con los modelos GPT-4 Vision de OpenAI.
+- **Prompting:** Aplica un prompt sistémico estricto que obliga a la IA a retornar un JSON tipado bajo la estructura del negocio (`FacturaJsonResult`).
 
 ### 2.3. Capa de Datos Transaccional (`PostgresFacturaService.cs` y `DashboardController.cs`)
-- **PostgreSQL (Staging):** Guarda la lectura pura de la IA en las tablas `facturas_glosa` y `motivos_glosa`. Funciona como área de cuarentena y almacén **persistente de consumo de tokens OpenAI**.
-- **SQL Server (ERP Producción):** Cuando el humano audita la factura desde la interfaz web, el sistema inyecta la cabecera en `T_Objeciones_EF` y los detalles en `T_Objeciones_Detalle_EF`.
-- **Sincronización de Red:** Tras la auditoría, el sistema monta automáticamente una ruta compartida (`\\192.168.0.242`) y guarda el PDF de soporte en una carpeta organizada por ID de Objeción, garantizando la trazabilidad documental para todo el hospital.
+- **PostgreSQL (Staging & Métricas):** Zona de cuarentena donde se almacena la lectura inicial e histórica de la IA (tablas `facturas_glosa` y `motivos_glosa`), y se rastrea el consumo acumulado y costo en USD de los tokens OpenAI.
+- **SQL Server (ERP Producción):** Al validar o crear una objeción en la interfaz web, el sistema inserta registros contables directos en las tablas del ERP (`T_Objeciones_EF` y `T_Objeciones_Detalle_EF`).
+- **Sincronización de Red:** Al insertar una objeción, monta de forma automática la ruta compartida (`\\192.168.0.242\compartida`) mediante credenciales de red y copia los soportes PDF organizados por código para garantizar el soporte documental.
 
-### 2.4. Frontend / UI (`index.html` y APIs REST)
-- Desarrollado como SPA (Single Page Application) servida desde `wwwroot`.
-- **APIs:** 
-  - `GET /api/dashboard/stats`: Estadísticas en tiempo real.
-  - `GET /api/glosas`: Listado de facturas.
-  - `POST /api/dashboard/facturas/{codigo}/estado`: Valida una factura o dispara la inserción en SQL Server.
+### 2.4. Frontend / SPA Interactivo (`index.html`)
+- Desarrollado como Single Page Application (SPA) con diseño Glassmorphism responsivo y animaciones fluidas.
+- **Controlador de Navegación (`showTab`):** Organiza el panel en cuatro módulos funcionales (`dashboard`, `facturas`, `correos`, `health`). Incluye reinicio de scroll (`window.scrollTo`) para una navegación veloz.
+- **Tarjetas Métricas Clicables:** Todas las métricas del panel principal actúan como accesos rápidos e interactivos que redirigen a su respectiva pestaña de detalle (ej. "Correos Procesados" redirige a Remitentes).
 
-## 3. Diagrama de Flujo (Conceptos)
+---
+
+## 3. Diagrama de Flujo del Sistema
 ```
 [Gmail (IMAP)] ---> [Worker Service (C#)] ---> [PdfPig / SkiaSharp]
                                                      |
@@ -42,14 +41,11 @@ El **SistemaJARB V2.5** es una solución monolítica que sustituye la arquitectu
         +---> [Red Compartida \\192.168.0.242] ---> Backup Documental Soportes
 ```
 
-## 4. Documentación de API (Endpoints Clave)
+---
 
-Todas las APIs están bajo el prefijo `/api` y son documentadas automáticamente por Swagger si se ejecuta en modo Desarrollo (`/swagger`).
+## 4. Documentación de Endpoints Clave
 
-* **`GET /api/dashboard/health`**
-  Retorna métricas de RAM, Uptime, tiempo IA y **consumo persistente de Tokens OpenAI** en tiempo real.
-* **`POST /api/dashboard/facturas/{codigo}/estado`**
-  *Body:* `{ "estado": "Aprobado" }`
-  Dispara la validación transaccional e inserción hacia el ERP.
-* **`POST /api/worker/start` / `stop`**
-  Controla el hilo de ejecución del Worker Service para pausar o reactivar la lectura de correos.
+*   **`GET /api/dashboard/stats`**: Retorna el resumen del procesamiento (correos leídos, montos totales, tokens gastados).
+*   **`GET /api/dashboard/health`**: Estado de rendimiento en tiempo real (RAM del servidor, uptime, alertas de error y desglose financiero de OpenAI).
+*   **`POST /api/dashboard/facturas/{codigo}/estado`**: Registra la decisión del auditor (Validar limpia, Crear Glosa o Devolución). Realiza la inyección contable y copia de archivos a la red compartida.
+*   **`POST /api/worker/start` / `stop`**: Arranca o detiene el hilo del worker que monitorea el correo electrónico.

@@ -150,6 +150,10 @@
         .chart-container{height:250px;width:100%;margin-top:1rem}
         .copy-btn{cursor:pointer;opacity:0.5;transition:opacity 0.2s}
         .copy-btn:hover{opacity:1;color:var(--accent)}
+        
+        /* TABS CONTROLLER */
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
     </style>
 </head>
 <body>
@@ -578,11 +582,18 @@
         document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
         document.getElementById('tab-'+tab).classList.add('active');
         document.getElementById('nav-'+tab).classList.add('active');
-        const t={dashboard:['Dashboard','Resumen general del procesamiento IA'],facturas:['Facturas','Histórico completo de facturas procesadas'],correos:['Remitentes','Aseguradoras habilitadas']};
+        const t={
+            dashboard:['Dashboard','Resumen general del procesamiento IA'],
+            facturas:['Facturas','Histórico completo de facturas procesadas'],
+            correos:['Remitentes','Aseguradoras habilitadas'],
+            health:['Rendimiento e IA','Métricas y rendimiento de la Inteligencia Artificial']
+        };
         document.getElementById('page-title').textContent=t[tab][0];
         document.getElementById('page-sub').textContent=t[tab][1];
         if(tab==='facturas')loadAllFacturas();
         if(tab==='correos')loadCorreos();
+        if(tab==='health')loadHealth();
+        window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     // â”€â”€ WORKER CONTROL â”€â”€
@@ -655,16 +666,16 @@
 
     function renderMetrics(s) {
         const cards = [
-            {label:'Correos Procesados',value:s.totalCorreos,icon:'mail-check',color:'#4F46E5'},
-            {label:'Facturas con Glosa',value:s.totalFacturas,icon:'file-text',color:'#00D4FF'},
-            {label:'Átems Glosados',value:s.totalGlosas,icon:'list-checks',color:'#7C3AED'},
-            {label:'Extracción Texto (Normal)',value:s.pdfNormal,icon:'type',color:'#10B981'},
-            {label:'Extracción Escáner (Visión)',value:s.pdfFallback,icon:'eye',color:'#F59E0B'},
-            {label:'Total Glosado',value:fmt(s.montoGlosado),icon:'trending-down',color:'#F97316',mono:true},
-            {label:'Total Facturado',value:fmt(s.montoFacturado),icon:'dollar-sign',color:'#10B981',mono:true},
+            {label:'Correos Procesados',value:s.totalCorreos,icon:'mail-check',color:'#4F46E5',tab:'correos'},
+            {label:'Facturas con Glosa',value:s.totalFacturas,icon:'file-text',color:'#00D4FF',tab:'facturas'},
+            {label:'Ítems Glosados',value:s.totalGlosas,icon:'list-checks',color:'#7C3AED',tab:'facturas'},
+            {label:'Extracción Texto (Normal)',value:s.pdfNormal,icon:'type',color:'#10B981',tab:'health'},
+            {label:'Extracción Escáner (Visión)',value:s.pdfFallback,icon:'eye',color:'#F59E0B',tab:'health'},
+            {label:'Total Glosado',value:fmt(s.montoGlosado),icon:'trending-down',color:'#F97316',mono:true,tab:'facturas'},
+            {label:'Total Facturado',value:fmt(s.montoFacturado),icon:'dollar-sign',color:'#10B981',mono:true,tab:'facturas'},
         ];
         document.getElementById('metrics-container').innerHTML = cards.map(c=>`
-            <div class="metric-card">
+            <div class="metric-card" style="cursor:pointer" onclick="showTab('${c.tab}')">
                 <div class="glow" style="background:${c.color}"></div>
                 <div class="metric-label">${c.label}<div class="metric-icon" style="background:${c.color}18;color:${c.color}"><i data-lucide="${c.icon}"></i></div></div>
                 <div class="metric-value ${c.mono?'mono':''}" style="color:${c.color};font-size:${c.mono?'1.5rem':'2.2rem'}">${c.value}</div>

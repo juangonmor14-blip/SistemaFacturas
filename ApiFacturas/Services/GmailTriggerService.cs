@@ -124,9 +124,8 @@ public class GmailTriggerService : BackgroundService
 
                 if (!isAuthorized)
                 {
-                    _logger.LogInformation("Remitente no habilitado en DB: {Sender}", senderEmail);
-                    await inbox.AddFlagsAsync(uid, MessageFlags.Seen, true, stoppingToken);
-                    continue;
+                    _logger.LogInformation("Remitente no habilitado, se omite sin marcar como leído: {Sender}", senderEmail);
+                    continue; // NO marcar como leído — debe quedar sin leer para procesarlo si se habilita después
                 }
 
                 _logger.LogInformation("Procesando correo autorizado del remitente '{Sender}'", senderEmail);
@@ -138,8 +137,8 @@ public class GmailTriggerService : BackgroundService
 
                 if (!pdfAttachments.Any())
                 {
-                    if (markAsRead) await inbox.AddFlagsAsync(uid, MessageFlags.Seen, true, stoppingToken);
-                    continue;
+                    _logger.LogInformation("Correo de '{Sender}' sin adjunto PDF, se omite sin marcar como leído.", senderEmail);
+                    continue; // NO marcar como leído — puede llegar el PDF en otro correo
                 }
 
                 var timestamp = DateTime.Now;

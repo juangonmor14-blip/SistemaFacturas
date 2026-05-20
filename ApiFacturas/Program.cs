@@ -63,7 +63,7 @@ public class Program
 
             // Registrar el Worker de correos como Singleton y HostedService
             builder.Services.AddSingleton<GmailTriggerService>();
-            // builder.Services.AddHostedService(p => p.GetRequiredService<GmailTriggerService>());
+            builder.Services.AddHostedService(p => p.GetRequiredService<GmailTriggerService>());
 
             var app = builder.Build();
 
@@ -92,18 +92,25 @@ public class Program
             app.UseAuthorization();
             app.MapControllers();
 
-            var url = "http://localhost:5117";
+            // Detectar si corremos bajo IIS (la URL la controla el servidor web externo)
+            var bajóIIS = app.Environment.IsProduction() &&
+                          !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_IIS_HTTPAUTH"));
 
-            Log.Information("API + Worker escuchando en {Url}", url);
-            Log.Information("Dashboard disponible en {Url}", url);
+            var url = bajóIIS ? null : "http://localhost:5117";
 
-            // Abrir el navegador automáticamente
-            try
+            Log.Information("API + Worker escuchando en {Url}", url ?? "(gestionado por IIS)");
+            Log.Information("Dashboard disponible en {Url}", url ?? "(gestionado por IIS)");
+
+            // Abrir el navegador solo en desarrollo, no en el servidor
+            if (url != null && app.Environment.IsDevelopment())
             {
-                if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-                    Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+                try
+                {
+                    if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+                }
+                catch { /* No es crítico */ }
             }
-            catch { /* No es crítico */ }
 
             using (var scope = app.Services.CreateScope())
             {
@@ -123,7 +130,11 @@ public class Program
             SystemHealthMonitor.SetSaldoInicial(saldoInicial);
             Log.Information("Saldo inicial OpenAI configurado: ${Saldo} USD", saldoInicial);
 
-            app.Run(url);
+            // Si url es null (IIS), app.Run() sin parámetro deja que IIS controle la URL
+            if (url != null)
+                app.Run(url);
+            else
+                app.Run();
         }
         catch (Exception ex)
         {
