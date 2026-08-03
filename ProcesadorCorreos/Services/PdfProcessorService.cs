@@ -39,7 +39,7 @@ public class PdfProcessorService
         try
         {
             var apiKey = _configuration["OpenAISettings:ApiKey"];
-            var model = _configuration["OpenAISettings:Model"] ?? "gpt-4-turbo";
+            var model = _configuration["OpenAISettings:Model"] ?? "gpt-4o";
             
             if (string.IsNullOrEmpty(apiKey))
             {
@@ -63,7 +63,8 @@ public class PdfProcessorService
             }
 
             // 3. Llamar a gpt-4-turbo con prompt SOAT
-            var promptResult = await CallChatCompletionsAsync(httpClient, model, pdfText);
+            var optimizedText = CleanAndOptimizeText(pdfText);
+            var promptResult = await CallChatCompletionsAsync(httpClient, model, optimizedText);
             
             // 4. Limpieza del JSON
             if (string.IsNullOrEmpty(promptResult))
@@ -210,21 +211,84 @@ Ignora detalles innecesarios. DEBES generar un resultado MÍNIMO Y ESTRICTO en l
         };
 
         var jsonPayload = JsonSerializer.Serialize(payload);
-        using var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+        int maxRetries = 5;
+        int delayMs = 3000;
 
-        var response = await httpClient.PostAsync("https://api.openai.com/v1/chat/completions", content);
-
-        if (!response.IsSuccessStatusCode)
+        for (int i = 0; i < maxRetries; i++)
         {
+            using var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+            var response = await httpClient.PostAsync("https://api.openai.com/v1/chat/completions", content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var responseString = await response.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(responseString);
+                var messageContent = doc.RootElement.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString();
+                return messageContent ?? string.Empty;
+            }
+
             var err = await response.Content.ReadAsStringAsync();
-            throw new Exception($"Error de OpenAI: {response.StatusCode} - {err}");
+            bool isRateLimit = response.StatusCode == System.Net.HttpStatusCode.TooManyRequests || err.Contains("rate_limit_exceeded");
+
+            if (isRateLimit && i < maxRetries - 1)
+            {
+                int waitMs = delayMs * (int)Math.Pow(2, i);
+                var match = System.Text.RegularExpressions.Regex.Match(err, @"try again in\s+([\d\.]+)(ms|s)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                if (match.Success)
+                {
+                    if (double.TryParse(match.Groups[1].Value, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double val))
+                    {
+                        var unit = match.Groups[2].Value.ToLower();
+                        waitMs = (int)(unit == "s" ? val * 1000 : val);
+                        waitMs += 1500;
+                    }
+                }
+                _logger.LogWarning("Límite de tasa de OpenAI alcanzado (429). Reintentando en {Wait} ms (Intento {Intento} de {Max}). Detalle: {Err}", waitMs, i + 1, maxRetries, err);
+                await Task.Delay(waitMs);
+            }
+            else
+            {
+                throw new Exception($"Error de OpenAI: {response.StatusCode} - {err}");
+            }
         }
 
-        var responseString = await response.Content.ReadAsStringAsync();
-        using var doc = JsonDocument.Parse(responseString);
-        var messageContent = doc.RootElement.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString();
+        throw new Exception("Límite de reintentos excedido para la API de OpenAI.");
+    }
 
-        return messageContent ?? string.Empty;
+    private string CleanAndOptimizeText(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+
+        var lines = text.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
+        var cleanLines = new List<string>();
+
+        foreach (var line in lines)
+        {
+            var trimmed = line.Trim();
+            if (string.IsNullOrEmpty(trimmed)) continue;
+            
+            // Omitir líneas de separadores largos
+            if (trimmed.Length > 5 && trimmed.All(c => c == '-' || c == '=' || c == '_' || c == '*' || c == '.'))
+                continue;
+
+            // Reducir espacios múltiples
+            trimmed = System.Text.RegularExpressions.Regex.Replace(trimmed, @"\s+", " ");
+            cleanLines.Add(trimmed);
+        }
+
+        var result = string.Join("\n", cleanLines);
+
+        // Si supera 60k caracteres (~20k tokens), truncamos preservando inicio y fin
+        if (result.Length > 60000)
+        {
+            _logger.LogWarning("El texto extraído del PDF es muy grande ({Original} chars). Comprimiendo...", result.Length);
+            var halfLimit = 30000;
+            var headerPart = result.Substring(0, halfLimit);
+            var footerPart = result.Substring(result.Length - halfLimit);
+            result = $"{headerPart}\n\n[... TEXTO INTERMEDIO OMITIDO POR TAMAÑO DE LÍMITE DE TASA ...]\n\n{footerPart}";
+        }
+
+        return result;
     }
 
     private string ExtractTextFromPdf(string pdfPath)

@@ -23,7 +23,8 @@ public class FacturaPostgresService
         string idCorreo,
         string correoOrigen,
         string rutaPdf,
-        List<FacturaJsonResult> facturasList)
+        List<FacturaJsonResult> facturasList,
+        DateTime? fechaCorreo = null)
     {
         using var transaction = await _pgContext.Database.BeginTransactionAsync();
         try
@@ -32,11 +33,50 @@ public class FacturaPostgresService
             {
                 string prefix = new string(facJson.codigo_factura.TakeWhile(char.IsLetter).ToArray());
 
+                var itemsSum = facJson.glosas?.Sum(g => g.valor_objetado) ?? 0;
+                var valorGlosado = facJson.valor_glosado;
+
+                // ── VALIDACIÓN DEFENSIVA MULTI-FUENTE ────────────────────────────────────
+                // Problema: en PDFs multi-factura de 25+ páginas procesados en chunks de 8,
+                // la IA puede ver solo ALGUNOS ítems (chunk 1) y reportar un valor parcial
+                // (ej: $1,164,540) cuando el real es mayor (ej: $1,709,244).
+                // La condición anterior (solo si valorGlosado==0) no atrapaba este caso.
+                //
+                // Solución: SIEMPRE tomar el MÁXIMO entre las tres fuentes de verdad:
+                //   1. itemsSum:      suma de ítems individuales extraídos por la IA
+                //   2. valorGlosado:  valor_glosado reportado directamente por la IA
+                //   3. diferenciaPago: total_valor_factura - valor_pagado (siempre exacto)
+                //
+                // Caso FEL146260: AI=$1,164,540, diferencia=$13,022,072-$11,312,828=$1,709,244
+                //                 → Math.Max gana con $1,709,244 ✓
+                decimal diferenciaPago = 0;
+                if (facJson.valor_pagado > 0
+                    && facJson.total_valor_factura > 0
+                    && facJson.total_valor_factura > facJson.valor_pagado)
+                {
+                    var diff = facJson.total_valor_factura - facJson.valor_pagado;
+                    // Umbral $500 para ignorar diferencias de redondeo
+                    if (diff >= 500)
+                        diferenciaPago = diff;
+                }
+
+                var valorFinal = new[] { itemsSum, valorGlosado, diferenciaPago }.Max();
+
+                if (valorFinal != valorGlosado)
+                {
+                    _logger.LogWarning(
+                        "[VALIDACIÓN DEFENSIVA] Factura {Codigo}: corrigiendo valor_glosado. " +
+                        "IA={Ai:N0} | itemsSum={Items:N0} | diferenciaPago={Dif:N0} | FINAL={Final:N0}",
+                        facJson.codigo_factura, valorGlosado, itemsSum, diferenciaPago, valorFinal);
+                }
+                valorGlosado = valorFinal;
+                // ────────────────────────────────────────────────────────────────────────
+
                 var facturaDb = new FacturaGlosa
                 {
                     CodigoFactura = facJson.codigo_factura,
                     PrefijoFactura = prefix,
-                    ValorTotalGlosado = facJson.glosas?.Sum(g => g.valor_objetado) ?? 0,
+                    ValorTotalGlosado = valorGlosado,
                     TotalValorFactura = facJson.total_valor_factura,
                     HojaInicio = facJson.hoja_inicio,
                     HojaFin = facJson.hoja_fin,
@@ -44,7 +84,7 @@ public class FacturaPostgresService
                     CorreoOrigen = correoOrigen,
                     RutaPdf = rutaPdf,
                     IdCorreo = idCorreo,
-                    FechaCreacion = DateTime.UtcNow,
+                    FechaCreacion = fechaCorreo?.ToUniversalTime() ?? DateTime.UtcNow,
                     EstadoAuditoria = "Pendiente"
                 };
 
@@ -108,13 +148,60 @@ public class FacturaPostgresService
             await _pgContext.SaveChangesAsync();
         } catch { }
     }
+
+    /// <summary>
+    /// Persiste el costo y métricas de una llamada a OpenAI por PDF procesado.
+    /// Tarifa gpt-4o: $2.50/1M tokens entrada, $10.00/1M tokens salida.
+    /// </summary>
+    public async Task GuardarAuditCostoAsync(AuditCostoOperacion auditoria)
+    {
+        try
+        {
+            // Calcular costo USD según tarifas gpt-4o
+            const decimal tarifaEntrada = 2.50m / 1_000_000m;
+            const decimal tarifaSalida  = 10.00m / 1_000_000m;
+            auditoria.CostoUsd = (auditoria.TokensEntrada * tarifaEntrada)
+                                + (auditoria.TokensSalida  * tarifaSalida);
+
+            _pgContext.AuditCostos.Add(auditoria);
+            await _pgContext.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning("No se pudo guardar audit_costos_operacion: {Msg}", ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// Persiste las métricas de un ciclo completo del worker IMAP.
+    /// </summary>
+    public async Task GuardarAuditCicloWorkerAsync(AuditRendimientoWorker ciclo)
+    {
+        try
+        {
+            _pgContext.AuditRendimientoWorker.Add(ciclo);
+            await _pgContext.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning("No se pudo guardar audit_rendimiento_worker: {Msg}", ex.Message);
+        }
+    }
 }
+
 
 // DTOs para deserializar la respuesta de OpenAI
 public class FacturaJsonResult
 {
     public string codigo_factura { get; set; } = string.Empty;
+    public decimal valor_glosado { get; set; }
     public decimal total_valor_factura { get; set; }
+    /// <summary>
+    /// Valor pagado / aceptado / liquidado por la aseguradora.
+    /// Se usa como validación defensiva: si valor_glosado == 0 pero
+    /// total_valor_factura > valor_pagado, la diferencia se asigna como glosa.
+    /// </summary>
+    public decimal valor_pagado { get; set; }
     public int? hoja_inicio { get; set; }
     public int? hoja_fin { get; set; }
     public string? empresa_objecion { get; set; }

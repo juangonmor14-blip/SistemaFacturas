@@ -56,6 +56,15 @@ public class AuthController : ControllerBase
             new Claim(ClaimTypes.NameIdentifier, funcionario.Cod_Funcionario.ToString())
         };
 
+        if (request.Usuario.ToLower() == "juanp002")
+        {
+            claims.Add(new Claim(ClaimTypes.Role, "Admin"));
+        }
+        else
+        {
+            claims.Add(new Claim(ClaimTypes.Role, "Auditor"));
+        }
+
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
         var authProperties = new AuthenticationProperties
@@ -87,7 +96,8 @@ public class AuthController : ControllerBase
             return Ok(new { 
                 authenticated = true, 
                 usuario = User.Identity.Name,
-                codFuncionario = User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                codFuncionario = User.FindFirst(ClaimTypes.NameIdentifier)?.Value,
+                rol = User.FindFirst(ClaimTypes.Role)?.Value ?? "Auditor"
             });
         }
         

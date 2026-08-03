@@ -24,7 +24,6 @@ public class MotivoGlosa
     public decimal ValorObjetado { get; set; }
 
     [Column("motivo")]
-    [StringLength(500)]
     public string? Motivo { get; set; }
 
     [Column("motivos")]

@@ -1,0 +1,208 @@
+﻿--- INICIO PÁGINA 1 ---
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 19075 Antibiograma 0.00%   $ 47.500,00        $ 0,00   $ 47.500,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 19290 suero, orina y otros 0.00%   $ 21.900,00        $ 0,00   $ 21.900,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 19308 Cultivo para anaerobios 0.00%  $ 101.500,00        $ 0,00  $ 101.500,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 19353 Embarazo, prueba cualitativa por (RIA,
+ELISA o en placa monoclonal)
+100.00%   $ 73.900,00   $ 73.900,00        $ 0,00
+Observación: Se glosa en función a 6.08, por la cantidad: 1, por el valor de 73900 debido a: No se considera pertinente la solicitud de prueba de embarazo a
+víctima de accidente de tránsito en donde no se hace mención en historia clínica de sospecha de embarazo o FUR (fecha ultima regla) dudosa.
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 19497 Gram, tinción y lectura (cualquier muestra) 0.00%   $ 19.600,00        $ 0,00   $ 19.600,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 19749 Nitrógeno uréico 100.00%   $ 18.300,00   $ 18.300,00        $ 0,00
+Observación: Se glosa en función a 6.08, por la cantidad: 1, por el valor de 18300 debido a: : no se considera pertinente la solicitud de urea nitrogeno uréico , toda
+vez que el paciente no tiene documentada ninguna patología previa que afecte la función renal, con la creatinina se puede verificar la función renal actual
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+10 21101 Mano, dedos, puño (muñeca), codo, pie, 
+clavícula, antebrazo, cuello de pie 
+(tobillo), edad ósea (carpograma),
+calcáneo
+80.00%  $ 770.000,00  $ 616.000,00  $ 154.000,00
+Observación: Se glosa en función a 6.08, por la cantidad: 8, por el valor de 616.000 debido a: No se considera soportada la realización de radiografía de Mano,
+dedos, puño, codo, pie, clavícula, antebrazo, cuello de pie (tobillo), edad ósea (carpograma), calcáneo , teniendo en cuenta que en las notas médicas de ingreso
+no se describen lesiones a ese nivel que sugieran lesión en esta región y no hay correlación clínica de los signos y síntomas que soporten esta ayuda diagnóstica
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+3 21102 Brazo, pierna, rodilla, fémur, hombro,
+omoplato
+0.00%  $ 299.700,00        $ 0,00  $ 299.700,00
+Nro Radicado N4326BG258071 Reconsideracion Siniestro SISE 411062 Nro Factura FEL148842
+Amparo
+Gastos Médicos -
+Quirúrgicos,
+Farmacéuticos y
+Hospitalarios
+Fecha Siniestro 11/06/2026 Fecha Aviso 26/06/2026 Fecha recepción 30/06/2026
+Fecha formalización 30/06/2026 Fecha liquidación 06/07/2026 Vigencia desde 11/06/2026 hasta 19/06/2026
+Poliza 4308007048952000 Nro Interno 28463133
+Id tomador Nombre tomador
+Id beneficiario Nombre
+beneficiario
+Id accidentado CC 1024489126 Nombre
+accidentado ORTIZ LINARES SHARON
+Id reclamante 900829069-1 Nombre
+reclamante GRUPO EMPRESARIAL JARBSALUD IPS SAS
+Diagnosticos Gastos Médicos - Quirúrgicos, Farmacéuticos y Hospitalarios Código ciudad 001 Sucursal
+Antes de imprimir, piense en su compromiso con el MEDIO AMBIENTE... Activa IT, ya está comprometido...
+En caso de presentarse cualquier inquietud, favor dirigirse a la Subgerencia Indemnizaciones Soat y AP al
+correo electrónico carterasoat @previsora.gov.co
+Liquidación de reclamaciones
+Previsora Seguros SOAT 9578461
+No.   Egreso
+--- FIN PÁGINA 1 ---
+
+--- INICIO PÁGINA 2 ---
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 21602 Portátiles con fluoroscopia y/o
+intensificador de imagen (practicado en
+quirófanos); al valor del estudio, agregar:
+0.00%  $ 232.100,00        $ 0,00  $ 232.100,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 21716 Extremidades y articulaciones 0.00%  $ 651.600,00        $ 0,00  $ 651.600,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 31201 Imagen y doppler pulsado espectral
+(DÚPLEX SCANNING), de: arterias
+carótidas, arterias vertebrales, arterias
+axilares y humerales, aorta abdominal,
+tronco celíaco, arterias ilíacas, arterias
+renales, arterias mesentéricas, arterias
+femorales y poplítea, arteria de piernas,
+venas yugulares internas, venas axilares 
+y humerales, vena cava inferior, vena
+aorta, venas ilíacas, venas renales, venas
+femorales iliopoplíteas, venas profundas
+de pierna, mapeo de venas superficiales
+de MM.II, mapeo d(...)
+100.00%  $ 749.710,00  $ 749.710,00        $ 0,00
+Observación: Se glosa en función a 6.08, por la cantidad: 1, por el valor de 749710 debido a: : No pertinente la realización de dúplex arterial o venoso ya que la
+historia clínica no esta descrito Los síntomas de la insuficiencia arterial aguda y venosa como dolor y palidez. El dolor es intenso y constante, localizándose en los
+grupos musculares por debajo de la obstrucción, siendo más intenso en los músculos localizados más distalmente ni alteraciones sensoriales secundarias a
+neuropatía isquémica, enmascarando el dolor apareciendo parestesias fundamentalmente. La piel de la porción distal a la oclusión no esta de color blanco y céreo
+inicialmente, con aspecto cadavérico y El grado de anestesia y parálisis motora de una extremidad constituye un buen indicador de anoxia tisular, teniendo una
+relación proporcional con el pronóstico final y no esta presente
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 37206 Inmovilización miembro superior o inferior
+total o parcial
+0.12%   $ 86.000,00      $ 100,00   $ 85.900,00
+Observación: Preglosa Técnica por Proceso, diferencia de valor en código 37206
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39202 Derechos de sala para curaciones 0.00%   $ 32.500,00        $ 0,00   $ 32.500,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39221 Derechos de sala de yesos 14.91%  $ 124.100,00   $ 18.500,00  $ 105.600,00
+Observación: Preglosa Técnica por Proceso, diferencia de valor en código 39221
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 2021DM-0024472 MULETAS PAR 17.22%  $ 151.000,00   $ 26.000,00  $ 125.000,00
+Observación: Se glosa en función a 2.06, por la cantidad: 1, por el valor de 26.000 debido a: Los valores que vienen relacionados yo justificados en los soportes
+de la factura presenta diferencias significativas respecto de los valores de distribución, venta yo comercialización para dispositivos médicos de las compañías que
+producen con estándares de calidad superior . En atención a lo anterior, el valor comercial para muletas es de 125000
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+7 38122 Habitación bipersonal 0.03% $ 2.685.200,00      $ 700,00 $ 2.684.500,00
+Observación: Preglosa Técnica por Proceso, diferencia de valor en código 38122
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39300 Materiales de curación por complicaciones
+intrahospitalarias
+0.00%   $ 85.000,00        $ 0,00   $ 85.000,00
+Antes de imprimir, piense en su compromiso con el MEDIO AMBIENTE... Activa IT, ya está comprometido...
+En caso de presentarse cualquier inquietud, favor dirigirse a la Subgerencia Indemnizaciones Soat y AP al
+correo electrónico carterasoat @previsora.gov.co
+Liquidación de reclamaciones
+Previsora Seguros SOAT 9578461
+No.   Egreso
+--- FIN PÁGINA 2 ---
+
+--- INICIO PÁGINA 3 ---
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 77702 MATAERIALES E INSUMOS 8.33%  $ 636.532,00   $ 53.022,00  $ 583.510,00
+Observación: Se glosa en función a 5.06, por la cantidad: 1, por el valor de 53.022 debido a: 1) Los valores que vienen relacionados yo justificados en los
+soportes de la factura presenta diferencias significativas respecto de los valores de distribución, venta yo comercialización para dispositivos médicos de las
+compañías que producen con estándares de calidad superior . En atención a lo anterior, el valor comercial para buretrol es de 6000,humidificador es de 14000. 2)
+La vaselina no se factura de acuerdo con el articulo 49,55,57 del decreto 2423 de 1996anexo técnico 1 del decreto 780 de 2016
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 77701 Medicamentos 20.48%  $ 934.178,00  $ 191.360,00  $ 742.818,00
+Observación: Se glosa en función a 2.07, por la cantidad: 1, por el valor de 191.360 debido a: los valores que vienen relacionados yo justificados en los soportes ,
+presentan diferencias significativas respecto de los valores de distribución, venta o comercialización del mercado para la fecha de suministro del medicamento. En
+atención a lo anterior, el valor para cloruro de sodio x 500 ml es de 4000 , Valor cefazolina es de 6000
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 13500 Drenaje, curetaje, secuestrectomía, de
+tibia o peroné
+0%        $ 0,00        $ 0,00        $ 0,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39007 13500 - HONORARIOS MEDICOS Grupo
+09
+0.02%  $ 582.500,00      $ 100,00  $ 582.400,00
+Observación: Preglosa Técnica por Proceso, diferencia de valor en código 39007
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39109 13500 - ANESTESIA Grupo 11 0.00%  $ 333.000,00        $ 0,00  $ 333.000,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39211 DERECHO SALA Grupo  09 0.00%  $ 963.400,00        $ 0,00  $ 963.400,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39303 MATERIALES GRUPOS  10 - 11 - 12 - 13 0.00%  $ 452.800,00        $ 0,00  $ 452.800,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39120 AYUDANTIA Grupo  09 0.00%  $ 159.200,00        $ 0,00  $ 159.200,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 13581 Osteosíntesis de luxo fractura o fractura
+cuello pie
+0%        $ 0,00        $ 0,00        $ 0,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39009 13581 - HONORARIOS MEDICOS Grupo
+11
+0.00%  $ 804.100,00        $ 0,00  $ 804.100,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39109 13581 - ANESTESIA Grupo 11 0.02%  $ 460.200,00      $ 100,00  $ 460.100,00
+Observación: Preglosa Técnica por Proceso, diferencia de valor en código 39109
+Antes de imprimir, piense en su compromiso con el MEDIO AMBIENTE... Activa IT, ya está comprometido...
+En caso de presentarse cualquier inquietud, favor dirigirse a la Subgerencia Indemnizaciones Soat y AP al
+correo electrónico carterasoat @previsora.gov.co
+Liquidación de reclamaciones
+Previsora Seguros SOAT 9578461
+No.   Egreso
+--- FIN PÁGINA 3 ---
+
+--- INICIO PÁGINA 4 ---
+Miguel Angel Valois
+VICEPRESIDENTE DE INDEMNIZACIONES
+SOAT, VIDA Y AP
+Revisó: Diana del Pilar Manchola Delgado
+Coordinador Médico UT Previsora
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39213 13581 - DERECHO SALA Grupo  11 0.00% $ 1.367.200,00        $ 0,00 $ 1.367.200,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39304 13581 - MATERIALES GRUPOS  10 - 11 -
+12 - 13
+0.00%  $ 717.600,00        $ 0,00  $ 717.600,00
+Observación:
+Cant. Código Procedimiento % Cobrado Objecion Liquidado
+1 39122 13581 - AYUDANTIA Grupo  11 0.09%  $ 220.800,00      $ 200,00  $ 220.600,00
+Observación: Preglosa Técnica por Proceso, diferencia de valor en código 39122
+1002 Objeción $ 1.747.992,00
+9023 Pago neto $ 12.033.128,00
+VTC Valor total cobrado $ 13.781.120,00
+Antes de imprimir, piense en su compromiso con el MEDIO AMBIENTE... Activa IT, ya está comprometido...
+En caso de presentarse cualquier inquietud, favor dirigirse a la Subgerencia Indemnizaciones Soat y AP al
+correo electrónico carterasoat @previsora.gov.co
+Liquidación de reclamaciones
+Previsora Seguros SOAT 9578461
+No.   Egreso
+--- FIN PÁGINA 4 ---
+

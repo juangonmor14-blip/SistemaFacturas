@@ -13,6 +13,8 @@ public class PostgresDbContext : DbContext
     public DbSet<FacturaGlosa> FacturasGlosa { get; set; } = null!;
     public DbSet<MotivoGlosa> MotivosGlosa { get; set; } = null!;
     public DbSet<SistemaMetrica> SistemaMetricas { get; set; } = null!;
+    public DbSet<AuditCostoOperacion> AuditCostos { get; set; } = null!;
+    public DbSet<AuditRendimientoWorker> AuditRendimientoWorker { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

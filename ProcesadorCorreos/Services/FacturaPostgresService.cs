@@ -33,12 +33,15 @@ public class FacturaPostgresService
                 // Determinar el prefijo extrayendo las primeras letras (ej. FEL, FFE)
                 string prefix = new string(facJson.codigo_factura.TakeWhile(char.IsLetter).ToArray());
 
+                var itemsSum = facJson.glosas?.Sum(g => g.valor_objetado) ?? 0;
+                var valorGlosado = facJson.valor_glosado;
+
                 // Fase 1: Insertar en facturas_glosa
                 var facturaDb = new FacturaGlosa
                 {
                     CodigoFactura = facJson.codigo_factura,
                     PrefijoFactura = prefix,
-                    ValorTotalGlosado = facJson.glosas?.Sum(g => g.valor_objetado) ?? 0,
+                    ValorTotalGlosado = Math.Max(itemsSum, valorGlosado),
                     TotalValorFactura = facJson.total_valor_factura,
                     HojaInicio = facJson.hoja_inicio,
                     HojaFin = facJson.hoja_fin,
@@ -91,6 +94,7 @@ public class FacturaPostgresService
 public class FacturaJsonResult
 {
     public string codigo_factura { get; set; } = string.Empty;
+    public decimal valor_glosado { get; set; }
     public decimal total_valor_factura { get; set; }
     public int? hoja_inicio { get; set; }
     public int? hoja_fin { get; set; }

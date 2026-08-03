@@ -1,7 +1,5 @@
 using System;
-using Microsoft.Extensions.Configuration;
 using Npgsql;
-using System.IO;
 
 namespace SqlTest
 {
@@ -9,32 +7,19 @@ namespace SqlTest
     {
         static void Main(string[] args)
         {
-            var config = new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile(@"c:\SistemaFacturas\ApiFacturas\appsettings.json", optional: false)
-                .Build();
-
-            string pgConn = config.GetConnectionString("DefaultConnection") ?? "";
-            
-            using var conn = new NpgsqlConnection(pgConn);
-            conn.Open();
-            
-            Console.WriteLine("Buscando significado del código 9901 en la base de datos...");
-            using var cmd = new NpgsqlCommand(@"
-                SELECT DISTINCT codigo_detalle_obje, motivo 
-                FROM motivos_glosa 
-                WHERE codigo_detalle_obje LIKE '%9901%' 
-                LIMIT 5", conn);
-            
-            using var r = cmd.ExecuteReader();
-            bool found = false;
-            while (r.Read())
+            var connStr = "Host=localhost;Port=5432;Database=crolas;Username=postgres;Password=postgres";
+            Console.WriteLine("Proyecto SqlTest — Utilidad de pruebas locales.");
+            Console.WriteLine("Para probar conexión a base de datos PostgreSQL local:");
+            try
             {
-                found = true;
-                Console.WriteLine($"- Código: {r[0]} | Motivo: {r[1]}");
+                using var conn = new NpgsqlConnection(connStr);
+                conn.Open();
+                Console.WriteLine("Conexión exitosa a PostgreSQL local.");
             }
-            
-            if (!found) Console.WriteLine("No se encontraron registros con ese código en la tabla motivos_glosa.");
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Nota: No se pudo conectar a PostgreSQL local (se esperaba en localhost:5432): {ex.Message}");
+            }
         }
     }
 }

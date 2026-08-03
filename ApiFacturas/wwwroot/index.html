@@ -7,6 +7,7 @@
     <meta name="description" content="Dashboard en tiempo real del procesamiento automático de correos, facturas y glosas SOAT con inteligencia artificial.">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -124,6 +125,8 @@
         .auth-box p{color:var(--muted);font-size:.9rem;margin-bottom:2rem}
         .auth-input{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text);padding:.8rem 1rem;border-radius:12px;font-family:inherit;font-size:1rem;margin-bottom:1rem;outline:none}
         .auth-input:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(79,70,229,.2)}
+        .input{background:var(--bg-card2);border:1px solid var(--border);color:var(--text);padding:.55rem 1rem;border-radius:10px;font-family:inherit;font-size:.875rem;outline:none;transition:all .2s;height:38px}
+        .input:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(79,70,229,.2)}
         .auth-btn{width:100%;background:var(--primary);color:#fff;border:none;padding:.8rem;border-radius:12px;font-family:inherit;font-weight:600;font-size:1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
         .auth-btn:hover{background:#4338CA}
         .auth-error{color:var(--danger);font-size:.85rem;margin-top:1rem;display:none}
@@ -140,12 +143,32 @@
         .mono{font-family:monospace}.text-muted{color:var(--muted)}.fw-700{font-weight:700}
 
         /* TOAST SYSTEM */
-        #toast-container{position:fixed;bottom:2rem;right:2rem;z-index:10000;display:flex;flex-direction:column;gap:.75rem}
-        .toast{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--primary);padding:1rem 1.5rem;border-radius:12px;color:var(--text);font-size:.9rem;display:flex;align-items:center;gap:.75rem;box-shadow:0 10px 25px rgba(0,0,0,.3);animation:slideInRight .3s ease both}
+        #toast-container{position:fixed;bottom:2rem;right:2rem;z-index:10000;display:flex;flex-direction:column;gap:.75rem;max-width:380px}
+        .toast{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--primary);padding:1rem 1.5rem .55rem;border-radius:12px;color:var(--text);font-size:.9rem;display:flex;flex-direction:column;gap:.55rem;box-shadow:0 10px 25px rgba(0,0,0,.3);animation:slideInRight .3s ease both;overflow:hidden}
+        .toast-body{display:flex;align-items:flex-start;gap:.75rem}
+        .toast-body svg{flex-shrink:0;margin-top:2px}
         .toast.success{border-left-color:var(--success)}
         .toast.error{border-left-color:var(--danger)}
         .toast.warning{border-left-color:var(--warning)}
+        .toast-progress{height:3px;border-radius:2px;background:rgba(255,255,255,.07)}
+        .toast-progress-inner{height:100%;border-radius:2px;animation:toastDrain linear forwards}
+        .toast.success .toast-progress-inner{background:var(--success)}
+        .toast.error .toast-progress-inner{background:var(--danger)}
+        .toast.warning .toast-progress-inner{background:var(--warning)}
+        .toast:not(.success):not(.error):not(.warning) .toast-progress-inner{background:var(--primary)}
+        @keyframes toastDrain{from{width:100%}to{width:0%}}
         @keyframes slideInRight{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+        /* Tarjeta exito glosa */
+        .toast-card{background:var(--bg-card);border:1px solid rgba(16,185,129,.3);border-left:4px solid var(--success);border-radius:14px;padding:1.1rem 1.4rem .55rem;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:slideInRight .35s cubic-bezier(.34,1.56,.64,1) both;overflow:hidden;max-width:360px}
+        .toast-card-header{display:flex;align-items:center;gap:.55rem;margin-bottom:.8rem;font-weight:700;font-size:.95rem;color:var(--success)}
+        .toast-card-header svg{width:18px;height:18px;flex-shrink:0}
+        .toast-card-rows{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.6rem}
+        .toast-card-row{display:flex;justify-content:space-between;align-items:center;font-size:.82rem}
+        .toast-card-label{color:var(--muted)}
+        .toast-card-value{font-weight:600;color:var(--text)}
+        .toast-card-value.highlight{color:var(--success);font-size:.92rem}
+        /* Spinner boton */
+        .btn-spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
         
         .chart-container{height:250px;width:100%;margin-top:1rem}
         .copy-btn{cursor:pointer;opacity:0.5;transition:opacity 0.2s}
@@ -191,6 +214,7 @@
             <a class="nav-item" id="nav-facturas" onclick="showTab('facturas')"><i data-lucide="file-text"></i> Facturas</a>
             <a class="nav-item" id="nav-correos" onclick="showTab('correos')"><i data-lucide="mail"></i> Remitentes</a>
             <a class="nav-item" id="nav-health" onclick="showTab('health')"><i data-lucide="activity"></i> Rendimiento e IA</a>
+            <a class="nav-item" id="nav-admin" onclick="showTab('admin')" style="display:none;margin-top:.5rem;border-top:1px solid var(--border);padding-top:1rem"><i data-lucide="shield"></i> <span>Admin</span> <span style="font-size:.65rem;background:rgba(99,102,241,.2);color:#818CF8;padding:2px 7px;border-radius:999px;margin-left:auto">Admin</span></a>
         </nav>
     </div>
 
@@ -205,9 +229,12 @@
         <button class="worker-toggle start" id="worker-btn" onclick="toggleWorker()">
             <i data-lucide="play"></i> <span>Iniciar</span>
         </button>
-        <button class="btn btn-ghost" style="width:100%;margin-top:0.75rem;color:var(--text);border:1px dashed var(--border)" onclick="openHistoricModal()">
+        <button class="btn btn-ghost" id="worker-btn-historic" style="width:100%;margin-top:0.75rem;color:var(--text);border:1px dashed var(--border)" onclick="openHistoricModal()">
             <i data-lucide="history"></i> Escanear Histórico
         </button>
+        <div id="worker-read-only-msg" style="display:none; font-size:0.75rem; color:var(--muted); margin-top:0.75rem; text-align:center; border-top:1px dashed var(--border); padding-top:0.75rem">
+            <i data-lucide="lock" style="width:11px;height:11px;display:inline-block;vertical-align:middle;margin-right:2px"></i> Modo Solo Lectura (Admin)
+        </div>
     </div>
 </aside>
 
@@ -268,12 +295,24 @@
             <div class="section-card">
                 <div class="section-header" style="justify-content: space-between">
                     <div style="display:flex; align-items:center;">
-                        <div class="section-title"><i data-lucide="file-search"></i> Explorador Completo de Archivos</div>
+                        <div class="section-title"><i data-lucide="file-search"></i> Explorador Completo de Facturas</div>
                     </div>
-                    <div style="display:flex; gap:1rem; align-items:center;">
-                        <div class="search-box">
+                    <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap: wrap;">
+                        <!-- Filtro de Estado -->
+                        <select id="filter-estado" class="input" onchange="buscarFacturas()" style="cursor:pointer">
+                            <option value="">🔍 Todos los estados</option>
+                            <option value="Pendiente">⏳ Pendientes</option>
+                            <option value="Limpia">✓ Confirmadas Limpias ($0)</option>
+                            <option value="ObjecionCreada">✅ Objeciones Creadas</option>
+                        </select>
+
+                        <!-- Filtro de Fecha -->
+                        <input type="date" id="filter-fecha" class="input" onchange="buscarFacturas()" style="cursor:pointer" title="Filtrar por fecha de carga">
+
+                        <!-- Buscador -->
+                        <div class="search-box" style="position:relative">
                             <i data-lucide="search" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); width:16px; color:var(--muted)"></i>
-                            <input type="text" id="search-fac" class="input" placeholder="Buscar EPS o Factura..." style="padding-left:2rem; width:250px" onkeyup="if(event.key==='Enter') buscarFacturas()">
+                            <input type="text" id="search-fac" class="input" placeholder="Buscar EPS o Factura..." style="padding-left:2rem; width:220px" onkeyup="if(event.key==='Enter') buscarFacturas()">
                         </div>
                     </div>
                 </div>
@@ -364,6 +403,132 @@
                 <div id="health-alerts-container"></div>
             </div>
         </div>
+
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <!-- TAB: ADMIN DASHBOARD                                         -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <div class="tab-pane" id="tab-admin">
+          <!-- KPI Cards -->
+          <div class="metrics-grid" id="admin-kpis" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+            <div class="metric-card">
+              <div class="metric-label">Gasto Total Período<span class="metric-icon" style="background:rgba(99,102,241,.15)"><i data-lucide="dollar-sign" style="color:#818CF8"></i></span></div>
+              <div class="metric-value" id="ak-gasto">—</div>
+              <div class="metric-sub" id="ak-gasto-sub">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Saldo IA Restante<span class="metric-icon" style="background:rgba(16,185,129,.15)"><i data-lucide="battery-charging" style="color:#10B981"></i></span></div>
+              <div class="metric-value" id="ak-saldo">—</div>
+              <div class="metric-sub" id="ak-saldo-sub">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Tasa de Éxito Hoy<span class="metric-icon" style="background:rgba(245,158,11,.15)"><i data-lucide="target" style="color:#F59E0B"></i></span></div>
+              <div class="metric-value" id="ak-tasa">—</div>
+              <div class="metric-sub" id="ak-tasa-sub">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Tiempo Prom. / PDF<span class="metric-icon" style="background:rgba(239,68,68,.15)"><i data-lucide="timer" style="color:#EF4444"></i></span></div>
+              <div class="metric-value" id="ak-tiempo">—</div>
+              <div class="metric-sub" id="ak-tiempo-sub">—</div>
+            </div>
+          </div>
+
+          <!-- Gráficos: Fila 1 -->
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-top:1.5rem">
+            <div class="section-card">
+              <div class="section-header"><div class="section-title"><i data-lucide="trending-up"></i> Gasto diario USD</div>
+                <div style="display:flex;gap:.5rem;align-items:center">
+                  <select id="admin-dias-sel" onchange="loadAdminDashboard()" style="background:var(--bg-card2);color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:.8rem;cursor:pointer">
+                    <option value="7">7 días</option>
+                    <option value="30" selected>30 días</option>
+                    <option value="60">60 días</option>
+                  </select>
+                </div>
+              </div>
+              <div style="padding:1.5rem"><div id="chart-gasto-dia"></div></div>
+            </div>
+            <div class="section-card">
+              <div class="section-header"><div class="section-title"><i data-lucide="pie-chart"></i> Facturas por EPS</div></div>
+              <div style="padding:1.5rem"><div id="chart-por-eps"></div></div>
+            </div>
+          </div>
+
+          <!-- Gráficos: Fila 2 -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+            <div class="section-card">
+              <div class="section-header"><div class="section-title"><i data-lucide="zap"></i> Tokens / día (30 días)</div></div>
+              <div style="padding:1.5rem"><div id="chart-tokens-dia"></div></div>
+            </div>
+            <div class="section-card">
+              <div class="section-header"><div class="section-title"><i data-lucide="clock"></i> Actividad últimas 24h</div></div>
+              <div style="padding:1.5rem"><div id="chart-actividad-24h"></div></div>
+            </div>
+          </div>
+
+          <!-- Tabla: Top facturas más costosas -->
+          <div class="section-card" style="margin-top:1.5rem">
+            <div class="section-header"><div class="section-title"><i data-lucide="list"></i> Top 10 Facturas más costosas</div></div>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Factura</th><th>Tokens</th><th>Tiempo (ms)</th><th>Costo USD</th></tr></thead>
+                <tbody id="admin-top-facturas"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tabla: Últimos ciclos del worker -->
+          <div class="section-card" style="margin-top:1.5rem;margin-bottom:2rem">
+            <div class="section-header"><div class="section-title"><i data-lucide="server"></i> Últimos ciclos del Worker</div></div>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Fecha</th><th>Encontrados</th><th>Procesados</th><th>Fallidos</th><th>Duración</th><th>RAM MB</th></tr></thead>
+                <tbody id="admin-ciclos"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Card: Reporte de Falsos Limpios (Errores de Recorte) -->
+          <div class="section-card" style="margin-top:1.5rem;margin-bottom:2rem">
+            <div class="section-header" style="justify-content:space-between">
+              <div class="section-title" style="display:flex; align-items:center; gap:0.5rem">
+                <i data-lucide="alert-triangle"></i> Detección de Falsos Limpios (Glosas omitidas por recorte anterior)
+                <span id="falsos-limpios-count" class="badge" style="background:var(--danger); color:#fff; display:none; font-size:0.75rem; padding: 0.15rem 0.5rem; border-radius: 9999px">0 pendientes</span>
+              </div>
+              <div style="display:flex; gap:0.5rem; align-items:center">
+                <button id="btn-fl-historial" class="btn btn-ghost" style="display:none; align-items:center; gap:0.5rem; color:var(--muted)" onclick="verHistorialFalsosLimpios()">
+                  <i data-lucide="history"></i> Ver Historial
+                </button>
+                <button id="btn-bulk-fix" class="btn" style="background:var(--danger); display:flex; align-items:center; gap:0.5rem;" onclick="correccionMasivaAutomatica(this)" title="Escanea TODOS los PDFs con $0 y actualiza sus valores reales automáticamente">
+                  <i data-lucide="zap"></i> Corregir Masivamente
+                </button>
+                <button class="btn" style="background:var(--orange); display:flex; align-items:center; gap:0.5rem;" onclick="generarReporteFalsosLimpios(this)">
+                  <i data-lucide="shield-alert"></i> Escanear e Identificar
+                </button>
+              </div>
+            </div>
+            <div style="padding:1.5rem; display:none" id="falsos-limpios-container">
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Factura</th>
+                        <th>Fecha Carga</th>
+                        <th>Pág. PDF</th>
+                        <th>Motivo Sospecha</th>
+                        <th>Estado ERP / Glosa</th>
+                        <th>Contexto Detectado</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-falsos-limpios"></tbody>
+                  </table>
+                </div>
+            </div>
+            <div id="falsos-limpios-status" style="padding:2.5rem; text-align:center; color:var(--muted); font-size:0.9rem">
+                Presione el botón de arriba para escanear todas las facturas procesadas con glosa $0 y verificar si sus archivos PDF originales contienen palabras de objeción/glosa.
+            </div>
+          </div>
+        </div>
+        <!-- fin tab-admin -->
     </div>
 </main>
 
@@ -476,25 +641,60 @@
     const fmtDate = (d) => d ? new Date(d).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}) : '—';
 
     // â”€â”€ TOAST SYSTEM â”€â”€
-    function showToast(msg, type = 'info') {
-        const container = document.getElementById('toast-container') || (() => {
+    // -- TOAST SYSTEM --
+    function getToastContainer() {
+        return document.getElementById('toast-container') || (() => {
             const c = document.createElement('div');
             c.id = 'toast-container';
             document.body.appendChild(c);
             return c;
         })();
+    }
+
+    function showToast(msg, type = 'info', duration = 4000) {
+        const container = getToastContainer();
         const t = document.createElement('div');
-        t.className = `toast ${type}`;
+        t.className = 'toast ' + type;
         const icons = { success: 'check-circle', error: 'alert-circle', warning: 'alert-triangle', info: 'info' };
-        t.innerHTML = `<i data-lucide="${icons[type] || 'info'}"></i> <span>${msg}</span>`;
+        const icon = icons[type] || 'info';
+        t.innerHTML = '<div class="toast-body"><i data-lucide="' + icon + '"></i><span>' + msg.replace(/\n/g, '<br>') + '</span></div>'
+                    + '<div class="toast-progress"><div class="toast-progress-inner" style="animation-duration:' + duration + 'ms"></div></div>';
         container.appendChild(t);
         lucide.createIcons();
-        setTimeout(() => {
+        setTimeout(function() {
             t.style.opacity = '0';
             t.style.transform = 'translateX(20px)';
-            t.style.transition = 'all 0.5s ease';
-            setTimeout(() => t.remove(), 500);
-        }, 4000);
+            t.style.transition = 'all 0.4s ease';
+            setTimeout(function() { t.remove(); }, 400);
+        }, duration);
+    }
+
+    function showSuccessCard(data, tipo, valor) {
+        const container = getToastContainer();
+        const card = document.createElement('div');
+        card.className = 'toast-card';
+        const tipoLabel = tipo === 'GL' ? 'Glosa (GL)' : 'Devolucion (DV)';
+        const idObj = (data.idGlosas != null) ? data.idGlosas : '&mdash;';
+        const idDet = (data.idDetalle != null) ? data.idDetalle : '&mdash;';
+        card.innerHTML = '<div class="toast-card-header"><i data-lucide="check-circle"></i>Objecion creada</div>'
+            + '<div class="toast-card-rows">'
+            + '<div class="toast-card-row"><span class="toast-card-label">Tipo</span><span class="toast-card-value">' + tipoLabel + '</span></div>'
+            + '<div class="toast-card-row"><span class="toast-card-label">Valor enviado al ERP</span><span class="toast-card-value highlight">' + fmt(valor) + '</span></div>'
+            + '<div class="toast-card-row"><span class="toast-card-label">ID Objecion</span><span class="toast-card-value mono">' + idObj + '</span></div>'
+            + '<div class="toast-card-row"><span class="toast-card-label">ID Detalle</span><span class="toast-card-value mono">' + idDet + '</span></div>'
+            + '</div>'
+            + '<div class="toast-progress"><div class="toast-progress-inner" style="animation-duration:6000ms"></div></div>';
+        container.appendChild(card);
+        lucide.createIcons();
+        var w = data.warnings;
+        if (w && w.pdfCg) showToast('PDF CG: ' + w.pdfCg, 'warning');
+        if (w && w.gmail) showToast('Gmail: ' + w.gmail, 'warning');
+        setTimeout(function() {
+            card.style.opacity = '0';
+            card.style.transform = 'translateX(20px)';
+            card.style.transition = 'all 0.4s ease';
+            setTimeout(function() { card.remove(); }, 400);
+        }, 6000);
     }
 
     function copyToClipboard(text) {
@@ -571,12 +771,30 @@
             document.getElementById('auth-overlay').classList.add('hidden');
             if(authData && authData.usuario) {
                 document.getElementById('user-display').innerHTML = `<i data-lucide="user"></i> ${authData.usuario}`;
+                
+                const btnWorker = document.getElementById('worker-btn');
+                const btnHistoric = document.getElementById('worker-btn-historic');
+                const readOnlyMsg = document.getElementById('worker-read-only-msg');
+
+                // Mostrar pestaña Admin si el usuario tiene rol Admin
+                if (authData.rol === 'Admin') {
+                    document.getElementById('nav-admin').style.display = 'flex';
+                    if (btnWorker) btnWorker.style.display = 'block';
+                    if (btnHistoric) btnHistoric.style.display = 'inline-flex';
+                    if (readOnlyMsg) readOnlyMsg.style.display = 'none';
+                } else {
+                    document.getElementById('nav-admin').style.display = 'none';
+                    if (btnWorker) btnWorker.style.display = 'none';
+                    if (btnHistoric) btnHistoric.style.display = 'none';
+                    if (readOnlyMsg) readOnlyMsg.style.display = 'block';
+                }
             }
+            lucide.createIcons();
             return true;
         } catch { return false; }
     }
 
-    // â”€â”€ TABS â”€â”€
+    // ── TABS ──
     function showTab(tab) {
         document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
         document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -586,13 +804,15 @@
             dashboard:['Dashboard','Resumen general del procesamiento IA'],
             facturas:['Facturas','Histórico completo de facturas procesadas'],
             correos:['Remitentes','Aseguradoras habilitadas'],
-            health:['Rendimiento e IA','Métricas y rendimiento de la Inteligencia Artificial']
+            health:['Rendimiento e IA','Métricas y rendimiento de la Inteligencia Artificial'],
+            admin:['Administración','Dashboard de costos, operación y rendimiento']
         };
         document.getElementById('page-title').textContent=t[tab][0];
         document.getElementById('page-sub').textContent=t[tab][1];
-        if(tab==='facturas')loadAllFacturas();
-        if(tab==='correos')loadCorreos();
-        if(tab==='health')loadHealth();
+        if(tab==='facturas') loadAllFacturas();
+        if(tab==='correos') loadCorreos();
+        if(tab==='health') loadHealth();
+        if(tab==='admin') loadAdminDashboard();
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -636,7 +856,7 @@
         try {
             await apiFetch('/worker/scan-historic', 'POST', { Desde: d, Hasta: h });
             document.getElementById('hist-msg').style.display='block';
-            document.getElementById('hist-msg').textContent = 'Seúl enviada a segundo plano correctamente. Puedes cerrar esta ventana.';
+            document.getElementById('hist-msg').textContent = 'Solicitud enviada a segundo plano correctamente. Puedes cerrar esta ventana.';
         } catch(e) { alert(e.message); }
     }
 
@@ -712,11 +932,30 @@
                         </button>
                     </div>` : ''}
             </td>
-            <td>${
-                f.tieneObjecionSQL
-                    ? `<span class="badge" style="background:#D1FAE5;color:#065F46;font-size:0.75rem;border:1px solid #6EE7B7"><i data-lucide="check-circle" style="width:11px;height:11px"></i> Objeción Creada</span>`
-                    : `<span class="badge" style="background:${f.estadoAuditoria==='Aprobado'?'#D1FAE5':f.estadoAuditoria==='Rechazado'?'#FEE2E2':'#F1F5F9'};color:${f.estadoAuditoria==='Aprobado'?'#059669':f.estadoAuditoria==='Rechazado'?'#DC2626':'#475569'};font-size:0.75rem">${f.estadoAuditoria||'Pendiente'}</span>`
-            }</td>
+            <td>${(() => {
+                const origen = f.origenObjecion;
+                const hist = f.objecionHistorial;
+                if (origen === 'Sistema') {
+                    return `<span class="badge" style="background:rgba(16,185,129,0.12);color:#065F46;font-size:0.75rem;border:1px solid rgba(16,185,129,0.35)" title="Objeción registrada por este aplicativo"><i data-lucide="cpu" style="width:11px;height:11px"></i> Creada por Sistema</span>`;
+                } else if (origen === 'Preexistente') {
+                    const fecha = hist ? new Date(hist.fechaCreacion).toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'}) : '?';
+                    const valor = hist ? fmt(hist.valorGlosado) : '?';
+                    const tipo  = hist ? (hist.tipoObjecion || '?') : '?';
+                    const user  = hist ? (hist.usuarioCrea  || '?') : '?';
+                    return `<div style="display:flex;flex-direction:column;gap:3px">
+                        <span class="badge" style="background:rgba(245,158,11,0.12);color:#92400E;font-size:0.75rem;border:1px solid rgba(245,158,11,0.35)" title="Existía en el ERP antes del sistema"><i data-lucide="clock" style="width:11px;height:11px"></i> Preexistente ERP</span>
+                        <div style="font-size:0.68rem;color:var(--muted);line-height:1.5;padding-left:2px">
+                            <div>📅 ${fecha}</div>
+                            <div>💰 ${valor} (${tipo})</div>
+                            <div>👤 ${user}</div>
+                        </div>
+                    </div>`;
+                } else {
+                    const bg = f.estadoAuditoria==='Aprobado'?'rgba(16,185,129,0.1)':'#F1F5F9';
+                    const cl = f.estadoAuditoria==='Aprobado'?'#059669':'#475569';
+                    return `<span class="badge" style="background:${bg};color:${cl};font-size:0.75rem">${f.estadoAuditoria||'Pendiente'}</span>`;
+                }
+            })()}</td>
             <td style="font-size:.78rem;color:var(--muted)">${fmtDate(f.fechaCreacion)}</td>
             <td>
                 ${isLimpia 
@@ -820,8 +1059,15 @@
     async function loadAllFacturas(page = 1) {
         currentPage = page;
         const q = document.getElementById('search-fac').value;
+        const estado = document.getElementById('filter-estado').value;
+        const fecha = document.getElementById('filter-fecha').value;
         try {
-            const r = await apiFetch(`/glosas?page=${page}&pageSize=15` + (q ? `&search=${encodeURIComponent(q)}` : ''));
+            let url = `/glosas?page=${page}&pageSize=15`;
+            if (q) url += `&search=${encodeURIComponent(q)}`;
+            if (estado) url += `&estado=${encodeURIComponent(estado)}`;
+            if (fecha) url += `&fecha=${encodeURIComponent(fecha)}`;
+
+            const r = await apiFetch(url);
             renderFacturasTable(r.data, 'all-facturas-container', false);
             document.getElementById('page-info').textContent = `Página ${r.page} de ${Math.ceil(r.total/r.pageSize) || 1} (${r.total} exp.)`;
             document.getElementById('btn-prev').disabled = r.page <= 1;
@@ -914,6 +1160,21 @@
             document.getElementById('overlay').classList.remove('open');
             await loadDashboard(); 
             if(document.getElementById('tab-facturas').classList.contains('active')) loadAllFacturas();
+
+            // ACTUALIZACIÓN DE FALSOS LIMPIOS
+            if (window.falsosLimpiosList && window.falsosLimpiosList.length > 0) {
+                const found = window.falsosLimpiosList.find(x => x.codigoFactura === codigo);
+                if (found) {
+                    window.falsosLimpiosLog.push({
+                        codigoFactura: codigo,
+                        fechaRevision: new Date().toLocaleTimeString(),
+                        accion: estado === 'Aprobado' ? 'Marcada Limpia' : `Estado: ${estado}`,
+                        valorGlosado: 0
+                    });
+                }
+                window.falsosLimpiosList = window.falsosLimpiosList.filter(x => x.codigoFactura !== codigo);
+                renderFalsosLimpiosTable();
+            }
         } catch(e) { alert("Error: No se pudo cambiar el estado"); }
     }
 
@@ -937,8 +1198,11 @@
             document.getElementById('modal-ya-existe').style.display = 'none';
         }
 
+        // Cargar el valor glosado extraído por el bot en el campo de texto editable
+        document.getElementById('modal-tipo-valor').value = glosado;
+
         document.getElementById('modal-tipo-sub').textContent =
-            `${codigo}  ·  Glosado: ${fmt(glosado)}  ·  Facturado sistema: ${fmt(valorSql)}`;
+            `${codigo}  ·  Glosado IA: ${fmt(glosado)}  ·  Facturado sistema: ${fmt(valorSql)}`;
         document.getElementById('overlay-tipo').classList.add('open');
         lucide.createIcons();
     }
@@ -949,24 +1213,51 @@
     }
 
     async function confirmarObjecion(tipo) {
-        const { codigo, total, glosado, valorSql, hi, hf } = _objPending;
+        const { codigo, total, valorSql, hi, hf } = _objPending;
+        
+        const valorManual = parseFloat(document.getElementById('modal-tipo-valor').value);
+        if (isNaN(valorManual) || valorManual < 0) {
+            showToast('Por favor, ingresa un valor num\u00e9rico v\u00e1lido mayor o igual a 0.', 'error');
+            return;
+        }
+
+        if (tipo === 'GL' && valorManual >= valorSql) {
+            showToast('GL inv\u00e1lida: el valor glosado (' + fmt(valorManual) + ') debe ser menor al facturado en sistema (' + fmt(valorSql) + ')', 'error');
+            return;
+        }
+        if (tipo === 'DV' && valorManual !== valorSql) {
+            showToast('DV inv\u00e1lida: el valor de devoluci\u00f3n (' + fmt(valorManual) + ') debe ser exactamente igual al facturado en sistema (' + fmt(valorSql) + ')', 'error');
+            return;
+        }
+
+        // Spinner en boton presionado
+        const btnGL = document.querySelector('#overlay-tipo .btn-primary');
+        const btnDV = document.querySelector('#overlay-tipo .btn[style*="success"]');
+        const btnActivo = tipo === 'GL' ? btnGL : btnDV;
+        let textoOriginal = '';
+        if (btnActivo) {
+            textoOriginal = btnActivo.innerHTML;
+            btnActivo.innerHTML = '<div class="btn-spinner"></div> Procesando...';
+            btnActivo.disabled = true;
+            if (btnGL) btnGL.disabled = true;
+            if (btnDV) btnDV.disabled = true;
+        }
+
+        const v = tipo === 'GL' ? valorManual : valorSql;
         cerrarModalTipo();
 
-        if (tipo === 'GL' && glosado >= valorSql) {
-            showToast(`GL inválida: el valor glosado (${fmt(glosado)}) debe ser menor al facturado en sistema (${fmt(valorSql)})`, 'error');
-            return;
-        }
-        if (tipo === 'DV' && glosado !== valorSql) {
-            showToast(`DV inválida: el valor objetado debe ser exactamente igual al facturado en sistema (${fmt(valorSql)})`, 'error');
-            return;
+        // Restaurar botones
+        if (btnActivo) {
+            btnActivo.innerHTML = textoOriginal;
+            btnActivo.disabled = false;
+            if (btnGL) btnGL.disabled = false;
+            if (btnDV) btnDV.disabled = false;
         }
 
-        const v  = tipo === 'GL' ? glosado : valorSql;
-
-        await ejecutarPostObjecion(codigo, tipo, v, hi, hf, false);
+        await ejecutarPostObjecion(codigo, tipo, v, hi, hf, false, valorManual);
     }
 
-    async function ejecutarPostObjecion(codigo, tipo, valor, hi, hf, forzar) {
+    async function ejecutarPostObjecion(codigo, tipo, valor, hi, hf, forzar, valorOriginal) {
         try {
             const token = localStorage.getItem('jarbToken');
             const res = await fetch(`/api/dashboard/facturas/${codigo}/estado`, {
@@ -1000,11 +1291,22 @@
             await loadDashboard();
             if (document.getElementById('tab-facturas').classList.contains('active')) loadAllFacturas();
 
-            const w = data.warnings;
-            let msg = `✅ Objeción creada · ID ${data.idGlosas} · Detalle ${data.idDetalle}`;
-            if (w?.pdfCg)  msg += `\n⚠️ PDF CG: ${w.pdfCg}`;
-            if (w?.gmail)  msg += `\n⚠️ Gmail: ${w.gmail}`;
-            showToast(msg, 'success');
+            showSuccessCard(data, tipo, valorOriginal != null ? valorOriginal : valor);
+
+            // ACTUALIZACIÓN DE FALSOS LIMPIOS
+            if (window.falsosLimpiosList && window.falsosLimpiosList.length > 0) {
+                const found = window.falsosLimpiosList.find(x => x.codigoFactura === codigo);
+                if (found) {
+                    window.falsosLimpiosLog.push({
+                        codigoFactura: codigo,
+                        fechaRevision: new Date().toLocaleTimeString(),
+                        accion: `Objeción registrada (${tipo})`,
+                        valorGlosado: valorOriginal != null ? valorOriginal : valor
+                    });
+                }
+                window.falsosLimpiosList = window.falsosLimpiosList.filter(x => x.codigoFactura !== codigo);
+                renderFalsosLimpiosTable();
+            }
 
         } catch (e) {
             showToast('Error de conexión: ' + e.message, 'error');
@@ -1089,6 +1391,423 @@
         }catch(e){document.getElementById('health-alerts-container').innerHTML=renderError(e.message);}
     }
 
+    let chartGastoDia, chartPorEps, chartTokensDia, chartActividad24h;
+
+    async function loadAdminDashboard() {
+        const dias = document.getElementById('admin-dias-sel').value || 30;
+        try {
+            const data = await apiFetch(`/admin/dashboard?dias=${dias}`);
+            
+            // KPIs
+            document.getElementById('ak-gasto').textContent = `$${data.costos.totalUsd.toFixed(4)} USD`;
+            document.getElementById('ak-gasto-sub').textContent = `Proyección mes: $${data.costos.proyeccionMesUsd.toFixed(2)} USD`;
+            
+            document.getElementById('ak-saldo').textContent = `$${data.costos.saldoRestanteUsd.toFixed(2)} USD`;
+            document.getElementById('ak-saldo-sub').textContent = `${data.costos.porcentajeConsumo.toFixed(1)}% consumido de $${data.costos.saldoInicialUsd}`;
+            
+            document.getElementById('ak-tasa').textContent = `${data.operacion.tasaExitoPct}%`;
+            document.getElementById('ak-tasa-sub').textContent = `Hoy: ${data.operacion.exitososHoy} OK / ${data.operacion.fallidosHoy} Fallidos (${data.operacion.totalHoy} total)`;
+            
+            document.getElementById('ak-tiempo').textContent = `${(data.rendimiento.tiempoPromedioMs / 1000).toFixed(2)}s`;
+            document.getElementById('ak-tiempo-sub').textContent = `Máx: ${(data.rendimiento.tiempoMaxMs / 1000).toFixed(1)}s | Prom. tokens: ${data.rendimiento.tokensPromedioPdf}`;
+
+            // Chart 1: Gasto Diario (Línea)
+            const datesGasto = data.costos.gastoPorDia.map(g => g.fecha);
+            const valuesGasto = data.costos.gastoPorDia.map(g => g.usd);
+            const opsGasto = data.costos.gastoPorDia.map(g => g.ops);
+
+            if (chartGastoDia) chartGastoDia.destroy();
+            chartGastoDia = new ApexCharts(document.querySelector("#chart-gasto-dia"), {
+                series: [
+                    { name: 'Costo (USD)', data: valuesGasto },
+                    { name: 'Operaciones', data: opsGasto }
+                ],
+                chart: { type: 'line', height: 300, toolbar: { show: false }, background: 'transparent' },
+                theme: { mode: 'dark' },
+                colors: ['#818CF8', '#10B981'],
+                stroke: { curve: 'smooth', width: [3, 2] },
+                xaxis: { categories: datesGasto, labels: { style: { colors: '#64748B', fontFamily: 'Outfit' } } },
+                yaxis: [
+                    { title: { text: 'USD', style: { color: '#64748B', fontFamily: 'Outfit' } }, labels: { style: { colors: '#64748B', fontFamily: 'Outfit' }, formatter: v => `$${v.toFixed(3)}` } },
+                    { opposite: true, title: { text: 'Ops', style: { color: '#64748B', fontFamily: 'Outfit' } }, labels: { style: { colors: '#64748B', fontFamily: 'Outfit' }, formatter: v => Math.round(v) } }
+                ],
+                grid: { borderColor: 'rgba(255,255,255,0.05)' }
+            });
+            chartGastoDia.render();
+
+            // Chart 2: Facturas por EPS (Dona)
+            const labelsEps = data.operacion.porEps.map(e => e.eps);
+            const valuesEps = data.operacion.porEps.map(e => e.total);
+
+            if (chartPorEps) chartPorEps.destroy();
+            chartPorEps = new ApexCharts(document.querySelector("#chart-por-eps"), {
+                series: valuesEps,
+                chart: { type: 'donut', height: 300, background: 'transparent' },
+                theme: { mode: 'dark' },
+                labels: labelsEps,
+                colors: ['#4F46E5', '#00D4FF', '#7C3AED', '#10B981', '#F59E0B', '#F97316', '#EF4444', '#EC4899'],
+                legend: { position: 'bottom', labels: { colors: '#64748B', fontFamily: 'Outfit' } }
+            });
+            chartPorEps.render();
+
+            // Chart 3: Tendencia Tokens/Costo (Barra)
+            const datesTokens = data.rendimiento.tendenciaTokens.map(t => t.fecha);
+            const tokensVal = data.rendimiento.tendenciaTokens.map(t => t.tokens);
+
+            if (chartTokensDia) chartTokensDia.destroy();
+            chartTokensDia = new ApexCharts(document.querySelector("#chart-tokens-dia"), {
+                series: [{ name: 'Tokens Consumidos', data: tokensVal }],
+                chart: { type: 'bar', height: 300, toolbar: { show: false }, background: 'transparent' },
+                theme: { mode: 'dark' },
+                colors: ['#7C3AED'],
+                xaxis: { categories: datesTokens, labels: { style: { colors: '#64748B', fontFamily: 'Outfit' } } },
+                yaxis: { labels: { style: { colors: '#64748B', fontFamily: 'Outfit' }, formatter: v => v.toLocaleString() } },
+                grid: { borderColor: 'rgba(255,255,255,0.05)' }
+            });
+            chartTokensDia.render();
+
+            // Chart 4: Actividad Últimas 24h
+            const horas = Array.from({ length: 24 }, (_, i) => i);
+            const horasLabels = horas.map(h => `${h}:00`);
+            const horasData = horas.map(h => {
+                const found = data.operacion.actividadPorHora.find(x => x.hora === h);
+                return found ? found.ops : 0;
+            });
+
+            if (chartActividad24h) chartActividad24h.destroy();
+            chartActividad24h = new ApexCharts(document.querySelector("#chart-actividad-24h"), {
+                series: [{ name: 'Operaciones', data: horasData }],
+                chart: { type: 'area', height: 300, toolbar: { show: false }, background: 'transparent' },
+                theme: { mode: 'dark' },
+                colors: ['#00D4FF'],
+                stroke: { curve: 'straight' },
+                fill: { type: 'gradient', gradient: { opacityFrom: 0.6, opacityTo: 0.1 } },
+                xaxis: { categories: horasLabels, labels: { style: { colors: '#64748B', fontFamily: 'Outfit' } } },
+                yaxis: { labels: { style: { colors: '#64748B', fontFamily: 'Outfit' } } },
+                grid: { borderColor: 'rgba(255,255,255,0.05)' }
+            });
+            chartActividad24h.render();
+
+            // Tabla 1: Top Facturas más costosas
+            const tableFacturas = document.getElementById('admin-top-facturas');
+            if (data.costos.topFacturas.length === 0) {
+                tableFacturas.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted)">Sin datos de costos en el período.</td></tr>`;
+            } else {
+                tableFacturas.innerHTML = data.costos.topFacturas.map(f => `
+                    <tr>
+                        <td class="mono fw-700">${f.codigoFactura || '—'}</td>
+                        <td class="mono">${f.tokensTotal.toLocaleString()}</td>
+                        <td class="mono">${f.tiempoEjecucionMs} ms</td>
+                        <td class="mono fw-700" style="color:var(--orange)">$${f.costoUsd.toFixed(5)} USD</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Tabla 2: Últimos Ciclos Worker
+            const tableCiclos = document.getElementById('admin-ciclos');
+            if (data.rendimiento.ultimosCiclos.length === 0) {
+                tableCiclos.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted)">Sin ciclos del worker registrados.</td></tr>`;
+            } else {
+                tableCiclos.innerHTML = data.rendimiento.ultimosCiclos.map(c => `
+                    <tr>
+                        <td style="color:var(--muted)">${c.fecha}</td>
+                        <td class="mono">${c.encontrados}</td>
+                        <td class="mono text-success">${c.procesados}</td>
+                        <td class="mono ${c.fallidos > 0 ? 'text-danger fw-700' : ''}">${c.fallidos}</td>
+                        <td class="mono">${(c.duracionMs / 1000).toFixed(1)}s</td>
+                        <td class="mono">${c.ramMb.toFixed(1)} MB</td>
+                    </tr>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        } catch (e) {
+            console.error("Error cargando dashboard de administración:", e);
+        }
+    }
+
+    window.falsosLimpiosList = [];
+    window.falsosLimpiosLog = [];
+
+    async function correccionMasivaAutomatica(btn) {
+        const confirmMsg = '⚡ CORRECCIÓN MASIVA AUTOMÁTICA\n\n' +
+            'Esta operación escaneará TODOS los PDFs de facturas con $0 de glosa y corregirá ' +
+            'sus valores directamente en la base de datos.\n\n' +
+            '• El proceso puede tardar varios minutos según la cantidad de PDFs.\n' +
+            '• Los valores se actualizarán automáticamente sin revisión manual.\n\n' +
+            '¿Desea continuar?';
+
+        if (!confirm(confirmMsg)) return;
+
+        const origText = btn.innerHTML;
+        btn.innerHTML = '<div class="btn-spinner"></div> Procesando PDFs...';
+        btn.disabled = true;
+
+        const statusEl = document.getElementById('falsos-limpios-status');
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = '<div class="spinner" style="margin:0 auto 1rem"></div> Escaneando PDFs y corrigiendo valores... Esto puede tardar varios minutos según la cantidad de facturas.';
+        document.getElementById('falsos-limpios-container').style.display = 'none';
+
+        try {
+            const token = localStorage.getItem('jarbToken');
+            const res = await fetch('/api/admin/bulk-fix-clean-invoices', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                showToast('Error en corrección masiva: ' + (data.message || 'Error desconocido'), 'error');
+                statusEl.style.display = 'none';
+                return;
+            }
+
+            const pctCorregidas = data.totalCandidatas > 0
+                ? Math.round(data.totalCorregidas / data.totalCandidatas * 100)
+                : 0;
+
+            statusEl.innerHTML = `
+                <div style="text-align:center; padding:1rem">
+                    <i data-lucide="check-circle" style="color:var(--success);width:40px;height:40px;margin-bottom:0.75rem;display:inline-block"></i>
+                    <h3 style="color:var(--success); margin:0 0 0.5rem">Corrección masiva completada</h3>
+                    <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; margin:1rem 0">
+                        <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.75rem 1.25rem;text-align:center">
+                            <div style="font-size:1.8rem;font-weight:700;color:var(--success)">${data.totalCorregidas}</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">Corregidas automáticamente</div>
+                        </div>
+                        <div style="background:rgba(100,116,139,0.1);border:1px solid rgba(100,116,139,0.3);border-radius:8px;padding:0.75rem 1.25rem;text-align:center">
+                            <div style="font-size:1.8rem;font-weight:700;color:var(--muted)">${data.totalYaLimpias}</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">Confirmadas limpias</div>
+                        </div>
+                        <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:0.75rem 1.25rem;text-align:center">
+                            <div style="font-size:1.8rem;font-weight:700;color:var(--warning)">${data.totalSinPdf}</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">Sin PDF disponible</div>
+                        </div>
+                        ${data.totalErrores > 0 ? `<div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:0.75rem 1.25rem;text-align:center">
+                            <div style="font-size:1.8rem;font-weight:700;color:var(--danger)">${data.totalErrores}</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">Con error</div>
+                        </div>` : ''}
+                    </div>
+                    ${data.corregidas && data.corregidas.length > 0 ? `
+                    <div style="margin-top:1rem; max-height:300px; overflow-y:auto">
+                        <table style="width:100%; font-size:0.8rem">
+                            <thead><tr>
+                                <th style="text-align:left;padding:0.4rem">Factura</th>
+                                <th style="text-align:right;padding:0.4rem">Valor corregido</th>
+                                <th style="text-align:left;padding:0.4rem">Fuente</th>
+                            </tr></thead>
+                            <tbody>
+                                ${data.corregidas.map(c => `<tr>
+                                    <td class="mono fw-700" style="padding:0.3rem 0.4rem">${c.codigoFactura}</td>
+                                    <td class="mono" style="padding:0.3rem 0.4rem;text-align:right;color:var(--success)">${fmt(c.valorCorregido)}</td>
+                                    <td style="padding:0.3rem 0.4rem;color:var(--muted);font-size:0.75rem">${c.fuente}</td>
+                                </tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>` : ''}
+                    ${data.errores && data.errores.length > 0 ? `
+                    <div style="margin-top:0.75rem;padding:0.75rem;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:6px;text-align:left;font-size:0.78rem;color:var(--danger)">
+                        <strong>Errores:</strong><br>${data.errores.join('<br>')}
+                    </div>` : ''}
+                </div>`;
+            lucide.createIcons();
+
+            if (data.totalCorregidas > 0) {
+                showToast(`✅ ${data.totalCorregidas} facturas corregidas automáticamente`, 'success');
+                await loadDashboard();
+            }
+
+        } catch (e) {
+            showToast('Error de conexión: ' + e.message, 'error');
+            statusEl.style.display = 'none';
+        } finally {
+            btn.innerHTML = origText;
+            btn.disabled = false;
+            lucide.createIcons();
+        }
+    }
+
+    async function generarReporteFalsosLimpios(btn) {
+        const statusEl = document.getElementById('falsos-limpios-status');
+        const container = document.getElementById('falsos-limpios-container');
+        
+        const origText = btn.innerHTML;
+        btn.innerHTML = '<div class="btn-spinner"></div> Escaneando PDFs...';
+        btn.disabled = true;
+        
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = '<div class="spinner" style="margin: 0 auto 1rem;"></div> Analizando facturas limpias y abriendo PDFs para escanear glosas. Esto puede tardar unos segundos...';
+        container.style.display = 'none';
+        
+        try {
+            const data = await apiFetch('/admin/clean-invoices-report');
+            
+            window.falsosLimpiosList = data.facturasSospechosas || [];
+            renderFalsosLimpiosTable();
+            
+            if (window.falsosLimpiosList.length === 0) {
+                statusEl.innerHTML = `<i data-lucide="check-circle" style="color:var(--success); width:32px; height:32px; margin-bottom:0.5rem; display:inline-block"></i><p style="color:var(--success); font-weight:600">¡Todo limpio!</p><p style="font-size:0.85rem">Se escanearon ${data.totalAnalizadas} facturas limpias y ninguna contiene palabras clave sospechosas de glosa.</p>`;
+                lucide.createIcons();
+            }
+        } catch (e) {
+            statusEl.innerHTML = `<p style="color:var(--danger)">Error: ${e.message}</p>`;
+        } finally {
+            btn.innerHTML = origText;
+            btn.disabled = false;
+            lucide.createIcons();
+        }
+    }
+
+    function renderFalsosLimpiosTable() {
+        const statusEl = document.getElementById('falsos-limpios-status');
+        const container = document.getElementById('falsos-limpios-container');
+        const tableBody = document.getElementById('admin-falsos-limpios');
+        const countEl = document.getElementById('falsos-limpios-count');
+        const histBtn = document.getElementById('btn-fl-historial');
+
+        if (histBtn) {
+            if (window.falsosLimpiosLog && window.falsosLimpiosLog.length > 0) {
+                histBtn.style.display = 'inline-flex';
+            } else {
+                histBtn.style.display = 'none';
+            }
+        }
+
+        if (!window.falsosLimpiosList || window.falsosLimpiosList.length === 0) {
+            container.style.display = 'none';
+            statusEl.style.display = 'block';
+            statusEl.innerHTML = `<i data-lucide="check-circle" style="color:var(--success); width:32px; height:32px; margin-bottom:0.5rem; display:inline-block"></i><p style="color:var(--success); font-weight: 600">¡Todo limpio y revisado!</p><p style="font-size:0.85rem">No quedan facturas sospechosas por revisar en este lote.</p>`;
+            if (countEl) countEl.style.display = 'none';
+            lucide.createIcons();
+            return;
+        }
+
+        container.style.display = 'block';
+        statusEl.style.display = 'none';
+
+        if (countEl) {
+            countEl.style.display = 'inline-flex';
+            countEl.textContent = `${window.falsosLimpiosList.length} pendientes`;
+        }
+
+        tableBody.innerHTML = window.falsosLimpiosList.map(f => {
+            const pdfUrl = (f.rutaPdf||'').includes('Adjuntos') ? '/archivos_pdf'+f.rutaPdf.split('Adjuntos')[1].replace(/\\/g, '/') : '';
+            const exactPdfUrl = pdfUrl ? `${pdfUrl}#page=${f.paginaHallazgo}` : '';
+            return `
+                <tr id="row-fl-${f.codigoFactura}">
+                    <td class="mono fw-700">${f.codigoFactura}</td>
+                    <td style="font-size:0.82rem; color:var(--muted)">${f.fechaProcesamiento}</td>
+                    <td class="mono">${f.paginasPdf} pág.</td>
+                    <td><span class="badge badge-gl">${f.motivoSospecha}</span></td>
+                    <td>${(() => {
+                        const origen = f.origenObjecion;
+                        const hist = f.objecionHistorial;
+                        if (origen === 'Sistema') {
+                            const valor = hist ? fmt(hist.valorGlosado) : '—';
+                            return `<div style="display:flex;flex-direction:column;gap:3px">
+                                <span class="badge" style="background:rgba(16,185,129,0.12);color:#065F46;font-size:0.75rem;border:1px solid rgba(16,185,129,0.35)" title="Objeción registrada por este aplicativo"><i data-lucide="cpu" style="width:11px;height:11px"></i> Creada por Sistema</span>
+                                <div style="font-size:0.68rem;color:var(--muted);line-height:1.2;padding-left:2px">💰 ${valor}</div>
+                            </div>`;
+                        } else if (origen === 'Preexistente') {
+                            const valor = hist ? fmt(hist.valorGlosado) : '—';
+                            const user  = hist ? (hist.usuarioCrea  || '?') : '?';
+                            return `<div style="display:flex;flex-direction:column;gap:3px">
+                                <span class="badge" style="background:rgba(245,158,11,0.12);color:#92400E;font-size:0.75rem;border:1px solid rgba(245,158,11,0.35)" title="Objeción manual preexistente en ERP"><i data-lucide="user" style="width:11px;height:11px"></i> Creada Manual (ERP)</span>
+                                <div style="font-size:0.68rem;color:var(--muted);line-height:1.2;padding-left:2px">💰 ${valor} (${user})</div>
+                            </div>`;
+                        } else {
+                            return `<span class="badge" style="background:rgba(100,116,139,0.1);color:#475569;font-size:0.75rem" title="Sin objeciones en ERP todavía"><i data-lucide="shield-check" style="width:11px;height:11px"></i> Limpia en ERP</span>`;
+                        }
+                    })()}</td>
+                    <td style="font-size:0.8rem; color:var(--muted); max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap" title="${f.vistaPreviaContexto}">${f.vistaPreviaContexto}</td>
+                    <td style="white-space:nowrap; display:flex; gap:0.4rem; align-items:center">
+                        ${exactPdfUrl ? `<a href="${exactPdfUrl}" target="_blank" class="badge" style="background:var(--primary);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:0.25rem;padding: 0.35rem 0.6rem"><i data-lucide="file-text" style="width:13px;height:13px"></i> PDF</a>` : ''}
+                        <button class="btn btn-ghost" style="padding:.35rem .6rem; font-size:.78rem; color:var(--warning); display:inline-flex; align-items:center; gap:0.25rem" onclick="openMotivos('${f.codigoFactura}', '${(f.empresaObjecion||'').replace(/'/g,'')}', ${f.totalValorFactura}, ${f.valorTotalGlosado}, '${f.estadoAuditoria}', ${f.valorFacturaSql ?? f.totalValorFactura})">
+                            <i data-lucide="edit-3" style="width:13px;height:13px"></i> Corregir
+                        </button>
+                        <button class="btn btn-ghost" style="padding:.35rem .6rem; font-size:.78rem; color:var(--success); display:inline-flex; align-items:center; gap:0.25rem" onclick="marcarLimpiaDirecto('${f.codigoFactura}')">
+                            <i data-lucide="check" style="width:13px;height:13px"></i> Limpia
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+        lucide.createIcons();
+    }
+
+    async function marcarLimpiaDirecto(codigo) {
+        if (!confirm(`¿Confirmar factura ${codigo} como LIMPIA? Esto cambiará su estado a Aprobado.`)) {
+            return;
+        }
+        try {
+            await apiFetch('/dashboard/facturas/' + codigo + '/estado', 'POST', { estado: 'Aprobado' });
+            showToast(`Factura ${codigo} marcada como limpia.`, 'success');
+            
+            // Registrar en el historial local antes de filtrar
+            if (window.falsosLimpiosList) {
+                const found = window.falsosLimpiosList.find(x => x.codigoFactura === codigo);
+                window.falsosLimpiosLog.push({
+                    codigoFactura: codigo,
+                    fechaRevision: new Date().toLocaleTimeString(),
+                    accion: 'Marcada Limpia (Manual)',
+                    valorGlosado: 0
+                });
+                window.falsosLimpiosList = window.falsosLimpiosList.filter(x => x.codigoFactura !== codigo);
+                renderFalsosLimpiosTable();
+            }
+            await loadDashboard();
+            if (document.getElementById('tab-facturas').classList.contains('active')) loadAllFacturas();
+        } catch (e) {
+            showToast("Error: No se pudo cambiar el estado a limpia: " + e.message, "error");
+        }
+    }
+
+    function verHistorialFalsosLimpios() {
+        document.getElementById('modal-title').textContent = "Historial de Revisión (Sesión)";
+        document.getElementById('modal-sub').textContent = "Facturas resueltas en esta sesión de Detección de Falsos Limpios.";
+        
+        if (!window.falsosLimpiosLog || window.falsosLimpiosLog.length === 0) {
+            document.getElementById('modal-body').innerHTML = `
+                <div class="state-msg" style="padding:2rem; text-align:center">
+                    <i data-lucide="info" style="width:32px; height:32px; color:var(--muted); margin-bottom:0.5rem"></i>
+                    <p>No se han procesado facturas en esta sesión todavía.</p>
+                </div>
+            `;
+        } else {
+            document.getElementById('modal-body').innerHTML = `
+                <div class="table-wrapper" style="max-height: 400px; overflow-y: auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Factura</th>
+                                <th>Hora Revisión</th>
+                                <th>Acción Realizada</th>
+                                <th>Valor Glosado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${window.falsosLimpiosLog.map(log => `
+                                <tr>
+                                    <td class="mono fw-700">${log.codigoFactura}</td>
+                                    <td>${log.fechaRevision}</td>
+                                    <td>
+                                        <span class="badge" style="background:${log.accion.includes('Limpia') ? 'rgba(16,185,129,0.12);color:#065F46' : 'rgba(245,158,11,0.12);color:#92400E'}">
+                                            ${log.accion}
+                                        </span>
+                                    </td>
+                                    <td class="mono">${fmt(log.valorGlosado)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+        
+        document.getElementById('overlay').classList.add('open');
+        lucide.createIcons();
+    }
+
     // INIT
     async function initApp() {
         lucide.createIcons();
@@ -1116,6 +1835,10 @@
     </div>
     <div id="modal-ya-existe" style="display:none;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:0.75rem;margin-bottom:1rem;font-size:0.82rem;color:var(--warning)">
       ⚠️ Esta factura ya tiene una objeción registrada. ¿Desea continuar de todas formas?
+    </div>
+    <div style="margin-bottom:1.25rem">
+      <label style="display:block;font-size:0.8rem;color:var(--muted);margin-bottom:0.35rem">Valor de Objeción / Glosa (Confirmar o Modificar):</label>
+      <input type="number" id="modal-tipo-valor" style="width:100%;background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:0.5rem;font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none" step="any">
     </div>
     <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.25rem">
       GL: el valor glosado debe ser menor al facturado.<br>
@@ -1150,6 +1873,8 @@
       <button class="btn btn-ghost"   style="flex:1;justify-content:center" id="btn-409-cancelar">Cancelar</button>
   </div>
 </div>
+</div>
+
 </body>
 </html>
 

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema JARB — En Mantenimiento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1e;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fondo animado con gradiente */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 20%, rgba(99,102,241,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 80%, rgba(16,185,129,0.08) 0%, transparent 60%);
+            animation: bgPulse 8s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes bgPulse {
+            0%   { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Partículas flotantes */
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(99,102,241,0.4);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+        }
+
+        /* Tarjeta principal */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(99,102,241,0.25);
+            border-radius: 24px;
+            padding: 56px 64px;
+            text-align: center;
+            max-width: 520px;
+            width: 90%;
+            backdrop-filter: blur(20px);
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.04),
+                0 32px 64px rgba(0,0,0,0.5),
+                0 0 80px rgba(99,102,241,0.08);
+        }
+
+        /* Ícono con anillo giratorio */
+        .icon-wrap {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 32px;
+        }
+        .spinner-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #6366f1;
+            border-right-color: rgba(99,102,241,0.3);
+            animation: spin 1.8s linear infinite;
+        }
+        .spinner-ring-2 {
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-bottom-color: #10b981;
+            border-left-color: rgba(16,185,129,0.2);
+            animation: spin 2.4s linear infinite reverse;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .icon-inner {
+            position: absolute;
+            inset: 18px;
+            background: rgba(99,102,241,0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        /* Badge de estado */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245,158,11,0.1);
+            border: 1px solid rgba(245,158,11,0.3);
+            color: #fbbf24;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: #fbbf24;
+            border-radius: 50%;
+            animation: blink 1.2s ease-in-out infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.2; }
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        h1 span {
+            background: linear-gradient(135deg, #6366f1, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        /* Barra de progreso animada */
+        .progress-wrap {
+            background: rgba(255,255,255,0.05);
+            border-radius: 999px;
+            height: 4px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #10b981, #6366f1);
+            background-size: 200% 100%;
+            border-radius: 999px;
+            animation: progressSlide 2.5s ease-in-out infinite;
+            width: 60%;
+        }
+        @keyframes progressSlide {
+            0%   { background-position: 0% 50%; margin-left: -10%; }
+            50%  { background-position: 100% 50%; margin-left: 50%; }
+            100% { background-position: 0% 50%; margin-left: -10%; }
+        }
+
+        /* Info del sistema */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .info-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        .info-label {
+            font-size: 0.68rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 4px;
+        }
+        .info-value {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            font-size: 0.72rem;
+            color: #475569;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+        }
+        .footer strong {
+            color: #64748b;
+        }
+
+        /* Timer */
+        #timer {
+            font-variant-numeric: tabular-nums;
+            color: #6366f1;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas flotantes -->
+    <div class="particles" id="particles"></div>
+
+    <div class="card">
+        <div class="icon-wrap">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring-2"></div>
+            <div class="icon-inner">🔧</div>
+        </div>
+
+        <div class="badge">
+            <span class="badge-dot"></span>
+            Mantenimiento en curso
+        </div>
+
+        <h1>Sistema <span>JARB</span><br>temporalmente fuera de servicio</h1>
+
+        <p>
+            Estamos implementando mejoras en el sistema de auditoría.<br>
+            El servicio estará disponible nuevamente en breve.<br>
+            Agradecemos su paciencia.
+        </p>
+
+        <div class="progress-wrap">
+            <div class="progress-bar"></div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Estado</div>
+                <div class="info-value">🟡 En actualización</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Tiempo transcurrido</div>
+                <div class="info-value"><span id="timer">00:00</span></div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Módulo</div>
+                <div class="info-value">Dashboard Admin</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Inicio</div>
+                <div class="info-value" id="startTime">—</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>Sistema de Auditoría de Glosas SOAT</strong> — JARB Salud<br>
+            Si el problema persiste, contacte al área de Sistemas.
+        </div>
+    </div>
+
+    <script>
+        // Partículas flotantes
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left   = Math.random() * 100 + 'vw';
+            p.style.width  = (Math.random() * 3 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.animationDuration  = (Math.random() * 15 + 10) + 's';
+            p.style.animationDelay     = (Math.random() * 10) + 's';
+            p.style.opacity = Math.random() * 0.6 + 0.2;
+            container.appendChild(p);
+        }
+
+        // Timer desde que se cargó la página
+        const start = Date.now();
+        document.getElementById('startTime').textContent =
+            new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+
+        setInterval(() => {
+            const s = Math.floor((Date.now() - start) / 1000);
+            const m = Math.floor(s / 60).toString().padStart(2, '0');
+            const sec = (s % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = m + ':' + sec;
+        }, 1000);
+    </script>
+</body>
+</html>

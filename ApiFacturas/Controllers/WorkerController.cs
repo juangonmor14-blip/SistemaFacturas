@@ -21,6 +21,7 @@ public class WorkerController : ControllerBase
         });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("start")]
     public IActionResult Start()
     {
@@ -28,6 +29,7 @@ public class WorkerController : ControllerBase
         return Ok(new { Running = true, Message = "Worker iniciado" });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("stop")]
     public IActionResult Stop()
     {
@@ -35,6 +37,7 @@ public class WorkerController : ControllerBase
         return Ok(new { Running = false, Message = "Worker detenido" });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("scan-historic")]
     public async Task<IActionResult> ScanHistoric([FromBody] HistoricScanDto dto, [FromServices] GmailTriggerService worker)
     {

@@ -91,6 +91,19 @@ public class GmailTriggerService : BackgroundService
             foreach (var uid in uids)
             {
                 var message = await inbox.GetMessageAsync(uid, stoppingToken);
+                var idCorreo = message.MessageId ?? uid.ToString();
+
+                // OPTIMIZACIÓN: Evitar reprocesar correos que ya están registrados en Postgres
+                var yaExiste = await dbContext.FacturasGlosa
+                    .AnyAsync(fg => fg.IdCorreo == idCorreo, stoppingToken);
+
+                if (yaExiste)
+                {
+                    _logger.LogInformation("El correo con MessageId {IdCorreo} ya fue procesado anteriormente. Se omite.", idCorreo);
+                    await inbox.AddFlagsAsync(uid, MessageFlags.Seen, true, stoppingToken);
+                    continue;
+                }
+
                 var senderEmail = message.From.Mailboxes.FirstOrDefault()?.Address;
 
                 if (string.IsNullOrEmpty(senderEmail)) continue;
@@ -121,7 +134,6 @@ public class GmailTriggerService : BackgroundService
                 var timestamp = DateTime.Now;
                 var ano = timestamp.ToString("yyyy");
                 var mes = timestamp.ToString("MM");
-                var idCorreo = message.MessageId ?? uid.ToString();
 
                 var targetDir = Path.Combine(basePath, subPath, ano, mes);
                 if (!Directory.Exists(targetDir))

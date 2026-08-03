@@ -118,11 +118,56 @@ public class Program
                 try {
                     db.Database.ExecuteSqlRaw("ALTER TABLE facturas_glosa ADD COLUMN IF NOT EXISTS estado_auditoria character varying(50) DEFAULT 'Pendiente';");
                     db.Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS sistema_metricas (clave varchar(100) primary key, valor bigint, ultima_actualizacion timestamp);");
-                    
+
+                    // Tablas de auditoría del módulo Admin
+                    db.Database.ExecuteSqlRaw(@"
+                        CREATE TABLE IF NOT EXISTS audit_costos_operacion (
+                            id                  SERIAL PRIMARY KEY,
+                            id_correo           VARCHAR(255),
+                            codigo_factura      VARCHAR(50),
+                            fecha_operacion     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                            tokens_entrada      INTEGER NOT NULL DEFAULT 0,
+                            tokens_salida       INTEGER NOT NULL DEFAULT 0,
+                            tokens_total        INTEGER NOT NULL DEFAULT 0,
+                            costo_usd           DECIMAL(10,6) NOT NULL DEFAULT 0,
+                            modelo_ia           VARCHAR(50) NOT NULL DEFAULT 'gpt-4o',
+                            tiempo_ejecucion_ms INTEGER NOT NULL DEFAULT 0,
+                            tamano_pdf_kb       INTEGER NOT NULL DEFAULT 0,
+                            paginas_pdf         INTEGER NOT NULL DEFAULT 0,
+                            flujo               VARCHAR(20) NOT NULL DEFAULT 'Texto',
+                            resultado           VARCHAR(20) NOT NULL DEFAULT 'Exitoso',
+                            error_detalle       TEXT
+                        );
+                        CREATE INDEX IF NOT EXISTS idx_audit_costos_fecha ON audit_costos_operacion (fecha_operacion DESC);
+                        CREATE INDEX IF NOT EXISTS idx_audit_costos_resultado ON audit_costos_operacion (resultado);
+                    ");
+
+                    db.Database.ExecuteSqlRaw(@"
+                        CREATE TABLE IF NOT EXISTS audit_rendimiento_worker (
+                            id                  SERIAL PRIMARY KEY,
+                            fecha_inicio        TIMESTAMPTZ NOT NULL,
+                            fecha_fin           TIMESTAMPTZ,
+                            duracion_total_ms   INTEGER NOT NULL DEFAULT 0,
+                            correos_encontrados INTEGER NOT NULL DEFAULT 0,
+                            correos_procesados  INTEGER NOT NULL DEFAULT 0,
+                            correos_fallidos    INTEGER NOT NULL DEFAULT 0,
+                            correos_omitidos    INTEGER NOT NULL DEFAULT 0,
+                            tokens_ciclo        INTEGER NOT NULL DEFAULT 0,
+                            costo_ciclo_usd     DECIMAL(10,6) NOT NULL DEFAULT 0,
+                            memoria_mb_inicio   DECIMAL(8,2) NOT NULL DEFAULT 0,
+                            memoria_mb_fin      DECIMAL(8,2) NOT NULL DEFAULT 0
+                        );
+                        CREATE INDEX IF NOT EXISTS idx_audit_worker_fecha ON audit_rendimiento_worker (fecha_inicio DESC);
+                    ");
+
                     var inputTokens = db.SistemaMetricas.FirstOrDefault(m => m.Clave == "TotalInputTokens")?.Valor ?? 0;
                     var outputTokens = db.SistemaMetricas.FirstOrDefault(m => m.Clave == "TotalOutputTokens")?.Valor ?? 0;
                     SystemHealthMonitor.SetInitialTokens(inputTokens, outputTokens);
-                } catch { }
+
+                    Log.Information("✅ Auto-migración completada. Tablas de auditoría listas.");
+                } catch (Exception exMig) {
+                    Log.Warning("Auto-migración con advertencias: {Msg}", exMig.Message);
+                }
             }
 
             // Inicializar el saldo de OpenAI desde configuracion
